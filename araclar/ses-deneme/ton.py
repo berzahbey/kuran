@@ -106,10 +106,11 @@ if __name__ == "__main__":
         for a in ayetler: print(f"   {s}:{a}  {tum[ad].get(str(a), '')}", flush=True)
     parca_kl = os.path.join(cikti, ".ton-parca"); os.makedirs(parca_kl, exist_ok=True)
     try:
-        for ses in SESLER:
+        for tur in ("ton", "duz"):   # önce talimatlı örnekler (karar için en gerekli), en son talimatsız karşılaştırma
+          for ses in SESLER:
             for ad, (s, ayetler) in PASAJLAR.items():
                 if ad not in SECILI: continue
-                for tur in ("ton", "duz"):
+                if True:
                     yol = os.path.join(cikti, f"{tur}-{ses.lower()}-{ad}.wav")
                     if os.path.exists(yol): continue
                     if tur == "duz" and ses != SESLER[0]: continue   # talimatsız örnek yalnız ilk seste
