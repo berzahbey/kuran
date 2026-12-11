@@ -326,7 +326,7 @@ main#metin{color:var(--yazi)}
 .ayet{border-radius:10px}
 .ayet:hover{background:var(--zemin2)}
 .ayet.secili{border-left-color:var(--vurgu);background:var(--sec)}
-.ayet.okunuyor{border-left-color:var(--vurgu);background:var(--vurgu2)}
+.ayet.okunuyor,.ayet.okunuyor:hover{border-left-color:var(--vurgu);background:var(--vurgu2)}
 .odak-dugme{border-radius:8px;background:var(--kart)}
 .okuma-nav button{border-radius:10px}
 .calar,.ezber-bar{border-color:var(--cizgi);box-shadow:0 10px 40px rgba(0,0,0,.12)}
@@ -351,6 +351,19 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
 .ez-liste li .tur small{display:block;color:var(--soluk);font-weight:400;font-size:12px}
 .ez-liste li .isaret{width:22px;text-align:center;color:var(--vurgu)}
 .ez-liste li.alt{padding-left:26px}
+
+/* Çubuk tutamağı ve küçültme */
+.tutamak{display:flex;justify-content:center;align-items:center;height:14px;margin:-4px 0 2px;cursor:pointer;flex-basis:100%;grid-column:1/-1;order:-2}
+.tutamak i{display:block;width:38px;height:5px;border-radius:3px;background:var(--cizgi)}
+body.bar-kucuk #calar select,body.bar-kucuk #calar .dil,body.bar-kucuk .ezber-bar .ilerleme,body.bar-kucuk .ezber-bar .satir select,body.bar-kucuk #ezListe,body.bar-kucuk #ezGizle{display:none!important}
+#calar .dil{font-size:15px}
+body.dinleniyor main#metin,body.ezber main#metin{padding-bottom:65vh}
+@media (max-width:760px){
+  body.dinleniyor #calar{grid-template-columns:repeat(10,1fr)!important}
+  #calar button{grid-column:span 2}
+  #calar select{grid-column:span 5!important}
+  body.bar-kucuk.dinleniyor #calar{padding-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -385,6 +398,7 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
   <button onclick="mMenu()"><b>⋯</b>Daha</button>
 </nav>
 <div class="calar" id="calar">
+  <div class="tutamak" onclick="barKucult()" title="Çubuğu küçült / büyüt"><i></i></div>
   <button onclick="dinleAdim(-1)" title="Önceki ayet">⏮</button>
   <button class="ana" id="calOyna" onclick="dinleOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
   <button onclick="dinleAdim(1)" title="Sonraki ayet">⏭</button>
@@ -393,9 +407,11 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
   <select id="calKari" title="Kâri" onchange="dinleAyar('kari',this.value)"></select>
   <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select>
   <select id="calTekrar" title="Her ayeti kaç kez oku" onchange="dinleAyar('tekrar',this.value)"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option><option value="5">5 kez</option></select>
+  <button class="dil" id="calDil" onclick="dilDegistir()" title="Meal metni: Türkçe ⇄ Osmanlıca">عثمانلیجه</button>
   <button onclick="dinleAcKapa()" title="Kapat">✕</button>
 </div>
 <div class="calar ezber-bar" id="ezberBar">
+  <div class="tutamak" onclick="barKucult()" title="Çubuğu küçült / büyüt"><i></i></div>
   <div class="durum" id="ezDurum" onclick="ezberListe()" title="Adım listesi" style="cursor:pointer">–</div>
   <div class="ilerleme"><i id="ezIlerleme" style="width:0"></i></div>
   <div class="satir">
@@ -441,7 +457,7 @@ const D={dil:(()=>{try{return localStorage.getItem("dil")||"tr"}catch(e){return 
 
 function okunanAyet(){const m=$("#metin"),ust=m.getBoundingClientRect().top;for(const e of m.querySelectorAll(".ayet")){const r=e.getBoundingClientRect();if(r.bottom>ust+10)return {id:e.id,fark:r.top-ust}}return null}
 function dilDegistir(){D.dil=D.dil==="osm"?"tr":"osm";try{localStorage.setItem("dil",D.dil)}catch(e){};dilUygula();if(D.s)sureAc(D.s,$("#duzen").classList.contains("panel-kapali")?null:D.a,okunanAyet())}
-function dilUygula(){for(const b of [$("#dilDugme"),$("#odakDil")]){if(!b)continue;b.textContent=D.dil==="osm"?"عثمانلیجه ⇄ Türkçe":"Türkçe ⇄ عثمانلیجه";b.classList.toggle("acik",D.dil==="osm")}}
+function dilUygula(){const cd=$("#calDil");if(cd)cd.textContent=D.dil==="osm"?"Türkçe":"عثمانلیجه";for(const b of [$("#dilDugme"),$("#odakDil")]){if(!b)continue;b.textContent=D.dil==="osm"?"عثمانلیجه ⇄ Türkçe":"Türkçe ⇄ عثمانلیجه";b.classList.toggle("acik",D.dil==="osm")}}
 function arapcaDegistir(){D.arapca=!D.arapca;try{localStorage.setItem("arapca",D.arapca?"1":"0")}catch(e){};arapcaUygula()}
 function arapcaUygula(){document.body.classList.toggle("arapca-gizli",!D.arapca);$("#arDugme").classList.toggle("acik",D.arapca);$("#odakAr")?.classList.toggle("acik",D.arapca)}
 function arayuzDili(){
@@ -1066,7 +1082,7 @@ async function dinleOynat(s,a,faz=null){
   DN.s=s;DN.a=a;DN.faz=faz;DN.caliyor=true;
   document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));
   const el=document.getElementById("ay"+a);
-  if(el){el.classList.add("okunuyor");const r=el.getBoundingClientRect(),m=$("#metin").getBoundingClientRect();if(r.top<m.top+40||r.bottom>m.bottom-110)el.scrollIntoView({block:"center",behavior:"smooth"})}
+  if(el){el.classList.add("okunuyor");gorunurYap(el)}
   $("#calYer").textContent=`${s}:${a}${faz==="tr"?" · TR":faz==="besmele"?" · ﷽":""}`;$("#calOyna").textContent="⏸";
   try{localStorage.setItem("dinle_yer",JSON.stringify({s,a}))}catch(e){}
   const _p=sesCal(sesUrl(s,a,faz));hizUygula();oynaDurumu(true);
@@ -1176,7 +1192,7 @@ function ezGoster(){
   const x=EZ.adimlar[EZ.i];if(!x)return;
   ezTemizle();x.ayetler.forEach(a=>document.getElementById("ay"+a)?.classList.add("ezber-grup"));
   const a=x.ayetler[EZ.j],el=document.getElementById("ay"+a);
-  if(el){el.classList.add("okunuyor");const r=el.getBoundingClientRect(),m=$("#metin").getBoundingClientRect();if(r.top<m.top+40||r.bottom>m.bottom-150)el.scrollIntoView({block:"center",behavior:"smooth"})}
+  if(el){el.classList.add("okunuyor");gorunurYap(el)}
   const ar=x.ayetler,aralik=ar.length>1?`${ar[0]}–${ar[ar.length-1]}`:ar[0];
   const ay=EZ.ayar.yontem==="ayet";
   const tur=x.tur==="yeni"?(ay?`Yeni ayet ${x.gi+1}/${EZ.g.length}`:`Yeni grup ${x.gi+1}/${EZ.g.length}`):x.tur==="tum"?"Tüm sure":x.tur==="sayfa"?`Pekiştirme: sayfa ${x.sayfa}`:(ay?"Birlikte":`Birlikte: grup ${x.ilk+1}–${x.gi+1}`);
@@ -1286,6 +1302,20 @@ mDurum();
 
 function ezHiz(){try{return +localStorage.getItem("ezber_hiz")||1}catch(e){return 1}}
 function ezHizAyarla(h){try{localStorage.setItem("ezber_hiz",h)}catch(e){};if(EZ.acik)hizUygula();bildir(`Ezber hızı: ${String(h).replace(".",",")}×`)}
+
+// Okunan ayeti çubuğun üstünde, görünür alanın üst kısmında tut
+function gorunurYap(el){const m=$("#metin"),mr=m.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const bar=[...document.querySelectorAll("#calar,#ezberBar")].find(x=>getComputedStyle(x).display!=="none");
+  const alt=bar?bar.getBoundingClientRect().top-12:mr.bottom-12, ust=mr.top+12;
+  if(r.top<ust||r.bottom>alt){const hedef=Math.min(r.top-ust-24, r.top-ust-Math.max(24,(alt-ust-r.height)/3));
+    m.scrollTo({top:m.scrollTop+hedef,behavior:"smooth"})}}
+function barKucult(k){const ac=k===undefined?!document.body.classList.contains("bar-kucuk"):k;document.body.classList.toggle("bar-kucuk",ac);try{localStorage.setItem("bar_kucuk",ac?"1":"")}catch(e){}
+  setTimeout(()=>{const el=document.querySelector(".ayet.okunuyor");if(el)gorunurYap(el)},250)}
+try{if(localStorage.getItem("bar_kucuk"))document.body.classList.add("bar-kucuk")}catch(e){}
+// Türkçe ⇄ Osmanlıca geçişinde (sayfa yeniden çizilir) okunan ayetin vurgusu korunur
+{const _sa2=sureAc;sureAc=async function(s,...x){const r=await _sa2(s,...x);
+  if(DN.acik&&DN.s===D.s&&DN.a){const el=document.getElementById("ay"+DN.a);if(el){el.classList.add("okunuyor")}}
+  return r}}
 
 // Ezber adım listesi: istenen adımdan başla
 function ezAdimAdi(x){const ay=EZ.ayar.yontem==="ayet",r=x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;
