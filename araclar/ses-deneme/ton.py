@@ -23,9 +23,10 @@ TTS_MODELLER = os.environ.get("TTS_MODELLER", "gemini-3.1-flash-tts-preview,gemi
 NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "")   # boşsa listeden seçilir
 NVIDIA_TERCIH = ["kimi-k3", "nemotron-3-ultra", "mistral-large", "kimi", "deepseek", "llama-3.3-70b"]
 GEMINI_METIN = os.environ.get("GEMINI_METIN_MODEL", "gemini-flash-latest")
-TEMEL = "reverent, dignified male narrator reading a translation of scripture; never cheerful, never theatrical"
+TEMEL = "reverent, dignified narration of scripture, never cheerful, never theatrical"
 
 class KotaBitti(Exception): pass
+class SesYok(Exception): pass
 
 def post(url, veri, basliklar, deneme=6, zaman=180):
     for i in range(deneme):
@@ -81,9 +82,7 @@ def tts(metin, ses, uslup, model=None):
     model = model or TTS_MODEL
     duz = model.startswith("gemini-2.5") or model in _metadatasiz
     if uslup and duz:
-        parca = {"text": f"Read the following Turkish text aloud. Overall delivery: {uslup}. "
-                         "Words in square brackets are delivery directions for the passage that follows them; never read them aloud. "
-                         "[long pause] means a long silent pause.\n\n" + metin}
+        parca = {"text": f"[{uslup}]\n\n{metin}"}   # bu modellerde tarz da satır içi etiketle verilir
     else:
         parca = {"text": metin}
         if uslup: parca["speech_metadata"] = {"style": uslup}
@@ -98,7 +97,13 @@ def tts(metin, ses, uslup, model=None):
             _metadatasiz.add(model); print(f"   {model}: tarz alanını desteklemiyor, talimat metnin başına yazılıyor", flush=True)
             return tts(metin, ses, uslup, model)
         raise
-    ham = base64.b64decode(y["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    aday = (y.get("candidates") or [{}])[0]
+    parcalar_ = (aday.get("content") or {}).get("parts") or []
+    ses_parca = next((p for p in parcalar_ if "inlineData" in p), None)
+    if not ses_parca:
+        metin_cevap = " ".join(p.get("text", "") for p in parcalar_)[:200]
+        raise SesYok(f"finishReason={aday.get('finishReason')} {y.get('promptFeedback') or ''} {metin_cevap}".strip())
+    ham = base64.b64decode(ses_parca["inlineData"]["data"])
     if ham[:4] == b"RIFF":   # WAV başlığını at, yalnız PCM kalsın
         i = ham.find(b"data"); ham = ham[i + 8:]
     return ham
@@ -175,6 +180,16 @@ if __name__ == "__main__":
                 try: pcm = tts(govde, ses, uslup, model)
                 except KotaBitti as k:
                     kotasi_biten.add(model); print(f"   {kisa}: günlük ücretsiz kota doldu, bu model yarın sürer. ({k})", flush=True); continue
+                except (SesYok, RuntimeError) as e:
+                    print(f"   !!! ses gelmedi: {e}", flush=True)
+                    if tur == "ton":   # talimat mı sorun, içerik mi? talimatsız bir kez dene
+                        try:
+                            tts(pasaj_metni(metinler, [""] * len(metinler)), ses, "", model)
+                            print("   → talimatsız okununca ses geliyor: sorun talimat biçiminde", flush=True)
+                        except KotaBitti: kotasi_biten.add(model)
+                        except Exception as e2: print(f"   → talimatsız da ses gelmedi ({e2}): sorun metin/içerikte", flush=True)
+                        time.sleep(ARA)
+                    continue
                 time.sleep(ARA)
                 yaz(yol, [pcm], ara=0); print(f"tamam: {os.path.basename(yol)}", flush=True)
                 bol = sessizlikte_bol(pcm, len(ayetler))
