@@ -39,6 +39,14 @@ Sesler sunucuda `veri/ses/` altında ayet ayet durur (`tilavet/<kâri>/SSSAAA.mp
 Kaynak: everyayah.com ayet ayet kayıtları. **M** işaretli kâriler Kral Fahd Mushaf Basım Kompleksi (Mücemma) kayıtlarıdır, uygulamalarda serbest kullanıma açıktır; diğerleri kişisel kullanım içindir (bu proje ticari değildir).
 Türkçe meal sesi `veri/ses/meal/` klasörüne konunca kendiliğinden kullanılır (henüz üretilmedi).
 
+## Ezber (🧠 Ezber)
+Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça metin ve tilavet; meal gizlenir.
+- Sure, ayet uzunluğuna göre **gruplara** bölünür (kısa ayetlerde 4-5, uzunlarda 2-3, çok uzun ayet tek başına).
+- Her **yeni grup 10 kez**, ardından **o ana kadarki gruplar birlikte 10 kez** okunur; sonra sıradaki gruba geçilir.
+- ⚙ ile: başlangıç ayeti, grup uzunluğu, gruptaki en çok ayet, tekrar sayıları, birlikte tekrarın kapsamı (tüm gruplar / son 2-3-5 grup), tekrarlar arası bekleme. Ön izleme grupları ve tahmini süreyi gösterir.
+- **👁 Metni gizle**: okunan grubun Arapçası bulanıklaşır, ayete dokununca görünür (kendini sınama).
+- İlerleme her sure için cihazda saklanır; kapatıp açınca kaldığın adımdan sürer. ⏮ ⏭ adımlar arası, Boşluk oynat/duraklat.
+
 ## Kurulum (dedplay / ZimaOS)
 1. ZimaOS → App Store → **Custom Install** → **Import** → bu depodaki `docker-compose.yml` içeriğini yapıştırın → Install.
    Komut satırından: `curl -O https://raw.githubusercontent.com/berzahbey/kuran/main/docker-compose.yml && docker compose up -d`
