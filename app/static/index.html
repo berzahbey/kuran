@@ -391,7 +391,7 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
   <span class="yer" id="calYer">–</span>
   <select id="calMod" title="Ne okunsun" onchange="dinleAyar('mod',this.value)"><option value="artr">Arapça + Türkçe</option><option value="ar">Yalnız Arapça</option><option value="tr">Yalnız Türkçe</option></select>
   <select id="calKari" title="Kâri" onchange="dinleAyar('kari',this.value)"></select>
-  <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+  <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select>
   <select id="calTekrar" title="Her ayeti kaç kez oku" onchange="dinleAyar('tekrar',this.value)"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option><option value="5">5 kez</option></select>
   <button onclick="dinleAcKapa()" title="Kapat">✕</button>
 </div>
@@ -1026,6 +1026,10 @@ function ayarlarAc(b="gorunum"){
 const DN=(()=>{let k={};try{k=JSON.parse(localStorage.getItem("dinle")||"{}")}catch(e){}
   return {acik:false,caliyor:false,s:null,a:null,faz:null,tekrar_i:0,kari:k.kari||"huzeyfi",mod:k.mod||"artr",hiz:k.hiz||"1",tekrar:k.tekrar||"1",kariler:[],mealVar:{},trUyari:false}})();
 const SES=new Audio(); SES.preload="auto"; SES.setAttribute("playsinline","");
+SES.preservesPitch=true;SES.webkitPreservesPitch=true;   // hız değişince ses perdesi değişmesin
+// Tarayıcı her yeni dosyada hızı varsayılana döndürür: seçili hız her yüklemede yeniden uygulanır
+function hizUygula(){const h=EZ.acik?ezHiz():(+DN.hiz||1);SES.defaultPlaybackRate=h;if(SES.playbackRate!==h)SES.playbackRate=h}
+["loadedmetadata","play"].forEach(o=>SES.addEventListener(o,()=>hizUygula()));
 function sesCal(url){SES._gecis=true;SES.src=url;const p=SES.play();p.finally(()=>{SES._gecis=false}).catch(()=>{});return p}
 function oynaDurumu(c){try{navigator.mediaSession.playbackState=c?"playing":"paused"}catch(e){}}
 const SES_ON=new Audio(); SES_ON.preload="auto";   // sıradaki dosyayı önceden yükler
@@ -1036,7 +1040,7 @@ async function dinleKarilerYukle(){
   if(!DN.kariler.find(k=>k.id===DN.kari)&&DN.kariler[0])DN.kari=DN.kariler[0].id;
   $("#calKari").innerHTML=DN.kariler.map(k=>`<option value="${k.id}">${esc(k.ad)}${k.tarz!=="Mürettel"?" ("+k.tarz+")":""}${k.inen>=k.toplam?" ✓":""}</option>`).join("");
   $("#calKari").value=DN.kari;$("#calMod").value=DN.mod;$("#calHiz").value=DN.hiz;$("#calTekrar").value=DN.tekrar}
-function dinleAyar(k,v){DN[k]=v;dinleKaydet();if(k==="hiz"){SES.playbackRate=+v}
+function dinleAyar(k,v){DN[k]=v;dinleKaydet();if(k==="hiz"){hizUygula()}
   if((k==="kari"||k==="mod")&&DN.caliyor)dinleOynat(DN.s,DN.a)}
 async function dinleAcKapa(){
   if(DN.acik){dinleDur();DN.acik=false;document.body.classList.remove("dinleniyor");document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));$("#dinleDugme").classList.remove("acik");$("#odakDinle")?.classList.remove("acik");return}
@@ -1065,7 +1069,7 @@ async function dinleOynat(s,a,faz=null){
   if(el){el.classList.add("okunuyor");const r=el.getBoundingClientRect(),m=$("#metin").getBoundingClientRect();if(r.top<m.top+40||r.bottom>m.bottom-110)el.scrollIntoView({block:"center",behavior:"smooth"})}
   $("#calYer").textContent=`${s}:${a}${faz==="tr"?" · TR":faz==="besmele"?" · ﷽":""}`;$("#calOyna").textContent="⏸";
   try{localStorage.setItem("dinle_yer",JSON.stringify({s,a}))}catch(e){}
-  const _p=sesCal(sesUrl(s,a,faz));SES.playbackRate=+DN.hiz;oynaDurumu(true);
+  const _p=sesCal(sesUrl(s,a,faz));hizUygula();oynaDurumu(true);
   try{await _p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
   medyaBilgi();onYukle()}
 function sonraki(){ // şimdiki fazdan sonra ne çalacak
@@ -1181,7 +1185,7 @@ function ezGoster(){
 async function ezCal(){EZ.devam=true;
   const x=EZ.adimlar[EZ.i];if(!x){ezBitti();return}
   ezGoster();const a=x.ayetler[EZ.j];
-  const _p=sesCal(`/api/ses/tilavet/${DN.kari}/${EZ.s}/${a}.mp3`);SES.playbackRate=1;oynaDurumu(true);ezMedya(a);
+  const _p=sesCal(`/api/ses/tilavet/${DN.kari}/${EZ.s}/${a}.mp3`);hizUygula();oynaDurumu(true);ezMedya(a);
   try{await _p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);ezberDur()}return}
   const n=ezSonraki();if(n)SES_ON.src=`/api/ses/tilavet/${DN.kari}/${EZ.s}/${n}.mp3`}
 function ezSonraki(){const x=EZ.adimlar[EZ.i];if(!x)return null;if(EZ.j+1<x.ayetler.length)return x.ayetler[EZ.j+1];if(EZ.tekrar+1<x.n)return x.ayetler[0];const y=EZ.adimlar[EZ.i+1];return y?y.ayetler[0]:null}
@@ -1211,6 +1215,7 @@ SES.addEventListener("ended",()=>{if(!EZ.acik||!EZ.caliyor)return;if(EZ.sessiz){
 SES.addEventListener("error",()=>{if(EZ.acik&&EZ.caliyor){bildir("Tilavet alınamadı");ezberDur()}});
 function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
   modalAc(`<h3 style="margin-top:0">Ezber ayarları · ${esc(sureAdKisa(D.s))}</h3><div class="ez-form">
+  <label>Okuma hızı <select id="ezHiz" onchange="ezHizAyarla(+this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
   <label>Başlangıç ayeti <input id="ezBas" type="number" min="1" max="${ays}" value="${EZ.s===D.s?EZ.bas:1}" style="width:70px"></label>
   <label>Yöntem <select id="ezYon"><option value="sayfa">Gruplar + Mushaf sayfası pekiştirme</option><option value="birikimli">Gruplar + önceki gruplarla birlikte</option><option value="ayet">Ayet ayet (1, 2, 1–2, 3, 1–3 …)</option></select></label>
   <label>Gruplama <select id="ezGrp"><option value="sabit">Sabit sayıda ayet</option><option value="uzunluk">Ayet uzunluğuna göre</option></select></label>
@@ -1222,7 +1227,7 @@ function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
   <label id="ezSonE">Sonunda tüm sure kaç kez <select id="ezSon">${ezSec([0,1,2,3,5],A.sonTum,n=>n||"yok")}</select></label>
   <label>Tekrarlar arası bekleme <select id="ezAra">${ezSec([0.3,0.6,1,2,3],A.ara,n=>n+" sn")}</select></label>
   </div><p class="kucuk" id="ezOnizle"></p><button class="btn" onclick="ezberAyarKaydet()">Uygula ve baştan başla</button>`);
-  $("#ezYon").value=A.yontem;$("#ezGrp").value=A.gruplama;$("#ezUz").value=A.uzunluk;$("#ezCok").value=A.enCok;$("#ezYeni").value=A.yeni;$("#ezBir").value=A.birlesik;$("#ezKap").value=A.kapsam;$("#ezAra").value=A.ara;
+  $("#ezHiz").value=String(ezHiz());$("#ezYon").value=A.yontem;$("#ezGrp").value=A.gruplama;$("#ezUz").value=A.uzunluk;$("#ezCok").value=A.enCok;$("#ezYeni").value=A.yeni;$("#ezBir").value=A.birlesik;$("#ezKap").value=A.kapsam;$("#ezAra").value=A.ara;
   const on=()=>{const sy=$("#ezYon").value==="sayfa",ay=$("#ezYon").value==="ayet",sb=$("#ezGrp").value==="sabit";
     $("#ezGrp").closest("label").style.display=ay?"none":"";$("#ezCokE").style.display=ay?"none":"";
     $("#ezUz").closest("label").style.display=sb||ay?"none":"";$("#ezCokE").firstChild.textContent=sb?"Her grupta ayet ":"Bir grupta en çok ayet ";
@@ -1235,7 +1240,7 @@ function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
     const dk=Math.round(sure/60),sa=dk>=60?`${Math.floor(dk/60)} sa ${dk%60} dk`:`${dk} dk`;
     const gl=p.g.map(k=>k.length>1?k[0]+"–"+k[k.length-1]:k[0]);
     $("#ezOnizle").innerHTML=`<b>${p.g.length} ${$("#ezYon").value==="ayet"?"ayet":"grup"}:</b> ${gl.length>40?gl.slice(0,40).join(" · ")+" …":gl.join(" · ")}<br>${pk.length?`<b>Pekiştirme:</b> ${pk.join(" · ")}<br>`:""}${p.adim.length} adım · ${say} ayet okunuşu · yaklaşık <b>${sa}</b>${dk>300?' <span style="color:var(--uyari)">— uzun sure: "son 3 grup" seçmek ya da başlangıç ayetini ilerletip parça parça çalışmak iyi olur</span>':""}`};
-  document.querySelectorAll(".ez-form select,.ez-form input").forEach(e=>e.onchange=on);on()}
+  document.querySelectorAll(".ez-form select:not(#ezHiz),.ez-form input").forEach(e=>e.onchange=on);on()}
 function ezSec(l,v,f=n=>n){if(!l.includes(+v))l=[...l,+v].sort((a,b)=>a-b);return l.map(n=>`<option value="${n}" ${+v===n?"selected":""}>${f(n)}</option>`).join("")}
 function ezFormOku(){return {yontem:$("#ezYon").value,gruplama:$("#ezGrp").value,sonTum:+$("#ezSon").value,uzunluk:$("#ezUz").value,enCok:+$("#ezCok").value,yeni:+$("#ezYeni").value,birlesik:+$("#ezBir").value,kapsam:$("#ezKap").value,ara:+$("#ezAra").value}}
 function ezberAyarKaydet(){ezberDur();EZ.ayar=ezFormOku();try{localStorage.setItem("ezber_ayar",JSON.stringify(EZ.ayar))}catch(e){}
@@ -1278,6 +1283,9 @@ function mMenu(){const sec=$("#mealSec");
 $("#ara").addEventListener("keydown",e=>{if(e.key==="Enter")document.body.classList.remove("m-ara")});
 document.addEventListener("click",e=>{if(document.body.classList.contains("m-ara")&&!e.target.closest("header"))document.body.classList.remove("m-ara")});
 mDurum();
+
+function ezHiz(){try{return +localStorage.getItem("ezber_hiz")||1}catch(e){return 1}}
+function ezHizAyarla(h){try{localStorage.setItem("ezber_hiz",h)}catch(e){};if(EZ.acik)hizUygula();bildir(`Ezber hızı: ${String(h).replace(".",",")}×`)}
 
 // Ezber adım listesi: istenen adımdan başla
 function ezAdimAdi(x){const ay=EZ.ayar.yontem==="ayet",r=x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;
