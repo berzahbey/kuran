@@ -281,8 +281,9 @@ body.ezber .ezber-bar{display:flex}
   .ezber-bar .satir{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
   .ezber-bar .satir button{grid-column:span 2;height:48px;font-size:20px;border-radius:12px;min-width:0;padding:0}
   .ezber-bar .satir button.ana{font-size:24px}
-  .ezber-bar .satir select{grid-column:span 6;width:100%;max-width:none;height:42px;font-size:15px}
-  #ezGizle{grid-column:span 4!important;height:42px!important;font-size:14px!important}
+  .ezber-bar .satir select{grid-column:span 4;width:100%;max-width:none;height:42px;font-size:15px}
+  #ezGizle{grid-column:span 3!important;height:42px!important;font-size:14px!important}
+  #ezListe{grid-column:span 3!important;height:42px!important;font-size:14px!important}
   #ezGizle{font-size:15px!important}
   body.odak .calar,body.odak .ezber-bar{bottom:env(safe-area-inset-bottom)}
   /* pencereler: alttan açılan sayfa */
@@ -340,6 +341,16 @@ body.ezber .sure-baslik h2,body.ezber .sure-baslik .kucuk,body.ezber .okuma-nav,
 body.ezber main .ayet{cursor:default}
 body.ezber-gizli main .ayet.ezber-grup{cursor:pointer}
 body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
+
+.ez-liste{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
+.ez-liste li{display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid var(--cizgi2);cursor:pointer;border-radius:8px}
+.ez-liste li:hover{background:var(--zemin2)}
+.ez-liste li.simdi{background:var(--vurgu2);font-weight:600}
+.ez-liste li .no{width:26px;text-align:right;color:var(--soluk);font-size:12px;flex-shrink:0}
+.ez-liste li .tur{flex:1}
+.ez-liste li .tur small{display:block;color:var(--soluk);font-weight:400;font-size:12px}
+.ez-liste li .isaret{width:22px;text-align:center;color:var(--vurgu)}
+.ez-liste li.alt{padding-left:26px}
 </style>
 </head>
 <body>
@@ -385,7 +396,7 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
   <button onclick="dinleAcKapa()" title="Kapat">✕</button>
 </div>
 <div class="calar ezber-bar" id="ezberBar">
-  <div class="durum" id="ezDurum">–</div>
+  <div class="durum" id="ezDurum" onclick="ezberListe()" title="Adım listesi" style="cursor:pointer">–</div>
   <div class="ilerleme"><i id="ezIlerleme" style="width:0"></i></div>
   <div class="satir">
     <button onclick="ezberAdim(-1)" title="Önceki adım">⏮</button>
@@ -394,6 +405,7 @@ body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
     <button onclick="ezberAyarAc()" title="Grup uzunluğu, tekrar sayıları, başlangıç ayeti">⚙</button>
     <button onclick="ezberAcKapa()" title="Ezberden çık">✕</button>
     <select id="ezKari" title="Kâri" onchange="DN.kari=this.value;dinleKaydet();$('#calKari').value=this.value"></select>
+    <button id="ezListe" onclick="ezberListe()" title="Adım listesi: istediğin gruptan başla">☰ Liste</button>
     <button id="ezGizle" onclick="ezberGizle()" title="Okunan grubun Arapçasını bulanıklaştır (kendini dene). Ayete dokununca görünür.">👁 Metni gizle</button>
   </div>
 </div>
@@ -1266,6 +1278,21 @@ function mMenu(){const sec=$("#mealSec");
 $("#ara").addEventListener("keydown",e=>{if(e.key==="Enter")document.body.classList.remove("m-ara")});
 document.addEventListener("click",e=>{if(document.body.classList.contains("m-ara")&&!e.target.closest("header"))document.body.classList.remove("m-ara")});
 mDurum();
+
+// Ezber adım listesi: istenen adımdan başla
+function ezAdimAdi(x){const ay=EZ.ayar.yontem==="ayet",r=x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;
+  if(x.tur==="yeni")return [ay?`Ayet ${ar}`:`Grup ${x.gi+1}`,ay?"yeni ayet":`ayet ${ar}`];
+  if(x.tur==="sayfa")return ["Pekiştirme",`Mushaf sayfası ${x.sayfa} · ayet ${ar}`];
+  if(x.tur==="tum")return ["Tüm sure",`ayet ${ar}`];
+  return ["Birlikte",`ayet ${ar}`]}
+function ezberListe(){if(!EZ.adimlar.length)return;
+  const li=EZ.adimlar.map((x,i)=>{const [a,b]=ezAdimAdi(x);
+    return `<li class="${i===EZ.i?"simdi":""} ${x.tur!=="yeni"?"alt":""}" onclick="ezberAdimaGit(${i})"><span class="no">${i+1}</span><span class="tur">${a}<small>${b} · ${x.n} tekrar</small></span><span class="isaret">${i<EZ.i?"✓":i===EZ.i?"▶":""}</span></li>`}).join("");
+  modalAc(`<h3 style="margin:0 0 4px">${esc(sureAdKisa(EZ.s))} · ezber adımları</h3><p class="kucuk" style="margin:0 0 10px">Bir adıma dokun, ezber oradan başlasın.</p><ul class="ez-liste">${li}</ul>`);
+  setTimeout(()=>document.querySelector(".ez-liste li.simdi")?.scrollIntoView({block:"center"}),30)}
+function ezberAdimaGit(i){const cal=EZ.caliyor;ezberDur();modalKapat();
+  EZ.i=Math.max(0,Math.min(EZ.adimlar.length-1,i));EZ.tekrar=0;EZ.j=0;EZ.devam=false;EZ.sessiz=false;ezKayit();ezGoster();
+  ezberOynaDur()}
 
 // Ayarlar > Sesler
 async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelector('#ayarSekme button[data-b="ses"].aktif'))return;
