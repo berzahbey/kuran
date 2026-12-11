@@ -2,7 +2,7 @@
 # Türkçe meal ses denemesi — dedplay sunucusunda çalıştırın:
 #   bash calistir.sh                 (tüm motorlar)
 #   bash calistir.sh piper xtts      (yalnız seçilenler)
-# Kendi sesinizle/beğendiğiniz bir sesle XTTS denemesi için bu klasöre 6-15 sn'lik temiz bir "referans.wav" koyun.
+# Seslendirme yalnız erkek sesiyle yapılır. Beğendiğiniz bir erkek sesiyle XTTS denemesi için bu klasöre 6-15 sn'lik temiz bir "referans.wav" koyun.
 # Örnekler uygulamada: Ayarlar > Sesler > "Türkçe ses denemeleri"
 cd "$(dirname "$0")"
 VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"

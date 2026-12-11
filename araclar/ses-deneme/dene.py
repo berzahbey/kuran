@@ -33,7 +33,7 @@ def piper(metin, cikti):
     import urllib.request
     from piper import PiperVoice
     HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR"
-    for ad in ("fahrettin", "fettah", "dfki"):
+    for ad in ("dfki",):   # fahrettin ve fettah piper-voices deposundan kaldırıldı
         m = f"/tmp/tr_TR-{ad}-medium.onnx"
         for uz in ("", ".json"):
             if not os.path.exists(m + uz): urllib.request.urlretrieve(f"{HF}/{ad}/medium/tr_TR-{ad}-medium.onnx{uz}", m + uz)
@@ -60,7 +60,7 @@ def xtts(metin, cikti):
     tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
     sr = tts.synthesizer.output_sample_rate
     ref = "/is/referans.wav"   # varsa bu sesin kopyasıyla da okur
-    sesler = [("damien", {"speaker": "Damien Black"}), ("ana", {"speaker": "Ana Florence"})]
+    sesler = [("damien", {"speaker": "Damien Black"})]   # yalnız erkek sesi
     if os.path.exists(ref): sesler.insert(0, ("referans", {"speaker_wav": ref}))
     for ad, k in sesler:
         try:
@@ -81,7 +81,7 @@ def edge(metin, cikti):
         mp3 = f"{cikti}/edge-{ses.split('-')[2].replace('Neural','').lower()}.mp3"
         await edge_tts.Communicate("\n\n".join(metin), ses, rate="-5%").save(mp3)
         print("tamam: edge", ses, flush=True)
-    for s in ("tr-TR-AhmetNeural", "tr-TR-EmelNeural"): asyncio.run(bir(s))
+    for s in ("tr-TR-AhmetNeural",): asyncio.run(bir(s))   # yalnız erkek sesi
 
 if __name__ == "__main__":
     motor, meal, cikti = sys.argv[1:4]
