@@ -920,7 +920,7 @@ document.addEventListener("keydown",e=>{if(!DN.acik||e.code!=="Space"||/INPUT|SE
 
 // Ayarlar > Sesler
 async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelector('#ayarSekme button[data-b="ses"].aktif'))return;
-  const [k,d]=await Promise.all([api("/api/ses/kariler"),api("/api/ses/durum")]);
+  const [k,d,dn]=await Promise.all([api("/api/ses/kariler"),api("/api/ses/durum"),api("/api/ses/deneme").catch(()=>[])]);
   const yuzde=x=>Math.floor(x.inen/x.toplam*100);
   g.innerHTML=`<p class="kucuk" style="margin-top:0">Tilavetler sunucuya ayet ayet indirilir ve internetsiz çalınır. İnmemiş bir ayet çalınırsa o an indirilir. <b>M</b> = Mücemma (Kral Fahd Kompleksi) kaydı, serbest kullanım.</p>
   <table class="ses-tablo">${k.map(x=>`<tr><td><b>${esc(x.ad)}</b>${x.tarz!=="Mürettel"?` <span class="kucuk">${x.tarz}</span>`:""}${x.mucemma?' <span class="rozet">M</span>':""}</td>
@@ -928,7 +928,8 @@ async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelecto
    <td class="kucuk" style="white-space:nowrap">${x.inen>=x.toplam?"✓ tamam":x.iniyor?`iniyor %${yuzde(x)}`:x.sirada?"sırada":x.inen?`%${yuzde(x)}`:""}</td>
    <td>${x.inen<x.toplam&&!x.iniyor&&!x.sirada?`<button class="btn ikincil" onclick="sesIndir('${x.id}')">İndir</button>`:""}</td></tr>`).join("")}</table>
   <p class="kucuk">${d.aktif?`İndiriliyor: ${d.biten}/${d.toplam}${d.hata?` (${d.hata} hata)`:""} <button class="btn ikincil" onclick="api('/api/ses/durdur',{method:'POST'}).then(seslerCiz)">Durdur</button>`:"Şu an indirme yok."}</p>
-  <p class="kucuk"><b>Türkçe meal sesi:</b> ${d.meal?`${d.meal} / ${d.toplam} ayet hazır.`:"henüz yok."}</p>`;
+  <p class="kucuk"><b>Türkçe meal sesi:</b> ${d.meal?`${d.meal} / ${d.toplam} ayet hazır.`:"henüz yok."}</p>
+  ${dn.length?`<h4 style="margin-bottom:4px">Türkçe ses denemeleri</h4><p class="kucuk" style="margin-top:0">Fâtiha, Mülk 1-4 ve Kalem 4 her motorla okundu.</p><table class="ses-tablo">${dn.map(f=>`<tr><td style="white-space:nowrap"><b>${esc(f.replace(/\.(wav|mp3)$/,""))}</b></td><td style="width:100%"><audio controls preload="none" src="/api/ses/deneme/${encodeURIComponent(f)}" style="width:100%;min-width:240px;height:36px"></audio></td></tr>`).join("")}</table>`:""}`;
   if(d.aktif)setTimeout(seslerCiz,4000)}
 async function sesIndir(id){await api("/api/ses/indir",{method:"POST",body:JSON.stringify({kariler:[id]})});seslerCiz()}
 

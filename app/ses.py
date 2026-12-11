@@ -145,3 +145,17 @@ def meal_var():
         for f in os.listdir(MEAL_SES):
             if f.endswith(".mp3") and len(f) == 10: sonuc.setdefault(int(f[:3]), []).append(int(f[3:6]))
     return sonuc
+
+# ---------------- Türkçe ses denemeleri (araclar/ses-deneme çıktıları) ----------------
+DENEME = os.path.join(SES, "deneme")
+
+@router.get("/api/ses/deneme")
+def deneme_liste():
+    if not os.path.isdir(DENEME): return []
+    return sorted(f for f in os.listdir(DENEME) if f.endswith((".wav", ".mp3")))
+
+@router.get("/api/ses/deneme/{ad}")
+def deneme_dosya(ad: str):
+    yol = os.path.join(DENEME, os.path.basename(ad))
+    if not os.path.exists(yol): raise HTTPException(404, "yok")
+    return FileResponse(yol, media_type="audio/mpeg" if ad.endswith(".mp3") else "audio/wav", headers={"Cache-Control": "no-cache"})
