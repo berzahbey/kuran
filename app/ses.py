@@ -159,3 +159,18 @@ def deneme_dosya(ad: str):
     yol = os.path.join(DENEME, os.path.basename(ad))
     if not os.path.exists(yol): raise HTTPException(404, "yok")
     return FileResponse(yol, media_type="audio/mpeg" if ad.endswith(".mp3") else "audio/wav", headers={"Cache-Control": "no-cache"})
+
+# ---------------- Sessizlik (kilit ekranında beklemeler için) ----------------
+# iOS kilit ekranında sayfa zamanlayıcılarını durdurur; tekrarlar arası bekleme sessiz ses çalınarak yapılır.
+from fastapi.responses import Response
+import struct as _st
+_sessiz = {}
+
+@router.get("/api/ses/sessiz/{ms}.wav")
+def sessiz(ms: int):
+    ms = max(100, min(10000, ms))
+    if ms not in _sessiz:
+        sr = 8000; n = sr * ms // 1000
+        _sessiz[ms] = (b"RIFF" + _st.pack("<I", 36 + n) + b"WAVEfmt " + _st.pack("<IHHIIHH", 16, 1, 1, sr, sr, 1, 8)
+                       + b"data" + _st.pack("<I", n) + b"\x80" * n)
+    return Response(_sessiz[ms], media_type="audio/wav", headers={"Cache-Control": "public, max-age=31536000"})

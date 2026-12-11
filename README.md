@@ -47,6 +47,12 @@ Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça meti
 - **👁 Metni gizle**: okunan grubun Arapçası bulanıklaşır, ayete dokununca görünür (kendini sınama).
 - İlerleme her sure için cihazda saklanır; kapatıp açınca kaldığın adımdan sürer. ⏮ ⏭ adımlar arası, Boşluk oynat/duraklat.
 
+## iPhone'da kullanım
+- Safari'de açıp **Paylaş → Ana Ekrana Ekle** ile uygulama gibi kullanılır.
+- Telefonda alt çubuk: **Sureler · Dinle · Ezber · Arapça · Daha**. Sure listesi bir düğmeyle açılır, seçince kapanır (masaüstünde de).
+- **Kilit ekranı ve kulaklık:** dinleme ve ezber ekran kilitliyken sürer; kulaklıkla/kilit ekranından oynat-duraklat, ileri-geri (ezberde adım atlar). Duraklatınca aynı yerden devam eder; uygulama kapatılıp açılınca da kaldığı ayet/adımdan sürer. Ezberdeki tekrar araları sessiz sesle yapılır (iOS kilit ekranında zamanlayıcıları durdurduğu için).
+- Uygulama son açılan sureyle açılır.
+
 ## Kurulum (dedplay / ZimaOS)
 1. ZimaOS → App Store → **Custom Install** → **Import** → bu depodaki `docker-compose.yml` içeriğini yapıştırın → Install.
    Komut satırından: `curl -O https://raw.githubusercontent.com/berzahbey/kuran/main/docker-compose.yml && docker compose up -d`

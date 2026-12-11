@@ -2,7 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kur'ân">
 <title>Dedplay Kur'ân-ı Kerîm Çalışma</title>
 <link rel="icon" type="image/svg+xml" href="/static/ikon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
@@ -43,11 +47,15 @@ header input{flex:1;min-width:120px;max-width:380px}
 header select{max-width:230px;min-width:90px}
 header label{flex-shrink:0}
 @media (max-width:1100px){header .etiket-yazi{display:none} header select{max-width:150px}}
-@media (max-width:900px){header h1{font-size:0} header h1 img{margin:0}}
+@media (max-width:1450px){header h1{font-size:0} header h1 img{margin:0}}
 header button{white-space:nowrap;flex-shrink:0;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px}
 header button:hover{background:rgba(255,255,255,.28)}
-.duzen{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.15fr);height:calc(100vh - 46px)}
-.duzen.panel-kapali{grid-template-columns:220px minmax(0,1fr) 0}
+.duzen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);height:calc(100vh - 46px)}
+.duzen.panel-kapali{grid-template-columns:minmax(0,1fr) 0}
+nav#sureler{display:none;position:fixed;top:46px;left:0;bottom:0;width:300px;z-index:44;box-shadow:6px 0 30px rgba(0,0,0,.18)}
+body.m-sureler nav#sureler{display:block}
+.m-perde{display:none;position:fixed;inset:0;z-index:43;background:rgba(0,0,0,.25)}body.m-sureler .m-perde{display:block}
+#sureDugme{font-weight:600}
 nav#sureler{overflow:auto;border-right:1px solid var(--cizgi);background:var(--nav)}
 nav#sureler input{width:calc(100% - 16px);margin:8px;padding:6px;border:1px solid var(--cizgi);border-radius:6px}
 .sure-oge{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--cizgi2)}
@@ -193,7 +201,7 @@ mark{background:#ffe9a8}
 
 /* ---- Dinleme çubuğu ---- */
 .calar{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:12px;z-index:40;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:14px;padding:7px 10px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-width:calc(100vw - 24px);font-size:13px}
-body.dinleniyor .calar{display:flex}
+body.dinleniyor #calar{display:flex}
 body.dinleniyor main#metin{padding-bottom:110px}
 .calar button{border:1px solid var(--cizgi);background:var(--zemin2);color:var(--yazi);border-radius:9px;min-width:36px;height:34px;cursor:pointer;font-size:15px}
 .calar button.ana{background:var(--vurgu);color:#fff;border-color:var(--vurgu);min-width:46px;font-size:17px}
@@ -219,11 +227,89 @@ body.ezber-gizli main .ayet.ezber-grup.goster .ar{filter:none}
 body.ezber .ezber-bar{display:flex}
 .ez-form label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--cizgi2)}
 .ez-form select,.ez-form input{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:6px;padding:4px 6px}
+
+/* ================= Telefon (iPhone) düzeni ================= */
+.mob,.mob-alt{display:none}
+@media (max-width:760px){
+  html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{font-size:16px}
+  header{padding:calc(6px + env(safe-area-inset-top)) 8px 6px;gap:6px;height:auto;min-height:52px;box-sizing:border-box}
+  header>*:not(.mob):not(#ara){display:none!important}
+  header .mob{display:flex;align-items:center;justify-content:center}
+  header button.mob{min-width:44px;height:44px;padding:0 10px;font-size:20px;border-radius:10px}
+  .m-baslik{flex:1;min-width:0;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;justify-content:center;gap:4px}
+  .m-baslik small{font-weight:400;opacity:.8;font-size:13px}
+  header #ara{display:none;position:absolute;left:8px;right:8px;top:calc(100% + 6px);max-width:none;font-size:16px;padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  body.m-ara header #ara{display:block}
+  .duzen,.duzen.panel-kapali{display:block;height:auto}
+  main#metin{height:calc(100dvh - 52px - env(safe-area-inset-top) - 62px - env(safe-area-inset-bottom));padding:14px 14px 40px;-webkit-overflow-scrolling:touch}
+  body.dinleniyor main#metin,body.ezber main#metin{padding-bottom:190px}
+  .sure-baslik{margin:2px 0 12px}.sure-baslik .ar{font-size:26px}.sure-baslik h2{font-size:20px;margin:4px 0}
+  .sure-baslik .kucuk{display:block;line-height:2}
+  .odak-dugme{padding:6px 10px;font-size:13px}
+  .ayet{padding:10px 8px;margin-bottom:6px}
+  .ayet .ar{font-size:calc(24px*var(--ar-boy));line-height:2.05}
+  .okuma-nav button{padding:12px 16px;font-size:15px}
+  /* sure listesi: tam ekran katman */
+  nav#sureler{display:none;position:fixed;inset:0;width:auto;box-shadow:none;z-index:45;background:var(--nav);padding-top:env(safe-area-inset-top);overflow:auto}
+  body.m-sureler nav#sureler{display:block}
+  nav#sureler input{position:sticky;top:0;z-index:2;font-size:16px;padding:12px;margin:0;width:100%;box-sizing:border-box;border-radius:0;border-width:0 0 1px}
+  .sure-oge{padding:12px 16px;min-height:52px;box-sizing:border-box}
+  .m-kapat{display:flex!important;position:sticky;top:0;z-index:3;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--vurgu);color:#fff;font-weight:600;font-size:17px}
+  .m-kapat button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;min-width:44px;height:40px;font-size:18px}
+  /* ayet paneli: tam ekran katman */
+  aside#panel{display:none;position:fixed;inset:0;z-index:46;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);border:0}
+  .duzen:not(.panel-kapali) aside#panel{display:flex}
+  .panel-ust .baslik button{min-width:40px;height:38px;font-size:16px}
+  .sekmeler{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;flex-wrap:nowrap!important;display:flex}
+  .sekmeler button{flex-shrink:0;padding:10px 12px;font-size:14px}
+  /* alt sekme çubuğu */
+  .mob-alt{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:42;background:var(--kart);border-top:1px solid var(--cizgi);padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}
+  .mob-alt button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--soluk);font-size:11px;padding:6px 0;min-height:52px;border-radius:10px}
+  .mob-alt button b{font-size:21px;line-height:1;font-weight:400}
+  .mob-alt button.acik{color:var(--vurgu);background:var(--vurgu2)}
+  body.odak .mob-alt{display:none}
+  /* dinleme ve ezber çubukları */
+  .calar,.ezber-bar{left:0;right:0;width:auto;max-width:none;margin:0;bottom:calc(62px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 10px 8px;display:none;gap:8px;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+  body.dinleniyor #calar{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;row-gap:6px}
+  #calar .yer{grid-column:1/-1;order:-1;font-size:14px;min-width:0}
+  #calar button{height:48px;font-size:20px;border-radius:12px}
+  #calar button.ana{font-size:24px}
+  #calar select{grid-column:span 2;max-width:none;width:100%;height:40px;font-size:15px;order:2}
+  body.ezber .ezber-bar{display:flex}
+  .ezber-bar .durum{font-size:14px}
+  .ezber-bar .satir{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+  .ezber-bar .satir button{grid-column:span 2;height:48px;font-size:20px;border-radius:12px;min-width:0;padding:0}
+  .ezber-bar .satir button.ana{font-size:24px}
+  .ezber-bar .satir select{grid-column:span 6;width:100%;max-width:none;height:42px;font-size:15px}
+  #ezGizle{grid-column:span 4!important;height:42px!important;font-size:14px!important}
+  #ezGizle{font-size:15px!important}
+  body.odak .calar,body.odak .ezber-bar{bottom:env(safe-area-inset-bottom)}
+  /* pencereler: alttan açılan sayfa */
+  .modal-arka{align-items:flex-end}
+  .modal{width:100vw;max-height:88dvh;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+  .modal .kapat{font-size:26px;width:44px;height:44px}
+  .gorunum-satir{grid-template-columns:1fr 1fr;row-gap:6px}
+  .ez-form label{min-height:44px}.ez-form select,.ez-form input{font-size:16px;padding:8px}
+  .m-menu button{display:flex;width:100%;align-items:center;gap:12px;padding:14px 8px;font-size:17px;background:none;border:0;border-bottom:1px solid var(--cizgi2);color:var(--yazi);text-align:left}
+  .m-menu button b{width:28px;text-align:center;font-weight:400;font-size:20px}
+  .m-menu select{width:100%;font-size:16px;padding:10px;margin:6px 0 10px;border-radius:8px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi)}
+  .odak-cik{opacity:.9;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:none;text-align:right}
+  body.odak .odak-cik{display:block}
+  .odak-cik .btn{padding:8px 10px;margin:2px}
+  #arastirma,#okuyucu{padding-top:env(safe-area-inset-top)}
+  .ar-ust{padding:8px 10px}
+  .dn-pop{left:10px!important;right:10px;max-width:none}
+}
 </style>
 </head>
 <body>
 <header>
+  <button class="mob" onclick="mSureler(true)" title="Sureler" aria-label="Sureler">☰</button>
+  <div class="mob m-baslik" id="mBaslik" onclick="mSureler(true)">Kur'ân-ı Kerîm</div>
+  <button class="mob" onclick="mAra()" title="Ara" aria-label="Ara">⌕</button>
   <h1><img src="/static/ikon.svg" alt="" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px;border-radius:6px">Dedplay Kur'ân-ı Kerîm Çalışma</h1>
+  <button id="sureDugme" onclick="mSureler(!document.body.classList.contains('m-sureler'))" title="Sure seç">☰ Sureler</button>
   <input id="ara" placeholder="Ara: Arapça veya Türkçe (örn. القلم, sabır)…">
   <label style="font-size:13px;white-space:nowrap"><span class="etiket-yazi">Karşılaştır: </span><select id="mealSec" title="Yalın mealin altında gösterilecek karşılaştırma meali"></select></label>
   <button id="dilDugme" onclick="dilDegistir()" title="Ana meali Türkçe / Osmanlıca göster">Türkçe ⇄ عثمانلیجه</button>
@@ -235,11 +321,19 @@ body.ezber .ezber-bar{display:flex}
   <button onclick="ayarlarAc()" title="Görünüm ve kaynaklar">⚙ Ayarlar</button>
 </header>
 <div class="duzen panel-kapali" id="duzen">
-  <nav id="sureler"><input id="sureFiltre" placeholder="Sure ara…"><div id="sureListe"></div></nav>
+  <nav id="sureler"><div class="m-kapat" style="display:none"><span>Sureler</span><button onclick="mSureler(false)" aria-label="Kapat">✕</button></div><input id="sureFiltre" placeholder="Sure ara…"><div id="sureListe"></div></nav>
   <main id="metin"><div class="bos">Soldan bir sure seçin.</div></main>
   <div class="odak-cik"><button class="btn ikincil" onclick="odakBoy(-10)" title="Yazıyı küçült">A−</button> <button class="btn ikincil" onclick="odakBoy(10)" title="Yazıyı büyüt">A+</button> <button class="btn ikincil" onclick="ayarlarAc('gorunum')" title="Tema, yazı tipi, renk ve sayfa ayarları">Aa</button> <button class="btn ikincil" id="odakAr" onclick="arapcaDegistir()" title="Arapça aslını göster/gizle (A tuşu)">ع Arapça</button> <button class="btn ikincil" id="odakDil" onclick="dilDegistir()" title="Türkçe ⇄ Osmanlıca (O tuşu)">Türkçe ⇄ عثمانلیجه</button> <button class="btn ikincil" id="odakDinle" onclick="dinleAcKapa()" title="Dinle">▶ Dinle</button> <button class="btn ikincil" id="odakEzber" onclick="ezberAcKapa()" title="Ezber">🧠 Ezber</button> <button class="btn ikincil" id="odakCik" onclick="odak(false)" title="Okuma modundan çık (Esc)">✕ Okuma modu</button></div>
   <aside id="panel"></aside>
 </div>
+<div class="m-perde" onclick="mSureler(false)"></div>
+<nav class="mob-alt" id="mobAlt">
+  <button onclick="mSureler(true)"><b>☰</b>Sureler</button>
+  <button id="mDinle" onclick="dinleAcKapa()"><b>▶</b>Dinle</button>
+  <button id="mEzber" onclick="ezberAcKapa()"><b>🧠</b>Ezber</button>
+  <button id="mAr" onclick="arapcaDegistir()"><b>ع</b>Arapça</button>
+  <button onclick="mMenu()"><b>⋯</b>Daha</button>
+</nav>
 <div class="calar" id="calar">
   <button onclick="dinleAdim(-1)" title="Önceki ayet">⏮</button>
   <button class="ana" id="calOyna" onclick="dinleOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
@@ -258,10 +352,10 @@ body.ezber .ezber-bar{display:flex}
     <button onclick="ezberAdim(-1)" title="Önceki adım">⏮</button>
     <button class="ana" id="ezOyna" onclick="ezberOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
     <button onclick="ezberAdim(1)" title="Sonraki adım (bu grubu geç)">⏭</button>
-    <select id="ezKari" title="Kâri" onchange="DN.kari=this.value;dinleKaydet();$('#calKari').value=this.value"></select>
-    <button id="ezGizle" onclick="ezberGizle()" title="Okunan grubun Arapçasını bulanıklaştır (kendini dene). Ayete dokununca görünür.">👁 Metni gizle</button>
     <button onclick="ezberAyarAc()" title="Grup uzunluğu, tekrar sayıları, başlangıç ayeti">⚙</button>
     <button onclick="ezberAcKapa()" title="Ezberden çık">✕</button>
+    <select id="ezKari" title="Kâri" onchange="DN.kari=this.value;dinleKaydet();$('#calKari').value=this.value"></select>
+    <button id="ezGizle" onclick="ezberGizle()" title="Okunan grubun Arapçasını bulanıklaştır (kendini dene). Ayete dokununca görünür.">👁 Metni gizle</button>
   </div>
 </div>
 <div class="modal-arka" id="modalArka" onclick="if(event.target===this)modalKapat()"><div class="modal"><button class="kapat" onclick="modalKapat()">×</button><div id="modalIcerik"></div></div></div>
@@ -313,7 +407,7 @@ async function basla(){
   const ml=await api("/api/meal-kaynaklari"); MEAL_LISTE=ml; const sel=$("#mealSec");
   sel.innerHTML=`<option value="">${t("— yok —")}</option>`+ml.filter(m=>DILLER[m.dil]||m.dil===UI).sort((a,b)=>Object.keys(DILLER).indexOf(a.dil)-Object.keys(DILLER).indexOf(b.dil)).map(m=>`<option value="${m.id}">${esc(m.dil===(UI==="Turkish"?"Turkish":UI)?"":(UI==="Turkish"?DILLER[m.dil]:m.dil)+": ")}${esc(m.yazar)}</option>`).join("");
   sel.value=D.meal; sel.onchange=()=>{D.meal=sel.value;try{localStorage.setItem("karsilastir",D.meal)}catch(e){};if(D.s)sureAc(D.s,D.a)};
-  const h=location.hash.match(/(\d+)(?::(\d+))?/); sureAc(h?+h[1]:1,h&&h[2]?+h[2]:null);
+  const h=location.hash.match(/(\d+)(?::(\d+))?/); let son=1;try{son=+localStorage.getItem("son_sure")||1}catch(e){} sureAc(h?+h[1]:son,h&&h[2]?+h[2]:null);
 }
 function sureListe(){
   const f=$("#sureFiltre").value.toLowerCase();
@@ -880,7 +974,9 @@ function ayarlarAc(b="gorunum"){
 // ---------------- Dinleme: Arapça tilavet + Türkçe meal ----------------
 const DN=(()=>{let k={};try{k=JSON.parse(localStorage.getItem("dinle")||"{}")}catch(e){}
   return {acik:false,caliyor:false,s:null,a:null,faz:null,tekrar_i:0,kari:k.kari||"huzeyfi",mod:k.mod||"artr",hiz:k.hiz||"1",tekrar:k.tekrar||"1",kariler:[],mealVar:{},trUyari:false}})();
-const SES=new Audio(); SES.preload="auto";
+const SES=new Audio(); SES.preload="auto"; SES.setAttribute("playsinline","");
+function sesCal(url){SES._gecis=true;SES.src=url;const p=SES.play();p.finally(()=>{SES._gecis=false}).catch(()=>{});return p}
+function oynaDurumu(c){try{navigator.mediaSession.playbackState=c?"playing":"paused"}catch(e){}}
 const SES_ON=new Audio(); SES_ON.preload="auto";   // sıradaki dosyayı önceden yükler
 function dinleKaydet(){try{localStorage.setItem("dinle",JSON.stringify({kari:DN.kari,mod:DN.mod,hiz:DN.hiz,tekrar:DN.tekrar}))}catch(e){}}
 async function dinleKarilerYukle(){
@@ -896,6 +992,8 @@ async function dinleAcKapa(){
   if(EZ.acik)ezberAcKapa();
   DN.acik=true;document.body.classList.add("dinleniyor");$("#dinleDugme").classList.add("acik");$("#odakDinle")?.classList.add("acik");
   await dinleKarilerYukle();
+  let k=null;try{k=JSON.parse(localStorage.getItem("dinle_yer")||"null")}catch(e){}
+  if(k&&(!D.s||k.s===D.s)){bildir(`Kaldığın yerden: ${sureAdKisa(k.s)} ${k.s}:${k.a}`);return dinleOynat(k.s,k.a)}
   if(!D.s)await sureAc(1);
   const y=okunanAyet();const a=D.a||(y?+y.id.slice(2):1);
   dinleOynat(D.s,a)}
@@ -915,8 +1013,9 @@ async function dinleOynat(s,a,faz=null){
   const el=document.getElementById("ay"+a);
   if(el){el.classList.add("okunuyor");const r=el.getBoundingClientRect(),m=$("#metin").getBoundingClientRect();if(r.top<m.top+40||r.bottom>m.bottom-110)el.scrollIntoView({block:"center",behavior:"smooth"})}
   $("#calYer").textContent=`${s}:${a}${faz==="tr"?" · TR":faz==="besmele"?" · ﷽":""}`;$("#calOyna").textContent="⏸";
-  SES.src=sesUrl(s,a,faz);SES.playbackRate=+DN.hiz;
-  try{await SES.play()}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
+  try{localStorage.setItem("dinle_yer",JSON.stringify({s,a}))}catch(e){}
+  const _p=sesCal(sesUrl(s,a,faz));SES.playbackRate=+DN.hiz;oynaDurumu(true);
+  try{await _p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
   medyaBilgi();onYukle()}
 function sonraki(){ // şimdiki fazdan sonra ne çalacak
   const {s,a,faz}=DN;
@@ -930,9 +1029,9 @@ SES.onended=()=>{if(!DN.caliyor)return;const n=sonraki();if(n[3])DN.tekrar_i++;d
 SES.onerror=()=>{if(!DN.caliyor||!SES.src)return;
   if(DN.faz==="tr"){SES.onended();return}
   bildir("Tilavet alınamadı (sunucu internete bağlı mı?)");dinleDur()};
-function dinleDur(){DN.caliyor=false;SES.pause();$("#calOyna").textContent="▶"}
+function dinleDur(){DN.caliyor=false;SES.pause();$("#calOyna").textContent="▶";oynaDurumu(false)}
 function dinleOynaDur(){if(DN.caliyor){dinleDur();return}
-  if(DN.s&&!SES.ended&&SES.src&&SES.currentTime>0&&DN.s===D.s){DN.caliyor=true;SES.play();$("#calOyna").textContent="⏸";return}
+  if(DN.s&&!SES.ended&&SES.src&&SES.currentTime>0&&DN.s===D.s&&!/sessiz/.test(SES.src)){DN.caliyor=true;SES.play();$("#calOyna").textContent="⏸";oynaDurumu(true);return}
   const y=okunanAyet();dinleOynat(D.s||1,DN.s===D.s&&DN.a?DN.a:(y?+y.id.slice(2):1))}
 function dinleAdim(d){if(!DN.s){dinleOynaDur();return}let s=DN.s,a=DN.a+d;
   if(a<1){if(s>1){s--;a=D.sureler[s-1]?.ayet||1}else a=1}
@@ -940,11 +1039,20 @@ function dinleAdim(d){if(!DN.s){dinleOynaDur();return}let s=DN.s,a=DN.a+d;
 function V_AYET(s){return [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6][s-1]}
 function medyaBilgi(){if(!("mediaSession" in navigator))return;const k=DN.kariler.find(x=>x.id===DN.kari);
   try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(DN.s)} ${DN.s}:${DN.a}`,artist:DN.faz==="tr"?"Türkçe meal":(k?k.ad:""),album:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
-if("mediaSession" in navigator){try{
-  navigator.mediaSession.setActionHandler("play",()=>{if(!DN.caliyor)dinleOynaDur()});
-  navigator.mediaSession.setActionHandler("pause",()=>dinleDur());
-  navigator.mediaSession.setActionHandler("previoustrack",()=>dinleAdim(-1));
-  navigator.mediaSession.setActionHandler("nexttrack",()=>dinleAdim(1))}catch(e){}}
+if("mediaSession" in navigator){try{   // kilit ekranı ve kulaklık düğmeleri: ezber açıksa ezberi, değilse dinlemeyi yönetir
+  const ms=navigator.mediaSession;
+  ms.setActionHandler("play",()=>{if(EZ.acik){if(!EZ.caliyor)ezberOynaDur()}else if(DN.acik){if(!DN.caliyor)dinleOynaDur()}else dinleAcKapa()});
+  ms.setActionHandler("pause",()=>{if(EZ.acik){EZ.devam=true;ezberDur()}else dinleDur()});
+  ms.setActionHandler("nexttrack",()=>{EZ.acik?ezberAdim(1):dinleAdim(1)});
+  ms.setActionHandler("previoustrack",()=>{EZ.acik?ezberAdim(-1):dinleAdim(-1)});
+  try{ms.setActionHandler("stop",()=>{EZ.acik?ezberDur():dinleDur()})}catch(e){}
+}catch(e){}}
+// Ses dışarıdan durdurulursa (kulaklık çıkarıldı, arama geldi) durum düğmelere yansısın; devam edince aynı yerden sürer
+SES.addEventListener("pause",()=>{if(SES.ended||SES._gecis)return;
+  if(DN.caliyor){DN.caliyor=false;$("#calOyna").textContent="▶"}
+  if(EZ.caliyor){EZ.caliyor=false;EZ.devam=true;$("#ezOyna").textContent="▶"}oynaDurumu(false)});
+function ezMedya(a){if(!("mediaSession" in navigator))return;const x=EZ.adimlar[EZ.i],k=DN.kariler.find(z=>z.id===DN.kari);
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`Ezber · ${sureAdKisa(EZ.s)} ${EZ.s}:${a}`,artist:`${x.tur==="sayfa"?"Pekiştirme":x.tur==="tum"?"Tüm sure":x.tur==="birlesik"?"Birlikte":"Grup "+(x.gi+1)} · tekrar ${EZ.tekrar+1}/${x.n}`,album:k?k.ad:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
 // Dinlerken bir ayete dokununca okuma oradan sürer
 {const _as=ayetSec;ayetSec=function(s,a){if(DN.acik&&DN.caliyor&&a>0&&s===DN.s&&a!==DN.a)dinleOynat(s,a);return _as(s,a)}}
 document.addEventListener("keydown",e=>{if(!DN.acik||e.code!=="Space"||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();dinleOynaDur()});
@@ -991,20 +1099,21 @@ function ezberPlan(ayetler,bas){
       adim.push({tur:"birlesik",gi:i,ilk,ayetler:g.slice(ilk,i+1).flat(),n:+A.birlesik})}});
   if(A.kapsam!=="hepsi"&&g.length>+A.kapsam&&+A.birlesik>0)adim.push({tur:"tum",gi:g.length-1,ayetler:g.flat(),n:Math.min(3,+A.birlesik)});
   return {g,adim}}
-function ezKayit(){try{localStorage.setItem("ezber_"+EZ.s,JSON.stringify({bas:EZ.bas,i:EZ.i,ayar:EZ.ayar}))}catch(e){}}
+function ezKayit(){try{localStorage.setItem("ezber_son",EZ.s)}catch(e){}try{localStorage.setItem("ezber_"+EZ.s,JSON.stringify({bas:EZ.bas,i:EZ.i,ayar:EZ.ayar}))}catch(e){}}
 async function ezberAcKapa(){
   if(EZ.acik){ezberDur();EZ.acik=false;document.body.classList.remove("ezber","ezber-gizli");ezTemizle();$("#ezberDugme").classList.remove("acik");$("#odakEzber")?.classList.remove("acik");return}
   if(DN.acik)dinleAcKapa();
   EZ.acik=true;document.body.classList.add("ezber");$("#ezberDugme").classList.add("acik");$("#odakEzber")?.classList.add("acik");
   if(!DN.kariler.length)await dinleKarilerYukle();
   $("#ezKari").innerHTML=$("#calKari").innerHTML;$("#ezKari").value=DN.kari;
-  if(!D.s)await sureAc(1);else ezberHazirla(D.s,null)}
+  let son=null;try{son=+localStorage.getItem("ezber_son")||null}catch(e){}
+  if(!D.s)await sureAc(son||1);else ezberHazirla(D.s,null)}
 function ezberHazirla(s,bas){
   let k=null;try{k=JSON.parse(localStorage.getItem("ezber_"+s)||"null")}catch(e){}
   EZ.s=s;EZ.bas=bas||(k&&k.bas)||1;
   const plan=ezberPlan(D.sureVeri.ayetler,EZ.bas);EZ.g=plan.g;EZ.adimlar=plan.adim;
   EZ.i=(!bas&&k&&k.bas===EZ.bas&&JSON.stringify(k.ayar)===JSON.stringify(EZ.ayar))?Math.min(k.i,EZ.adimlar.length-1):0;
-  EZ.tekrar=0;EZ.j=0;ezGoster();
+  EZ.tekrar=0;EZ.j=0;EZ.devam=false;EZ.sessiz=false;ezGoster();
   if(EZ.i>0)bildir(`Kaldığın yerden: adım ${EZ.i+1}/${EZ.adimlar.length}`)}
 function ezTemizle(){document.querySelectorAll(".ayet.ezber-grup,.ayet.okunuyor,.ayet.goster").forEach(e=>e.classList.remove("ezber-grup","okunuyor","goster"))}
 function ezGoster(){
@@ -1016,11 +1125,11 @@ function ezGoster(){
   const tur=x.tur==="yeni"?`Yeni grup ${x.gi+1}/${EZ.g.length}`:x.tur==="tum"?"Tüm sure":x.tur==="sayfa"?`Pekiştirme: sayfa ${x.sayfa}`:`Birlikte: grup ${x.ilk+1}–${x.gi+1}`;
   $("#ezDurum").innerHTML=`<b>${esc(sureAdKisa(EZ.s))}</b> · ${tur} · ayet <b>${aralik}</b> · tekrar <b>${EZ.tekrar+1}/${x.n}</b>`;
   $("#ezIlerleme").style.width=Math.round(EZ.i/EZ.adimlar.length*100)+"%"}
-async function ezCal(){
+async function ezCal(){EZ.devam=true;
   const x=EZ.adimlar[EZ.i];if(!x){ezBitti();return}
   ezGoster();const a=x.ayetler[EZ.j];
-  SES.src=`/api/ses/tilavet/${DN.kari}/${EZ.s}/${a}.mp3`;SES.playbackRate=1;
-  try{await SES.play()}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);ezberDur()}return}
+  const _p=sesCal(`/api/ses/tilavet/${DN.kari}/${EZ.s}/${a}.mp3`);SES.playbackRate=1;oynaDurumu(true);ezMedya(a);
+  try{await _p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);ezberDur()}return}
   const n=ezSonraki();if(n)SES_ON.src=`/api/ses/tilavet/${DN.kari}/${EZ.s}/${n}.mp3`}
 function ezSonraki(){const x=EZ.adimlar[EZ.i];if(!x)return null;if(EZ.j+1<x.ayetler.length)return x.ayetler[EZ.j+1];if(EZ.tekrar+1<x.n)return x.ayetler[0];const y=EZ.adimlar[EZ.i+1];return y?y.ayetler[0]:null}
 function ezIlerle(){ // bir ayet bitti
@@ -1029,21 +1138,23 @@ function ezIlerle(){ // bir ayet bitti
   else{EZ.j=0;ara=+EZ.ayar.ara;
     if(EZ.tekrar+1<x.n)EZ.tekrar++;
     else{EZ.tekrar=0;EZ.i++;ara=1.5;ezKayit();if(EZ.i>=EZ.adimlar.length){ezBitti();return}}}
-  if(ara){ezGoster();EZ.zaman=setTimeout(()=>{if(EZ.caliyor)ezCal()},ara*1000)}else ezCal()}
+  if(ara){ezGoster();EZ.sessiz=true;sesCal(`/api/ses/sessiz/${Math.round(ara*1000)}.wav`)}else ezCal()}
 function ezBitti(){ezberDur();EZ.i=EZ.adimlar.length-1;$("#ezIlerleme").style.width="100%";
   $("#ezDurum").innerHTML=`<b>${esc(sureAdKisa(EZ.s))}</b> tamamlandı ✓ · Tekrar için ▶, sonraki sure için ⏭`;
   try{localStorage.setItem("ezber_"+EZ.s,JSON.stringify({bas:EZ.bas,i:0,ayar:EZ.ayar,tamam:Date.now()}))}catch(e){}
   EZ.i=EZ.adimlar.length;bildir("Sure tamamlandı")}
-function ezberDur(){EZ.caliyor=false;clearTimeout(EZ.zaman);if(EZ.acik)SES.pause();$("#ezOyna").textContent="▶"}
+function ezberDur(){EZ.caliyor=false;clearTimeout(EZ.zaman);if(EZ.acik)SES.pause();$("#ezOyna").textContent="▶";oynaDurumu(false)}
 function ezberOynaDur(){if(EZ.caliyor){ezberDur();return}
   if(EZ.s!==D.s)ezberHazirla(D.s,null);
-  if(EZ.i>=EZ.adimlar.length){EZ.i=0;EZ.tekrar=0;EZ.j=0}
-  EZ.caliyor=true;$("#ezOyna").textContent="⏸";ezCal()}
-async function ezberAdim(d){const cal=EZ.caliyor;ezberDur();
+  if(EZ.i>=EZ.adimlar.length){EZ.i=0;EZ.tekrar=0;EZ.j=0;EZ.sessiz=false}
+  EZ.caliyor=true;$("#ezOyna").textContent="⏸";oynaDurumu(true);
+  if(SES.src&&SES.currentTime>0&&!SES.ended&&EZ.devam){SES.play();return}   // duraklatılan yerden sürer
+  EZ.sessiz=false;ezCal()}
+async function ezberAdim(d){const cal=EZ.caliyor;ezberDur();EZ.devam=false;EZ.sessiz=false;
   if(EZ.i>=EZ.adimlar.length&&d>0){if(EZ.s<114)await sureAc(EZ.s+1);return}
   EZ.i=Math.max(0,Math.min(EZ.adimlar.length-1,EZ.i+d));EZ.tekrar=0;EZ.j=0;ezKayit();ezGoster();if(cal)ezberOynaDur()}
 function ezberGizle(){document.body.classList.toggle("ezber-gizli");$("#ezGizle").classList.toggle("acik",document.body.classList.contains("ezber-gizli"))}
-SES.addEventListener("ended",()=>{if(EZ.acik&&EZ.caliyor)ezIlerle()});
+SES.addEventListener("ended",()=>{if(!EZ.acik||!EZ.caliyor)return;if(EZ.sessiz){EZ.sessiz=false;ezCal()}else ezIlerle()});
 SES.addEventListener("error",()=>{if(EZ.acik&&EZ.caliyor){bildir("Tilavet alınamadı");ezberDur()}});
 function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
   modalAc(`<h3 style="margin-top:0">Ezber ayarları · ${esc(sureAdKisa(D.s))}</h3><div class="ez-form">
@@ -1077,6 +1188,38 @@ function ezberAyarKaydet(){ezberDur();EZ.ayar=ezFormOku();try{localStorage.setIt
 {const _as=ayetSec;ayetSec=function(s,a){if(EZ.acik){const e=document.getElementById("ay"+a);if(e&&document.body.classList.contains("ezber-gizli")){e.classList.toggle("goster");return}}return _as(s,a)}}
 {const _sa=sureAc;sureAc=async function(...x){const r=await _sa(...x);if(EZ.acik&&D.s!==EZ.s){ezberDur();ezberHazirla(D.s,null)}else if(EZ.acik)ezGoster();return r}}
 document.addEventListener("keydown",e=>{if(!EZ.acik||e.code!=="Space"||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();ezberOynaDur()});
+
+// ---------------- Telefon düzeni ----------------
+const MOBIL=()=>matchMedia("(max-width:760px)").matches;
+function mSureler(ac){document.body.classList.toggle("m-sureler",ac);document.body.classList.remove("m-ara");if(ac){$("#sureFiltre").value="";sureListe();setTimeout(()=>document.querySelector("#sureListe .secili")?.scrollIntoView({block:"center"}),30)}}
+function mAra(){const ac=!document.body.classList.contains("m-ara");document.body.classList.toggle("m-ara",ac);if(ac)setTimeout(()=>$("#ara").focus(),30)}
+function mDurum(){$("#mDinle")?.classList.toggle("acik",DN.acik);$("#mEzber")?.classList.toggle("acik",EZ.acik);$("#mAr")?.classList.toggle("acik",D.arapca)}
+function mMenu(){const sec=$("#mealSec");
+  modalAc(`<h3 style="margin:0 0 8px">Menü</h3><div class="m-menu">
+   <button onclick="modalKapat();dilDegistir()"><b>ع</b>${D.dil==="osm"?"Türkçe meale geç":"Osmanlıca meale geç"}</button>
+   <button onclick="modalKapat();odak(true)"><b>⛶</b>Okuma modu (tam ekran)</button>
+   ${D.s?`<button onclick="modalKapat();sureArastirma(${D.s})"><b>🔎</b>Bu sureyi araştır</button>`:""}
+   <button onclick="modalKapat();notlarAc()"><b>✎</b>Notlarım</button>
+   <button onclick="modalKapat();kitapAc()"><b>📖</b>E-Kitap</button>
+   <button onclick="ayarlarAc('ses')"><b>♪</b>Sesler (kâriler, indirme)</button>
+   <button onclick="ayarlarAc('gorunum')"><b>Aa</b>Görünüm (yazı, tema)</button>
+   <button onclick="ayarlarAc('kaynak')"><b>⚙</b>Kaynaklar</button>
+   <div class="kucuk" style="margin-top:12px">Karşılaştırma meali</div>
+   <select onchange="$('#mealSec').value=this.value;$('#mealSec').onchange()">${sec.innerHTML}</select></div>`);
+  document.querySelector(".m-menu select").value=sec.value}
+{const _sa=sureAc;sureAc=async function(s,...x){document.body.classList.remove("m-sureler","m-ara");try{localStorage.setItem("son_sure",s)}catch(e){}const r=await _sa(s,...x);
+  const sd=$("#sureDugme");if(sd&&D.sureler[s-1])sd.textContent=`☰ ${s}. ${sureAdKisa(s)}`;
+  const m=$("#mBaslik");if(m&&D.sureler[s-1])m.innerHTML=`${s}. ${esc(sureAdKisa(s))} <small>· ${D.sureler[s-1].ayet} ayet</small>`;return r}}
+{const _as=ayetSec;ayetSec=function(s,a){   // telefonda dinlerken/ezberde ayete dokunmak paneli açmaz
+  if(MOBIL()&&(DN.acik||EZ.acik)&&a>0){if(DN.acik&&DN.caliyor&&s===DN.s&&a!==DN.a)dinleOynat(s,a);
+    else if(EZ.acik&&document.body.classList.contains("ezber-gizli"))document.getElementById("ay"+a)?.classList.toggle("goster");return}
+  return _as(s,a)}}
+{const _ar=arapcaUygula;arapcaUygula=function(){_ar();mDurum()}}
+{const _d=dinleAcKapa;dinleAcKapa=async function(){await _d();mDurum()}}
+{const _e=ezberAcKapa;ezberAcKapa=async function(){await _e();mDurum()}}
+$("#ara").addEventListener("keydown",e=>{if(e.key==="Enter")document.body.classList.remove("m-ara")});
+document.addEventListener("click",e=>{if(document.body.classList.contains("m-ara")&&!e.target.closest("header"))document.body.classList.remove("m-ara")});
+mDurum();
 
 // Ayarlar > Sesler
 async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelector('#ayarSekme button[data-b="ses"].aktif'))return;
