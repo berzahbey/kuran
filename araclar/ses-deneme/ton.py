@@ -18,7 +18,8 @@ PASAJLAR = {   # tonu sınamak için birbirine zıt pasajlar
 SESLER = os.environ.get("TON_SESLER", "Charon").split(",")   # erkek sesler; ör. TON_SESLER=Charon,Orus,Algenib
 SECILI = os.environ.get("TON_PASAJLAR", "tekvir,duha").split(",")   # tümü: tekvir,duha,yusuf,fatiha
 ARA = float(os.environ.get("TON_ARA", "21"))   # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
-TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts")
+TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.1-flash-tts-preview")
+TTS_MODELLER = os.environ.get("TTS_MODELLER", "gemini-3.1-flash-tts-preview,gemini-3.8-flash-lite-tts").split(",")
 NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "")   # boşsa listeden seçilir
 NVIDIA_TERCIH = ["kimi-k3", "nemotron-3-ultra", "mistral-large", "kimi", "deepseek", "llama-3.3-70b"]
 GEMINI_METIN = os.environ.get("GEMINI_METIN_MODEL", "gemini-flash-latest")
@@ -74,19 +75,51 @@ def notlar_uret(meal, s, ayetler):
     m = re.search(r"\{.*\}", metin, re.S)
     return {int(k): v for k, v in json.loads(m.group(0)).items()}
 
-def tts(metin, ses, uslup):
+def tts(metin, ses, uslup, model=None):
+    model = model or TTS_MODEL
     parca = {"text": metin}
-    if uslup and TTS_MODEL.startswith("gemini-2.5"): parca = {"text": f"Read the following Turkish text aloud in this manner: {uslup}\n\n{metin}"}
+    if uslup and model.startswith("gemini-2.5"): parca = {"text": f"Read the following Turkish text aloud in this manner: {uslup}\n\n{metin}"}
     elif uslup: parca["speech_metadata"] = {"style": uslup}
-    y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent",
+    y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
              {"contents": [{"role": "user", "parts": [parca]}],
               "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig":
-                  {"prebuiltVoiceConfig": {"voiceName": ses}} if TTS_MODEL.startswith("gemini-2.5") else {"voice": ses}}}},
+                  {"prebuiltVoiceConfig": {"voiceName": ses}} if model.startswith("gemini-2.5") else {"voice": ses}}}},
              {"x-goog-api-key": os.environ["GEMINI_KEY"]})
     ham = base64.b64decode(y["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     if ham[:4] == b"RIFF":   # WAV başlığını at, yalnız PCM kalsın
         i = ham.find(b"data"); ham = ham[i + 8:]
     return ham
+
+def pasaj_metni(ayet_metinleri, notlar):
+    """Bütün pasaj tek istekte: her ayetin başında kendi okuma talimatı (satır içi etiket), ayetler arasında uzun duraklama."""
+    parca = []
+    for metin, n in zip(ayet_metinleri, notlar):
+        etiket = f"[{n.rstrip('.')}] " if n else ""
+        parca.append(etiket + metin)
+    return "\n\n[long pause]\n\n".join(parca)
+
+def sessizlikte_bol(pcm, n, sr=24000):
+    """16 bit PCM sesi n parçaya böler: en uzun n-1 sessizliğin ortasından keser. Bölünemezse None."""
+    import array
+    a = array.array("h"); a.frombytes(pcm[:len(pcm) // 2 * 2])
+    pencere = sr // 50   # 20 ms
+    sessiz = []
+    for i in range(0, len(a) - pencere, pencere):
+        parca = a[i:i + pencere]
+        sessiz.append(max(abs(x) for x in parca) < 700)
+    araliklar, bas = [], None
+    for i, s in enumerate(sessiz + [False]):
+        if s and bas is None: bas = i
+        if not s and bas is not None:
+            if bas > 0 and i < len(sessiz): araliklar.append((i - bas, bas, i))   # baştaki/sondaki sessizlik sayılmaz
+            bas = None
+    if n == 1: return [pcm]
+    if len(araliklar) < n - 1: return None
+    secilen = sorted(sorted(araliklar, reverse=True)[:n - 1], key=lambda x: x[1])
+    if secilen[-1][0] < 15: return None   # 300 ms'den kısa sessizlikler ayet arası sayılmaz
+    kesimler = [((b + s) // 2) * pencere * 2 for _, b, s in secilen]
+    sinir = [0] + kesimler + [len(pcm)]
+    return [pcm[sinir[i]:sinir[i + 1]] for i in range(n)]
 
 def yaz(yol, parcalar, sr=24000, ara=0.8):
     bos = b"\x00\x00" * int(sr * ara)
@@ -109,25 +142,33 @@ if __name__ == "__main__":
             json.dump(tum, open(notlar_yol, "w"), ensure_ascii=False, indent=1)
         for a in ayetler: print(f"   {s}:{a}  {tum[ad].get(str(a), '')}", flush=True)
     parca_kl = os.path.join(cikti, ".ton-parca"); os.makedirs(parca_kl, exist_ok=True)
+    kotasi_biten = set()
     try:
-        for tur in ("ton", "duz"):   # önce talimatlı örnekler (karar için en gerekli), en son talimatsız karşılaştırma
-          for ses in SESLER:
-            for ad, (s, ayetler) in PASAJLAR.items():
+        for tur in ("ton", "duz"):   # önce talimatlı örnekler, sonra talimatsız karşılaştırma
+          for model in TTS_MODELLER:
+            kisa = model.replace("gemini-", "").replace("-tts", "").replace("-preview", "")
+            for ses in SESLER:
+              for ad, (s, ayetler) in PASAJLAR.items():
                 if ad not in SECILI: continue
-                if True:
-                    yol = os.path.join(cikti, f"{tur}-{ses.lower()}-{ad}.wav")
-                    if os.path.exists(yol): continue
-                    if tur == "duz" and ses != SESLER[0]: continue   # talimatsız örnek yalnız ilk seste
-                    parcalar = []
-                    for a in ayetler:
-                        pp = os.path.join(parca_kl, f"{tur}-{ses.lower()}-{s}-{a}.pcm")
-                        if not os.path.exists(pp):
-                            uslup = f"{TEMEL}; {tum[ad].get(str(a), '')}" if tur == "ton" else ""
-                            ses_veri = tts(temiz(meal[str(s)][str(a)]["metin"]), ses, uslup)
-                            open(pp + ".part", "wb").write(ses_veri)
-                            os.replace(pp + ".part", pp); print(f"   {tur} {ses} {s}:{a} ✓", flush=True); time.sleep(ARA)
-                        parcalar.append(open(pp, "rb").read())
-                    yaz(yol, parcalar); print(f"tamam: {os.path.basename(yol)}", flush=True)
-    except KotaBitti as k:
-        print(f"\nKota: {k}", flush=True)
-        print("Gemini'nin günlük ücretsiz kotası doldu (ya da bu modelin ücretsiz kotası yok). Üretilen ayetler kaydedildi; yarın aynı komutla kaldığı yerden sürer.", flush=True)
+                yol = os.path.join(cikti, f"{tur}-{kisa}-{ses.lower()}-{ad}.wav")
+                if os.path.exists(yol): continue
+                ayetler = list(ayetler)
+                metinler = [temiz(meal[str(s)][str(a)]["metin"]) for a in ayetler]
+                notlar = [tum[ad].get(str(a), "") if tur == "ton" else "" for a in ayetler]
+                govde = pasaj_metni(metinler, notlar)
+                uslup = TEMEL if tur == "ton" else ""
+                if model in kotasi_biten: continue
+                print(f"   {tur} {kisa} {ses} {ad} ({len(ayetler)} ayet, tek istek)…", flush=True)
+                try: pcm = tts(govde, ses, uslup, model)
+                except KotaBitti as k:
+                    kotasi_biten.add(model); print(f"   {kisa}: günlük ücretsiz kota doldu, bu model yarın sürer. ({k})", flush=True); continue
+                time.sleep(ARA)
+                yaz(yol, [pcm], ara=0); print(f"tamam: {os.path.basename(yol)}", flush=True)
+                bol = sessizlikte_bol(pcm, len(ayetler))
+                if bol:
+                    for a, p in zip(ayetler, bol): open(os.path.join(parca_kl, f"{tur}-{kisa}-{ses.lower()}-{s}-{a}.pcm"), "wb").write(p)
+                    print(f"   ayetlere bölündü: {len(bol)} parça ✓", flush=True)
+                else:
+                    print(f"   ayetlere bölünemedi (sessizlikler belirgin değil)", flush=True)
+    finally:
+        if kotasi_biten: print("\nKotası dolan modeller yarın aynı komutla kaldığı yerden sürer:", ", ".join(kotasi_biten), flush=True)
