@@ -28,6 +28,10 @@ TEMEL = "reverent, dignified narration of scripture, never cheerful, never theat
 class KotaBitti(Exception): pass
 class SesYok(Exception): pass
 
+# Kutsal metin okuması: kıyamet, azap, savaş anlatan ayetler filtreye takılmasın diye en gevşek seviye
+GUVENLIK = [{"category": c, "threshold": "BLOCK_NONE"} for c in
+            ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]
+
 def post(url, veri, basliklar, deneme=6, zaman=180):
     for i in range(deneme):
         try:
@@ -89,10 +93,14 @@ def tts(metin, ses, uslup, model=None):
     try:
         y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                  {"contents": [{"role": "user", "parts": [parca]}],
+                  "safetySettings": GUVENLIK,
                   "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig":
                       {"prebuiltVoiceConfig": {"voiceName": ses}} if model.startswith("gemini-2.5") else {"voice": ses}}}},
                  {"x-goog-api-key": os.environ["GEMINI_KEY"]})
     except RuntimeError as e:
+        if "safety" in str(e).lower() and "safetySettings" in str(e) and GUVENLIK:
+            GUVENLIK.clear(); print(f"   {model}: güvenlik ayarı kabul edilmedi, ayarsız deneniyor", flush=True)
+            return tts(metin, ses, uslup, model)
         if "Speech metadata is not supported" in str(e) and model not in _metadatasiz:
             _metadatasiz.add(model); print(f"   {model}: tarz alanını desteklemiyor, talimat metnin başına yazılıyor", flush=True)
             return tts(metin, ses, uslup, model)
