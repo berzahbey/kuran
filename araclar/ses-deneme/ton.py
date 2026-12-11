@@ -182,9 +182,10 @@ if __name__ == "__main__":
                 if os.path.exists(yol): continue
                 ayetler = list(ayetler)
                 metinler = [temiz(meal[str(s)][str(a)]["metin"]) for a in ayetler]
-                notlar = [tum[ad].get(str(a), "") if tur == "ton" else "" for a in ayetler]
-                govde = pasaj_metni(metinler, notlar)
-                uslup = TEMEL if tur == "ton" else ""
+                # Ayet ayet etiket modelin ayet atlamasına yol açtı (Duhâ denemesi); tarz pasajın geneline tek talimatla verilir.
+                orta = tum[ad].get(str(ayetler[len(ayetler) // 2]), "")
+                govde = pasaj_metni(metinler, [""] * len(metinler))
+                uslup = (f"{TEMEL}; {orta.rstrip('.')}" if orta else TEMEL) if tur == "ton" else ""
                 if model in kotasi_biten: continue
                 print(f"   {tur} {kisa} {ses} {ad} ({len(ayetler)} ayet, tek istek)…", flush=True)
                 try: pcm = tts(govde, ses, uslup, model)
