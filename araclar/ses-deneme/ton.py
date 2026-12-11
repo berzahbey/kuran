@@ -32,8 +32,10 @@ def post(url, veri, basliklar, deneme=6, zaman=180):
             req = urllib.request.Request(url, data=json.dumps(veri).encode(), headers={"Content-Type": "application/json", **basliklar})
             with urllib.request.urlopen(req, timeout=zaman) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            govde = e.read().decode()[:300]
-            if e.code == 429 and ("per day" in govde.lower() or "perday" in govde.lower().replace("_", "")):
+            tam = e.read().decode(); govde = tam[:300]
+            kota = re.findall(r'"quotaId":\s*"([^"]+)"|"quotaValue":\s*"([^"]+)"', tam)
+            if kota: govde += "  [kota: " + ", ".join(a or b for a, b in kota) + "]"
+            if e.code == 429 and ("perday" in tam.lower().replace("_", "").replace(" ", "") or '"quotaValue": "0"' in tam):
                 raise KotaBitti(govde)
             if e.code in (429, 500, 503) and i < deneme - 1:
                 bekle = 20 * (i + 1); print(f"   {e.code}, {bekle} sn bekleniyor…", flush=True); time.sleep(bekle); continue
@@ -74,10 +76,12 @@ def notlar_uret(meal, s, ayetler):
 
 def tts(metin, ses, uslup):
     parca = {"text": metin}
-    if uslup: parca["speech_metadata"] = {"style": uslup}
+    if uslup and TTS_MODEL.startswith("gemini-2.5"): parca = {"text": f"Read the following Turkish text aloud in this manner: {uslup}\n\n{metin}"}
+    elif uslup: parca["speech_metadata"] = {"style": uslup}
     y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent",
              {"contents": [{"role": "user", "parts": [parca]}],
-              "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": ses}}}},
+              "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig":
+                  {"prebuiltVoiceConfig": {"voiceName": ses}} if TTS_MODEL.startswith("gemini-2.5") else {"voice": ses}}}},
              {"x-goog-api-key": os.environ["GEMINI_KEY"]})
     ham = base64.b64decode(y["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     if ham[:4] == b"RIFF":   # WAV başlığını at, yalnız PCM kalsın
@@ -124,5 +128,6 @@ if __name__ == "__main__":
                             os.replace(pp + ".part", pp); print(f"   {tur} {ses} {s}:{a} ✓", flush=True); time.sleep(ARA)
                         parcalar.append(open(pp, "rb").read())
                     yaz(yol, parcalar); print(f"tamam: {os.path.basename(yol)}", flush=True)
-    except KotaBitti:
-        print("\nGemini'nin günlük ücretsiz kotası doldu. Üretilen ayetler kaydedildi; yarın aynı komutla kaldığı yerden sürer.", flush=True)
+    except KotaBitti as k:
+        print(f"\nKota: {k}", flush=True)
+        print("Gemini'nin günlük ücretsiz kotası doldu (ya da bu modelin ücretsiz kotası yok). Üretilen ayetler kaydedildi; yarın aynı komutla kaldığı yerden sürer.", flush=True)
