@@ -14,5 +14,9 @@ case "$M" in
          pip -q install --root-user-action=ignore torch torchaudio --index-url https://download.pytorch.org/whl/cpu
          pip -q install --root-user-action=ignore -r /tmp/FreyaTTS/requirements.txt ;;
   edge)  pip -q install --root-user-action=ignore edge-tts ;;
+  chatterbox) pip -q install --root-user-action=ignore torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+         pip -q install --root-user-action=ignore chatterbox-tts ;;
+  pocket) pip -q install --root-user-action=ignore torch --index-url https://download.pytorch.org/whl/cpu
+         pip -q install --root-user-action=ignore pocket-tts scipy ;;
 esac
 python dene.py "$M" /is/meal.json "$CIKTI"

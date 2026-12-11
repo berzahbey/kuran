@@ -59,7 +59,7 @@ def xtts(metin, cikti):
     from TTS.api import TTS
     tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
     sr = tts.synthesizer.output_sample_rate
-    ref = "/is/referans.wav"   # varsa bu sesin kopyasıyla da okur
+    ref = REF   # varsa bu sesin kopyasıyla da okur
     sesler = [("damien", {"speaker": "Damien Black"})]   # yalnız erkek sesi
     if os.path.exists(ref): sesler.insert(0, ("referans", {"speaker_wav": ref}))
     for ad, k in sesler:
@@ -82,6 +82,30 @@ def edge(metin, cikti):
         await edge_tts.Communicate("\n\n".join(metin), ses, rate="-5%").save(mp3)
         print("tamam: edge", ses, flush=True)
     for s in ("tr-TR-AhmetNeural",): asyncio.run(bir(s))   # yalnız erkek sesi
+
+REF = "/is/referans.wav"   # 6-15 sn temiz, tek konuşmacılı ERKEK sesi (Türkçe okuma)
+
+def _ref_gerek(ad):
+    if not os.path.exists(REF):
+        print(f"{ad}: referans.wav yok — bu motor ses kopyalayarak çalışır, atlandı", flush=True); return False
+    return True
+
+def chatterbox(metin, cikti):
+    """Resemble AI Chatterbox Multilingual (MIT), referans sesi kopyalar."""
+    if not _ref_gerek("chatterbox"): return
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    parcalar = [f32_int16(m.generate(t, language_id="tr", audio_prompt_path=REF, exaggeration=0.4, cfg_weight=0.5).numpy()) for t in metin]
+    wav_yaz(f"{cikti}/chatterbox.wav", parcalar, m.sr); print("tamam: chatterbox", flush=True)
+
+def pocket(metin, cikti):
+    """Kyutai Pocket TTS'in Türkçe sesli kitap verisiyle eğitilmiş sürümü (CC BY 4.0), referans sesi kopyalar."""
+    if not _ref_gerek("pocket"): return
+    from pocket_tts import TTSModel
+    m = TTSModel.load_model("kaanhgunay/pocket-tts-tr")
+    ses = m.get_state_for_audio_prompt(REF)
+    parcalar = [f32_int16(m.generate_audio(ses, t).numpy()) for t in metin]
+    wav_yaz(f"{cikti}/pocket.wav", parcalar, m.sample_rate); print("tamam: pocket", flush=True)
 
 if __name__ == "__main__":
     motor, meal, cikti = sys.argv[1:4]

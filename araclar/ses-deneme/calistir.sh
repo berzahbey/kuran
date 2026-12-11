@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"
 CIKTI="$VERI/ses/deneme"; mkdir -p "$CIKTI" "$VERI/ses/hf-onbellek"
 [ -f meal.json ] || curl -sfL -o meal.json https://raw.githubusercontent.com/berzahbey/kuran/main/mealler/zahir.json
-MOTORLAR="${*:-piper edge mms freya xtts}"
+MOTORLAR="${*:-chatterbox pocket xtts}"   # önceki tur: piper edge mms freya
 for M in $MOTORLAR; do
   echo "=== $M ==="; BAS=$(date +%s)
   docker run --rm -v "$PWD":/is -v "$CIKTI":/cikti -v "$VERI/ses/hf-onbellek":/root/.cache \
