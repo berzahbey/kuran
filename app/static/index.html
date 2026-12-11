@@ -190,6 +190,19 @@ mark{background:#ffe9a8}
 .k-orta{background:#fff1c7;border-radius:3px}.k-az{background:#ffd9a8;border-radius:3px}.k-tek{background:#f8b4a6;border-radius:3px;font-weight:600}
 .k-ek{font-style:italic;color:#8a6d3b}.k-sec{outline:2px solid var(--vurgu);border-radius:3px}.k-satir{background:var(--vurgu2)}
 .k-metin span[data-k]{cursor:pointer}
+
+/* ---- Dinleme çubuğu ---- */
+.calar{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:12px;z-index:40;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:14px;padding:7px 10px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-width:calc(100vw - 24px);font-size:13px}
+body.dinleniyor .calar{display:flex}
+body.dinleniyor main#metin{padding-bottom:110px}
+.calar button{border:1px solid var(--cizgi);background:var(--zemin2);color:var(--yazi);border-radius:9px;min-width:36px;height:34px;cursor:pointer;font-size:15px}
+.calar button.ana{background:var(--vurgu);color:#fff;border-color:var(--vurgu);min-width:46px;font-size:17px}
+.calar select{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:8px;height:34px;padding:0 6px;font-size:13px;max-width:210px}
+.calar .yer{color:var(--soluk);min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.ayet.okunuyor{border-left-color:var(--uyari);background:color-mix(in srgb,var(--sec) 80%,transparent)}
+.ayet.okunuyor .yalin{color:var(--yazi)}
+.ses-tablo{width:100%;border-collapse:collapse;font-size:13px}.ses-tablo td{padding:5px 4px;border-bottom:1px solid var(--cizgi2)}
+.ses-bar{height:6px;background:var(--cizgi2);border-radius:3px;overflow:hidden;min-width:80px}.ses-bar i{display:block;height:100%;background:var(--vurgu)}
 </style>
 </head>
 <body>
@@ -199,6 +212,7 @@ mark{background:#ffe9a8}
   <label style="font-size:13px;white-space:nowrap"><span class="etiket-yazi">Karşılaştır: </span><select id="mealSec" title="Yalın mealin altında gösterilecek karşılaştırma meali"></select></label>
   <button id="dilDugme" onclick="dilDegistir()" title="Ana meali Türkçe / Osmanlıca göster">Türkçe ⇄ عثمانلیجه</button>
   <button id="arDugme" onclick="arapcaDegistir()" title="Arapça aslını göster/gizle">ع Arapça</button>
+  <button id="dinleDugme" onclick="dinleAcKapa()" title="Dinle: Arapça tilavet ve Türkçe meal (Boşluk: oynat/duraklat)">▶ Dinle</button>
   <button onclick="notlarAc()">Notlarım</button>
   <button onclick="kitapAc()">E-Kitap</button>
   <button onclick="ayarlarAc()" title="Görünüm ve kaynaklar">⚙ Ayarlar</button>
@@ -206,8 +220,19 @@ mark{background:#ffe9a8}
 <div class="duzen panel-kapali" id="duzen">
   <nav id="sureler"><input id="sureFiltre" placeholder="Sure ara…"><div id="sureListe"></div></nav>
   <main id="metin"><div class="bos">Soldan bir sure seçin.</div></main>
-  <div class="odak-cik"><button class="btn ikincil" onclick="odakBoy(-10)" title="Yazıyı küçült">A−</button> <button class="btn ikincil" onclick="odakBoy(10)" title="Yazıyı büyüt">A+</button> <button class="btn ikincil" onclick="ayarlarAc('gorunum')" title="Tema, yazı tipi, renk ve sayfa ayarları">Aa</button> <button class="btn ikincil" id="odakAr" onclick="arapcaDegistir()" title="Arapça aslını göster/gizle (A tuşu)">ع Arapça</button> <button class="btn ikincil" id="odakDil" onclick="dilDegistir()" title="Türkçe ⇄ Osmanlıca (O tuşu)">Türkçe ⇄ عثمانلیجه</button> <button class="btn ikincil" id="odakCik" onclick="odak(false)" title="Okuma modundan çık (Esc)">✕ Okuma modu</button></div>
+  <div class="odak-cik"><button class="btn ikincil" onclick="odakBoy(-10)" title="Yazıyı küçült">A−</button> <button class="btn ikincil" onclick="odakBoy(10)" title="Yazıyı büyüt">A+</button> <button class="btn ikincil" onclick="ayarlarAc('gorunum')" title="Tema, yazı tipi, renk ve sayfa ayarları">Aa</button> <button class="btn ikincil" id="odakAr" onclick="arapcaDegistir()" title="Arapça aslını göster/gizle (A tuşu)">ع Arapça</button> <button class="btn ikincil" id="odakDil" onclick="dilDegistir()" title="Türkçe ⇄ Osmanlıca (O tuşu)">Türkçe ⇄ عثمانلیجه</button> <button class="btn ikincil" id="odakDinle" onclick="dinleAcKapa()" title="Dinle">▶ Dinle</button> <button class="btn ikincil" id="odakCik" onclick="odak(false)" title="Okuma modundan çık (Esc)">✕ Okuma modu</button></div>
   <aside id="panel"></aside>
+</div>
+<div class="calar" id="calar">
+  <button onclick="dinleAdim(-1)" title="Önceki ayet">⏮</button>
+  <button class="ana" id="calOyna" onclick="dinleOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
+  <button onclick="dinleAdim(1)" title="Sonraki ayet">⏭</button>
+  <span class="yer" id="calYer">–</span>
+  <select id="calMod" title="Ne okunsun" onchange="dinleAyar('mod',this.value)"><option value="artr">Arapça + Türkçe</option><option value="ar">Yalnız Arapça</option><option value="tr">Yalnız Türkçe</option></select>
+  <select id="calKari" title="Kâri" onchange="dinleAyar('kari',this.value)"></select>
+  <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+  <select id="calTekrar" title="Her ayeti kaç kez oku" onchange="dinleAyar('tekrar',this.value)"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option><option value="5">5 kez</option></select>
+  <button onclick="dinleAcKapa()" title="Kapat">✕</button>
 </div>
 <div class="modal-arka" id="modalArka" onclick="if(event.target===this)modalKapat()"><div class="modal"><button class="kapat" onclick="modalKapat()">×</button><div id="modalIcerik"></div></div></div>
 
@@ -816,10 +841,97 @@ document.addEventListener("keydown",e=>{if(!document.body.classList.contains("od
   if(e.key==="Escape"){if($("#modalArka").style.display!=="flex")odak(false)} else if((e.key==="o"||e.key==="O")&&UI==="Turkish")dilDegistir(); else if(e.key==="a"||e.key==="A")arapcaDegistir(); else if(e.key==="ArrowRight"&&D.s<114)sureAc(D.s+1); else if(e.key==="ArrowLeft"&&D.s>1)sureAc(D.s-1)});
 function ayarlarAc(b="gorunum"){
   const acik=$("#ayarGovde")&&$("#modalArka").style.display==="flex";
-  if(!acik)modalAc(`<h2 style="margin-top:0">${t("Ayarlar")}</h2><div class="sekmeler" id="ayarSekme"><button data-b="gorunum" onclick="ayarlarAc('gorunum')">${t("Görünüm")}</button><button data-b="kaynak" onclick="ayarlarAc('kaynak')">${t("Kaynaklar")}</button></div><div id="ayarGovde" style="border-top:2px solid var(--vurgu);padding-top:12px"></div>`);
+  if(!acik)modalAc(`<h2 style="margin-top:0">${t("Ayarlar")}</h2><div class="sekmeler" id="ayarSekme"><button data-b="gorunum" onclick="ayarlarAc('gorunum')">${t("Görünüm")}</button><button data-b="kaynak" onclick="ayarlarAc('kaynak')">${t("Kaynaklar")}</button><button data-b="ses" onclick="ayarlarAc('ses')">${t("Sesler")}</button></div><div id="ayarGovde" style="border-top:2px solid var(--vurgu);padding-top:12px"></div>`);
   document.querySelectorAll("#ayarSekme button").forEach(x=>x.classList.toggle("aktif",x.dataset.b===b));
   if(b==="gorunum")$("#ayarGovde").innerHTML=gorunumHtml();
+  else if(b==="ses"){$("#ayarGovde").innerHTML='<div class="kucuk">Yükleniyor…</div>';seslerCiz()}
   else{$("#ayarGovde").innerHTML='<div id="kaynakGovde" class="kucuk">Yükleniyor…</div>';kaynakAc(true)}}
+
+// ---------------- Dinleme: Arapça tilavet + Türkçe meal ----------------
+const DN=(()=>{let k={};try{k=JSON.parse(localStorage.getItem("dinle")||"{}")}catch(e){}
+  return {acik:false,caliyor:false,s:null,a:null,faz:null,tekrar_i:0,kari:k.kari||"huzeyfi",mod:k.mod||"artr",hiz:k.hiz||"1",tekrar:k.tekrar||"1",kariler:[],mealVar:{},trUyari:false}})();
+const SES=new Audio(); SES.preload="auto";
+const SES_ON=new Audio(); SES_ON.preload="auto";   // sıradaki dosyayı önceden yükler
+function dinleKaydet(){try{localStorage.setItem("dinle",JSON.stringify({kari:DN.kari,mod:DN.mod,hiz:DN.hiz,tekrar:DN.tekrar}))}catch(e){}}
+async function dinleKarilerYukle(){
+  try{DN.kariler=await api("/api/ses/kariler")}catch(e){DN.kariler=[]}
+  try{DN.mealVar=await api("/api/ses/meal-var")}catch(e){DN.mealVar={}}
+  if(!DN.kariler.find(k=>k.id===DN.kari)&&DN.kariler[0])DN.kari=DN.kariler[0].id;
+  $("#calKari").innerHTML=DN.kariler.map(k=>`<option value="${k.id}">${esc(k.ad)}${k.tarz!=="Mürettel"?" ("+k.tarz+")":""}${k.inen>=k.toplam?" ✓":""}</option>`).join("");
+  $("#calKari").value=DN.kari;$("#calMod").value=DN.mod;$("#calHiz").value=DN.hiz;$("#calTekrar").value=DN.tekrar}
+function dinleAyar(k,v){DN[k]=v;dinleKaydet();if(k==="hiz"){SES.playbackRate=+v}
+  if((k==="kari"||k==="mod")&&DN.caliyor)dinleOynat(DN.s,DN.a)}
+async function dinleAcKapa(){
+  if(DN.acik){dinleDur();DN.acik=false;document.body.classList.remove("dinleniyor");document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));$("#dinleDugme").classList.remove("acik");$("#odakDinle")?.classList.remove("acik");return}
+  DN.acik=true;document.body.classList.add("dinleniyor");$("#dinleDugme").classList.add("acik");$("#odakDinle")?.classList.add("acik");
+  await dinleKarilerYukle();
+  if(!D.s)await sureAc(1);
+  const y=okunanAyet();const a=D.a||(y?+y.id.slice(2):1);
+  dinleOynat(D.s,a)}
+function trVar(s,a){return (DN.mealVar[s]||[]).includes(a)}
+function fazlar(s,a){const f=[];if(DN.mod!=="tr")f.push("ar");if(DN.mod!=="ar"&&trVar(s,a))f.push("tr");return f}
+function sesUrl(s,a,faz){return faz==="tr"?`/api/ses/meal/${s}/${a}.mp3`:faz==="besmele"?`/api/ses/tilavet/${DN.kari}/1/1.mp3`:`/api/ses/tilavet/${DN.kari}/${s}/${a}.mp3`}
+async function dinleOynat(s,a,faz=null){
+  if(s!==D.s)await sureAc(s);
+  const ays=D.sureler[s-1]?.ayet||V_AYET(s);
+  if(a>ays){if(s<114)return dinleOynat(s+1,1);return dinleDur()}
+  if(!faz){
+    if(DN.mod==="tr"&&!trVar(s,a)){if(!DN.trUyari){bildir("Bu ayetin Türkçe sesi henüz hazır değil");DN.trUyari=true}
+      if(!Object.keys(DN.mealVar).length)return dinleDur();return dinleOynat(s,a+1)}
+    faz=(a===1&&s!==1&&s!==9&&DN.mod!=="tr")?"besmele":fazlar(s,a)[0];DN.tekrar_i=0}
+  DN.s=s;DN.a=a;DN.faz=faz;DN.caliyor=true;
+  document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));
+  const el=document.getElementById("ay"+a);
+  if(el){el.classList.add("okunuyor");const r=el.getBoundingClientRect(),m=$("#metin").getBoundingClientRect();if(r.top<m.top+40||r.bottom>m.bottom-110)el.scrollIntoView({block:"center",behavior:"smooth"})}
+  $("#calYer").textContent=`${s}:${a}${faz==="tr"?" · TR":faz==="besmele"?" · ﷽":""}`;$("#calOyna").textContent="⏸";
+  SES.src=sesUrl(s,a,faz);SES.playbackRate=+DN.hiz;
+  try{await SES.play()}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
+  medyaBilgi();onYukle()}
+function sonraki(){ // şimdiki fazdan sonra ne çalacak
+  const {s,a,faz}=DN;
+  if(faz==="besmele")return [s,a,fazlar(s,a)[0]];
+  const f=fazlar(s,a),i=f.indexOf(faz);
+  if(i<f.length-1)return [s,a,f[i+1]];
+  if(DN.tekrar_i+1<+DN.tekrar)return [s,a,f[0],true];
+  return [s,a+1,null]}
+function onYukle(){const n=sonraki();if(n[2])SES_ON.src=sesUrl(n[0],n[1],n[2]);else{const ays=D.sureler[n[0]-1]?.ayet||0;if(n[1]<=ays&&DN.mod!=="tr")SES_ON.src=sesUrl(n[0],n[1],"ar")}}
+SES.onended=()=>{if(!DN.caliyor)return;const n=sonraki();if(n[3])DN.tekrar_i++;dinleOynat(n[0],n[1],n[2])};
+SES.onerror=()=>{if(!DN.caliyor||!SES.src)return;
+  if(DN.faz==="tr"){SES.onended();return}
+  bildir("Tilavet alınamadı (sunucu internete bağlı mı?)");dinleDur()};
+function dinleDur(){DN.caliyor=false;SES.pause();$("#calOyna").textContent="▶"}
+function dinleOynaDur(){if(DN.caliyor){dinleDur();return}
+  if(DN.s&&!SES.ended&&SES.src&&SES.currentTime>0&&DN.s===D.s){DN.caliyor=true;SES.play();$("#calOyna").textContent="⏸";return}
+  const y=okunanAyet();dinleOynat(D.s||1,DN.s===D.s&&DN.a?DN.a:(y?+y.id.slice(2):1))}
+function dinleAdim(d){if(!DN.s){dinleOynaDur();return}let s=DN.s,a=DN.a+d;
+  if(a<1){if(s>1){s--;a=D.sureler[s-1]?.ayet||1}else a=1}
+  dinleOynat(s,a)}
+function V_AYET(s){return [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6][s-1]}
+function medyaBilgi(){if(!("mediaSession" in navigator))return;const k=DN.kariler.find(x=>x.id===DN.kari);
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(DN.s)} ${DN.s}:${DN.a}`,artist:DN.faz==="tr"?"Türkçe meal":(k?k.ad:""),album:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
+if("mediaSession" in navigator){try{
+  navigator.mediaSession.setActionHandler("play",()=>{if(!DN.caliyor)dinleOynaDur()});
+  navigator.mediaSession.setActionHandler("pause",()=>dinleDur());
+  navigator.mediaSession.setActionHandler("previoustrack",()=>dinleAdim(-1));
+  navigator.mediaSession.setActionHandler("nexttrack",()=>dinleAdim(1))}catch(e){}}
+// Dinlerken bir ayete dokununca okuma oradan sürer
+{const _as=ayetSec;ayetSec=function(s,a){if(DN.acik&&DN.caliyor&&a>0&&s===DN.s&&a!==DN.a)dinleOynat(s,a);return _as(s,a)}}
+document.addEventListener("keydown",e=>{if(!DN.acik||e.code!=="Space"||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();dinleOynaDur()});
+
+// Ayarlar > Sesler
+async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelector('#ayarSekme button[data-b="ses"].aktif'))return;
+  const [k,d]=await Promise.all([api("/api/ses/kariler"),api("/api/ses/durum")]);
+  const yuzde=x=>Math.floor(x.inen/x.toplam*100);
+  g.innerHTML=`<p class="kucuk" style="margin-top:0">Tilavetler sunucuya ayet ayet indirilir ve internetsiz çalınır. İnmemiş bir ayet çalınırsa o an indirilir. <b>M</b> = Mücemma (Kral Fahd Kompleksi) kaydı, serbest kullanım.</p>
+  <table class="ses-tablo">${k.map(x=>`<tr><td><b>${esc(x.ad)}</b>${x.tarz!=="Mürettel"?` <span class="kucuk">${x.tarz}</span>`:""}${x.mucemma?' <span class="rozet">M</span>':""}</td>
+   <td style="width:38%"><div class="ses-bar"><i style="width:${yuzde(x)}%"></i></div></td>
+   <td class="kucuk" style="white-space:nowrap">${x.inen>=x.toplam?"✓ tamam":x.iniyor?`iniyor %${yuzde(x)}`:x.sirada?"sırada":x.inen?`%${yuzde(x)}`:""}</td>
+   <td>${x.inen<x.toplam&&!x.iniyor&&!x.sirada?`<button class="btn ikincil" onclick="sesIndir('${x.id}')">İndir</button>`:""}</td></tr>`).join("")}</table>
+  <p class="kucuk">${d.aktif?`İndiriliyor: ${d.biten}/${d.toplam}${d.hata?` (${d.hata} hata)`:""} <button class="btn ikincil" onclick="api('/api/ses/durdur',{method:'POST'}).then(seslerCiz)">Durdur</button>`:"Şu an indirme yok."}</p>
+  <p class="kucuk"><b>Türkçe meal sesi:</b> ${d.meal?`${d.meal} / ${d.toplam} ayet hazır.`:"henüz yok."}</p>`;
+  if(d.aktif)setTimeout(seslerCiz,4000)}
+async function sesIndir(id){await api("/api/ses/indir",{method:"POST",body:JSON.stringify({kariler:[id]})});seslerCiz()}
+
 gorunumUygula();
 fetch("/api/gorunum").then(r=>r.json()).then(d=>{gorunumHazir=true;if(d&&Object.keys(d).length){G=Object.assign({},G_VARS,d);gorunumUygula();if(UI!=="Turkish"&&d.ana&&d.ana[UI]&&D.s)sureAc(D.s,D.a)}else if(JSON.stringify(G)!==JSON.stringify(G_VARS))gorunumUygula()}).catch(()=>{gorunumHazir=true});
 

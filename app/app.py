@@ -4,9 +4,10 @@ from fastapi import FastAPI, HTTPException, Body
 from fastapi.responses import FileResponse, Response, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 sys.path.insert(0, os.path.dirname(__file__))
-import veri as V, kitap, yz, hashlib
+import veri as V, kitap, yz, hashlib, ses
 
 app = FastAPI(title="Dedplay Kur'ân-ı Kerîm Çalışma")
+app.include_router(ses.router)
 BURASI = os.path.dirname(os.path.abspath(__file__))
 c = V.baglan(); V.sema_kur(c)
 c.executescript("""
@@ -36,6 +37,7 @@ def ilk_kurulum():
         with V._kilit:
             c.execute("DELETE FROM yalin_meal"); c.execute("INSERT OR REPLACE INTO durum(asama, bilgi) VALUES('yalin_kaldir','')"); c.commit()
     ozel_yukle(); osm_eksikleri_tamamla()
+    ses.otomatik_baslat()   # seçili kârilerin tilavetleri arka planda iner
     try: durum()   # Ayarlar > Kaynaklar sayıları önceden hazır olsun
     except Exception: pass
     # tüm külliyat henüz inmediyse arka planda indirmeye başla

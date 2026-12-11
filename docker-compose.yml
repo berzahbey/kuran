@@ -18,6 +18,8 @@ services:
     environment:
       KURAN_OTOMATIK_INDIR: "1"          # ilk açılışta tüm kaynakları arka planda indirir (~20 dk)
       KURAN_MEAL: tur-elmalilihamdiya
+      # Dinleme: tamamı arka planda indirilecek kâriler (her biri ~0,7-1,5 GB; diğerleri Ayarlar > Sesler'den indirilir)
+      KURAN_TILAVET: "huzeyfi,eyyub,afasi,husari,abdulbasit,minsavi"
       # --- Yapay zekâ (yalnız çeviriler için: nüzul rivayetleri vb.; boş bırakılırsa uygulama yine tam çalışır) ---
       # Ücretsiz: https://aistudio.google.com → "Get API key" → anahtarı aşağıya yapıştırın
       YZ_SAGLAYICI: gemini               # gemini | openai (OpenRouter/Groq/Ollama) | anthropic

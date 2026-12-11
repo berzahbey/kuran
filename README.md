@@ -27,6 +27,18 @@ Panelde ayetin Arapçası ve yalın meali (✎ ile düzenlenir), altında 5 böl
 
 Klavye: ↑ ↓ ayetler arası, Esc kapat. Arama kutusu: Arapça, Türkçe veya `68:4` gibi ayet numarası.
 
+## Dinleme (▶ Dinle)
+Başlıktaki **▶ Dinle** (okuma modunda da var) alttaki çalma çubuğunu açar. Okunan ayet vurgulanır, sayfa onu izler, sure bitince sonrakine besmeleyle geçilir.
+- **Ne okunsun:** Arapça + Türkçe (her ayet önce tilavet sonra meal) · Yalnız Arapça · Yalnız Türkçe
+- **Kâri:** 19 kâri arasından seçilir (Mürettel ve Mücevved). Seçim hatırlanır, değiştirilince kalınan ayetten sürer.
+- Hız (0.75–1.5×), her ayeti 1/2/3/5 kez tekrar (ezber için), Boşluk tuşu oynat/duraklat, iPad kilit ekranından kumanda.
+- Dinlerken bir ayete dokununca okuma oradan sürer.
+
+Sesler sunucuda `veri/ses/` altında ayet ayet durur (`tilavet/<kâri>/SSSAAA.mp3`, `meal/SSSAAA.mp3`).
+`KURAN_TILAVET` içindeki kâriler kurulumda arka planda tamamen iner; diğerleri **Ayarlar → Sesler**'den indirilir, inmemiş bir ayet çalınınca da o an indirilir.
+Kaynak: everyayah.com ayet ayet kayıtları. **M** işaretli kâriler Kral Fahd Mushaf Basım Kompleksi (Mücemma) kayıtlarıdır, uygulamalarda serbest kullanıma açıktır; diğerleri kişisel kullanım içindir (bu proje ticari değildir).
+Türkçe meal sesi `veri/ses/meal/` klasörüne konunca kendiliğinden kullanılır (henüz üretilmedi).
+
 ## Kurulum (dedplay / ZimaOS)
 1. ZimaOS → App Store → **Custom Install** → **Import** → bu depodaki `docker-compose.yml` içeriğini yapıştırın → Install.
    Komut satırından: `curl -O https://raw.githubusercontent.com/berzahbey/kuran/main/docker-compose.yml && docker compose up -d`
@@ -64,5 +76,5 @@ Desteklenenler: Gemini (varsayılan), OpenAI uyumlu her uç nokta (OpenRouter, G
 Mealler ve modern tefsirlerin bir kısmı telif hakkına tabidir; uygulama kişisel çalışma içindir.
 
 ## Depo yapısı
-- `app/`: uygulama (FastAPI + SQLite + web arayüzü), `kur.py` veri kurulumu, `kitap.py` EPUB, `yz.py` yapay zekâ sağlayıcıları
+- `app/`: uygulama (FastAPI + SQLite + web arayüzü), `kur.py` veri kurulumu, `kitap.py` EPUB, `yz.py` yapay zekâ sağlayıcıları, `ses.py` tilavet ve meal sesi
 - `araclar/`: komut satırı araçları
