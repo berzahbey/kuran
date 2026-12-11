@@ -112,6 +112,8 @@ def tts(metin, ses, uslup, model=None):
         metin_cevap = " ".join(p.get("text", "") for p in parcalar_)[:200]
         raise SesYok(f"finishReason={aday.get('finishReason')} {y.get('promptFeedback') or ''} {metin_cevap}".strip())
     ham = base64.b64decode(ses_parca["inlineData"]["data"])
+    if aday.get("finishReason") not in (None, "STOP"):
+        print(f"   uyarı: finishReason={aday.get('finishReason')}", flush=True)
     if ham[:4] == b"RIFF":   # WAV başlığını at, yalnız PCM kalsın
         i = ham.find(b"data"); ham = ham[i + 8:]
     return ham
@@ -199,7 +201,11 @@ if __name__ == "__main__":
                         time.sleep(ARA)
                     continue
                 time.sleep(ARA)
-                yaz(yol, [pcm], ara=0); print(f"tamam: {os.path.basename(yol)}", flush=True)
+                sure_sn = len(pcm) / 48000; beklenen = sum(len(m) for m in metinler) / 22   # Türkçe okuma ~20-25 harf/sn
+                if sure_sn < beklenen * 0.5:
+                    print(f"   !!! ses yarıda kesilmiş: {sure_sn:.0f} sn (beklenen ~{beklenen:.0f} sn) — kaydedilmedi", flush=True)
+                    yaz(yol.replace(".wav", "-KESIK.wav"), [pcm], ara=0); continue
+                yaz(yol, [pcm], ara=0); print(f"tamam: {os.path.basename(yol)} ({sure_sn:.0f} sn)", flush=True)
                 bol = sessizlikte_bol(pcm, len(ayetler))
                 if bol:
                     for a, p in zip(ayetler, bol): open(os.path.join(parca_kl, f"{tur}-{kisa}-{ses.lower()}-{s}-{a}.pcm"), "wb").write(p)
