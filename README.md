@@ -43,6 +43,7 @@ Türkçe meal sesi `veri/ses/meal/` klasörüne konunca kendiliğinden kullanıl
 Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça metin ve tilavet; meal gizlenir.
 - Sure, ayet uzunluğuna göre **gruplara** bölünür (kısa ayetlerde 4-5, uzunlarda 2-3, çok uzun ayet tek başına; istenirse sabit sayıda).
 - Her **yeni grup 10 kez** okunur; bir **Mushaf sayfası** (Medine, 604 sayfa) bitince o sayfanın tamamı **pekiştirme** olarak 10 kez okunur (ör. Yâsîn: 1-12, 13-27, 28-40…). Gruplar sayfa sınırını aşmaz. İstenirse eski yöntem: her gruptan sonra önceki gruplarla birlikte.
+- **Ayet ayet** yöntemi: 1. ayet 10 kez, 2. ayet 10 kez, 1–2 birlikte 10 kez, 3. ayet 10 kez, 1–3 birlikte 10 kez… (birlikte tekrar istenirse son 2/3/5 ayetle sınırlanır).
 - ⚙ ile: başlangıç ayeti, grup uzunluğu, gruptaki en çok ayet, tekrar sayıları, birlikte tekrarın kapsamı (tüm gruplar / son 2-3-5 grup), tekrarlar arası bekleme. Ön izleme grupları ve tahmini süreyi gösterir.
 - **👁 Metni gizle**: okunan grubun Arapçası bulanıklaşır, ayete dokununca görünür (kendini sınama).
 - İlerleme her sure için cihazda saklanır; kapatıp açınca kaldığın adımdan sürer. ⏮ ⏭ adımlar arası, Boşluk oynat/duraklat.
