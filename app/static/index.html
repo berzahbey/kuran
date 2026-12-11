@@ -334,6 +334,12 @@ main#metin{color:var(--yazi)}
 .modal{border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 body:not(.tema-koyu):not(.tema-siyah) a{color:var(--vurgu);text-underline-offset:2px}
 .sekmeler button{border-radius:8px 8px 0 0}
+
+/* Ezber: yalnız Arapça Kur'an */
+body.ezber .sure-baslik h2,body.ezber .sure-baslik .kucuk,body.ezber .okuma-nav,body.ezber main .ayet .meal,body.ezber main .ayet .ust,body.ezber .sade-no{display:none!important}
+body.ezber main .ayet{cursor:default}
+body.ezber-gizli main .ayet.ezber-grup{cursor:pointer}
+body.ezber .duzen:not(.panel-kapali) aside#panel{display:none}
 </style>
 </head>
 <body>
@@ -1137,7 +1143,7 @@ function ezKayit(){try{localStorage.setItem("ezber_son",EZ.s)}catch(e){}try{loca
 async function ezberAcKapa(){
   if(EZ.acik){ezberDur();EZ.acik=false;document.body.classList.remove("ezber","ezber-gizli");ezTemizle();$("#ezberDugme").classList.remove("acik");$("#odakEzber")?.classList.remove("acik");return}
   if(DN.acik)dinleAcKapa();
-  EZ.acik=true;document.body.classList.add("ezber");$("#ezberDugme").classList.add("acik");$("#odakEzber")?.classList.add("acik");
+  EZ.acik=true;document.body.classList.add("ezber");panelKapat();$("#ezberDugme").classList.add("acik");$("#odakEzber")?.classList.add("acik");
   if(!DN.kariler.length)await dinleKarilerYukle();
   $("#ezKari").innerHTML=$("#calKari").innerHTML;$("#ezKari").value=DN.kari;
   let son=null;try{son=+localStorage.getItem("ezber_son")||null}catch(e){}
@@ -1223,7 +1229,9 @@ function ezFormOku(){return {yontem:$("#ezYon").value,gruplama:$("#ezGrp").value
 function ezberAyarKaydet(){ezberDur();EZ.ayar=ezFormOku();try{localStorage.setItem("ezber_ayar",JSON.stringify(EZ.ayar))}catch(e){}
   const bas=Math.max(1,+$("#ezBas").value||1);modalKapat();ezberHazirla(D.s,bas);EZ.i=0;ezKayit();ezGoster()}
 // Ezberde ayete dokununca: gizliyse göster; sure değişince plan yenilenir
-{const _as=ayetSec;ayetSec=function(s,a){if(EZ.acik){const e=document.getElementById("ay"+a);if(e&&document.body.classList.contains("ezber-gizli")){e.classList.toggle("goster");return}}return _as(s,a)}}
+{const _as=ayetSec;ayetSec=function(s,a){if(EZ.acik){   // ezberde yalnız dinleme ve gözle takip: panel açılmaz
+    const e=document.getElementById("ay"+a);if(e&&document.body.classList.contains("ezber-gizli"))e.classList.toggle("goster");return}
+  return _as(s,a)}}
 {const _sa=sureAc;sureAc=async function(...x){const r=await _sa(...x);if(EZ.acik&&D.s!==EZ.s){ezberDur();ezberHazirla(D.s,null)}else if(EZ.acik)ezGoster();return r}}
 document.addEventListener("keydown",e=>{if(!EZ.acik||e.code!=="Space"||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();ezberOynaDur()});
 
