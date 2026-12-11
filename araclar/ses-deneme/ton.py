@@ -75,16 +75,29 @@ def notlar_uret(meal, s, ayetler):
     m = re.search(r"\{.*\}", metin, re.S)
     return {int(k): v for k, v in json.loads(m.group(0)).items()}
 
+_metadatasiz = set()   # speech_metadata desteklemeyen modeller: tarz metnin başına talimat olarak yazılır
+
 def tts(metin, ses, uslup, model=None):
     model = model or TTS_MODEL
-    parca = {"text": metin}
-    if uslup and model.startswith("gemini-2.5"): parca = {"text": f"Read the following Turkish text aloud in this manner: {uslup}\n\n{metin}"}
-    elif uslup: parca["speech_metadata"] = {"style": uslup}
-    y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-             {"contents": [{"role": "user", "parts": [parca]}],
-              "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig":
-                  {"prebuiltVoiceConfig": {"voiceName": ses}} if model.startswith("gemini-2.5") else {"voice": ses}}}},
-             {"x-goog-api-key": os.environ["GEMINI_KEY"]})
+    duz = model.startswith("gemini-2.5") or model in _metadatasiz
+    if uslup and duz:
+        parca = {"text": f"Read the following Turkish text aloud. Overall delivery: {uslup}. "
+                         "Words in square brackets are delivery directions for the passage that follows them; never read them aloud. "
+                         "[long pause] means a long silent pause.\n\n" + metin}
+    else:
+        parca = {"text": metin}
+        if uslup: parca["speech_metadata"] = {"style": uslup}
+    try:
+        y = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                 {"contents": [{"role": "user", "parts": [parca]}],
+                  "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig":
+                      {"prebuiltVoiceConfig": {"voiceName": ses}} if model.startswith("gemini-2.5") else {"voice": ses}}}},
+                 {"x-goog-api-key": os.environ["GEMINI_KEY"]})
+    except RuntimeError as e:
+        if "Speech metadata is not supported" in str(e) and model not in _metadatasiz:
+            _metadatasiz.add(model); print(f"   {model}: tarz alanını desteklemiyor, talimat metnin başına yazılıyor", flush=True)
+            return tts(metin, ses, uslup, model)
+        raise
     ham = base64.b64decode(y["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     if ham[:4] == b"RIFF":   # WAV başlığını at, yalnız PCM kalsın
         i = ham.find(b"data"); ham = ham[i + 8:]
