@@ -15,20 +15,26 @@ PASAJLAR = {   # tonu sınamak için birbirine zıt pasajlar
     "yusuf":   (12, range(4, 7)),     # anlatı, diyalog
     "fatiha":  (1, range(1, 8)),      # dua
 }
-SESLER = os.environ.get("TON_SESLER", "Charon,Orus,Algenib").split(",")   # erkek sesler
+SESLER = os.environ.get("TON_SESLER", "Charon").split(",")   # erkek sesler; ör. TON_SESLER=Charon,Orus,Algenib
+SECILI = os.environ.get("TON_PASAJLAR", "tekvir,duha").split(",")   # tümü: tekvir,duha,yusuf,fatiha
+ARA = float(os.environ.get("TON_ARA", "21"))   # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts")
 NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "")   # boşsa listeden seçilir
 NVIDIA_TERCIH = ["kimi-k3", "nemotron-3-ultra", "mistral-large", "kimi", "deepseek", "llama-3.3-70b"]
 GEMINI_METIN = os.environ.get("GEMINI_METIN_MODEL", "gemini-flash-latest")
 TEMEL = "reverent, dignified male narrator reading a translation of scripture; never cheerful, never theatrical"
 
-def post(url, veri, basliklar, deneme=6):
+class KotaBitti(Exception): pass
+
+def post(url, veri, basliklar, deneme=6, zaman=180):
     for i in range(deneme):
         try:
             req = urllib.request.Request(url, data=json.dumps(veri).encode(), headers={"Content-Type": "application/json", **basliklar})
-            with urllib.request.urlopen(req, timeout=180) as r: return json.loads(r.read())
+            with urllib.request.urlopen(req, timeout=zaman) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
             govde = e.read().decode()[:300]
+            if e.code == 429 and ("per day" in govde.lower() or "perday" in govde.lower().replace("_", "")):
+                raise KotaBitti(govde)
             if e.code in (429, 500, 503) and i < deneme - 1:
                 bekle = 20 * (i + 1); print(f"   {e.code}, {bekle} sn bekleniyor…", flush=True); time.sleep(bekle); continue
             raise RuntimeError(f"{e.code}: {govde}")
@@ -55,7 +61,7 @@ def notlar_uret(meal, s, ayetler):
         try:
             y = post("https://integrate.api.nvidia.com/v1/chat/completions",
                      {"model": nvidia_model(), "messages": [{"role": "user", "content": istem}], "temperature": 0.2, "max_tokens": 3000},
-                     {"Authorization": "Bearer " + os.environ["NVIDIA_KEY"]}, deneme=3)
+                     {"Authorization": "Bearer " + os.environ["NVIDIA_KEY"]}, deneme=2, zaman=420)
             metin = y["choices"][0]["message"]["content"]
         except Exception as e: print("   NVIDIA olmadı, Gemini'ye geçiliyor:", e, flush=True)
     if metin is None:
@@ -98,14 +104,24 @@ if __name__ == "__main__":
             tum[ad] = {str(k): v for k, v in notlar_uret(meal, s, list(ayetler)).items()}
             json.dump(tum, open(notlar_yol, "w"), ensure_ascii=False, indent=1)
         for a in ayetler: print(f"   {s}:{a}  {tum[ad].get(str(a), '')}", flush=True)
-    for ses in SESLER:
-        for ad, (s, ayetler) in PASAJLAR.items():
-            for tur in ("ton", "duz"):
-                yol = os.path.join(cikti, f"{tur}-{ses.lower()}-{ad}.wav")
-                if os.path.exists(yol): continue
-                if tur == "duz" and ses != SESLER[0]: continue   # talimatsız örnek yalnız ilk seste
-                parcalar = []
-                for a in ayetler:
-                    uslup = f"{TEMEL}; {tum[ad].get(str(a), '')}" if tur == "ton" else ""
-                    parcalar.append(tts(temiz(meal[str(s)][str(a)]["metin"]), ses, uslup)); time.sleep(1)
-                yaz(yol, parcalar); print(f"tamam: {os.path.basename(yol)}", flush=True)
+    parca_kl = os.path.join(cikti, ".ton-parca"); os.makedirs(parca_kl, exist_ok=True)
+    try:
+        for ses in SESLER:
+            for ad, (s, ayetler) in PASAJLAR.items():
+                if ad not in SECILI: continue
+                for tur in ("ton", "duz"):
+                    yol = os.path.join(cikti, f"{tur}-{ses.lower()}-{ad}.wav")
+                    if os.path.exists(yol): continue
+                    if tur == "duz" and ses != SESLER[0]: continue   # talimatsız örnek yalnız ilk seste
+                    parcalar = []
+                    for a in ayetler:
+                        pp = os.path.join(parca_kl, f"{tur}-{ses.lower()}-{s}-{a}.pcm")
+                        if not os.path.exists(pp):
+                            uslup = f"{TEMEL}; {tum[ad].get(str(a), '')}" if tur == "ton" else ""
+                            ses_veri = tts(temiz(meal[str(s)][str(a)]["metin"]), ses, uslup)
+                            open(pp + ".part", "wb").write(ses_veri)
+                            os.replace(pp + ".part", pp); print(f"   {tur} {ses} {s}:{a} ✓", flush=True); time.sleep(ARA)
+                        parcalar.append(open(pp, "rb").read())
+                    yaz(yol, parcalar); print(f"tamam: {os.path.basename(yol)}", flush=True)
+    except KotaBitti:
+        print("\nGemini'nin günlük ücretsiz kotası doldu. Üretilen ayetler kaydedildi; yarın aynı komutla kaldığı yerden sürer.", flush=True)
