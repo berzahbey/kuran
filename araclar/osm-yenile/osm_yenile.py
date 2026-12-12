@@ -3,7 +3,10 @@
 #   docker exec -i kuran-calisma python3 - cevir  < osm_yenile.py   → yeni Osmanlıca (/veri/osm-yeni.json; kaldığı yerden devam eder)
 #   docker exec -i kuran-calisma python3 - rapor  < osm_yenile.py   → /veri/osm-farklar.json + /veri/osm-karsilastirma.html
 #   docker exec -i kuran-calisma python3 - uygula < osm_yenile.py   → eskiyi yedekler, yeniyi uygulamaya yazar
-# Elle düzeltme: /veri/osm-duzeltme.json  {"yanlış kelime": "doğru kelime", …}  (uygula ve rapor bunu yeni metne uygular)
+# Düzeltme: /veri/osm-duzeltme.json  {"kurallar": [[eski, yeni, doğrusu], …]}
+#   Bir ayette eski Osmanlıcada "eski", yenisinde "yeni" varsa o ayette "yeni" → "doğrusu" (doğrusu = eski ise eski yazım korunur).
+#   Yalnız o değişikliğin olduğu ayetlere uygulanır; başka ayetlerdeki aynı yazıma dokunmaz.
+#   Aralık 2026 incelemesinin kuralları bu klasördeki osm-duzeltme.json dosyasındadır (/veri'ye kopyalanır).
 import sys, os, re, json, time, sqlite3, urllib.request, urllib.parse, difflib, html
 from collections import Counter, defaultdict
 
@@ -58,9 +61,17 @@ def yukle(yol, bos):
 def kaydet(yol, v):
     gecici = yol + ".part"; json.dump(v, open(gecici, "w", encoding="utf-8"), ensure_ascii=False); os.replace(gecici, yol)
 
-def duzelt(metin, tablo):
-    for y, d in tablo.items():
-        metin = re.sub(r"(?<![\w؀-ۿ])" + re.escape(y) + r"(?![\w؀-ۿ])", d, metin)
+HARF = "\\w\u064B-\u065F\u0670\u200c"   # harf, hareke ve birleştirici (Arapça noktalama sınır sayılır)
+def _desen(kel): return r"(?<![" + HARF + r"])" + re.escape(kel) + r"(?![" + HARF + r"])"
+def duzelt(metin, tablo, eski=""):
+    """tablo: {"kurallar": [[eski, yeni, doğrusu]]} (yalnız o değişikliğin olduğu ayette) ya da {"yanlış": "doğru"} (her yerde)."""
+    if isinstance(tablo, dict) and "kurallar" in tablo:
+        for e, y, d in tablo["kurallar"]:
+            if d != y and re.search(_desen(e), eski or "") and re.search(_desen(y), metin or ""):
+                metin = re.sub(_desen(y), d, metin)
+        return metin
+    for y, d in (tablo or {}).items():
+        metin = re.sub(_desen(y), d, metin)
     return metin
 
 def k_cevir():
@@ -95,11 +106,11 @@ def k_rapor():
     for k, v in o.items():
         y = yeni.get(f"{k[0]}:{k[1]}")
         if not y: continue
-        eski_t = " ".join([v["eski"]] + v["eski_dip"]); yeni_t = duzelt(" ".join([y["metin"]] + y["dip"]), tablo)
+        eski_t = " ".join([v["eski"]] + v["eski_dip"]); yeni_t = duzelt(" ".join([y["metin"]] + y["dip"]), tablo, eski_t)
         tr_t = " ".join([v["tr"]] + v["tr_dip"])
         if kelimeler(eski_t) == kelimeler(yeni_t): ayni += 1; continue
         e, n, t = kelimeler(eski_t), kelimeler(yeni_t), kelimeler(tr_t)
-        degisen.append({"k": f"{k[0]}:{k[1]}", "tr": v["tr"], "eski": v["eski"], "yeni": duzelt(y["metin"], tablo), "bos_eski": not v["eski"]})
+        degisen.append({"k": f"{k[0]}:{k[1]}", "tr": v["tr"], "eski": v["eski"], "yeni": duzelt(y["metin"], tablo, eski_t), "bos_eski": not v["eski"]})
         sm = difflib.SequenceMatcher(None, e, n, autojunk=False)
         hiza = len(n) == len(t)   # çevirici kelime kelime çevirdiği için Türkçe kelime çoğunlukla aynı sırada
         for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -131,7 +142,7 @@ def k_uygula():
     kaydet(yedek, {f"{s}:{a}": {"kaynak": v["kaynak"], "metin": v["eski"], "dip": v["eski_dip"]} for (s, a), v in o.items()})
     n = 0
     for (s, a), v in o.items():
-        y = yeni[f"{s}:{a}"]; m = duzelt(y["metin"], tablo); dp = [duzelt(x, tablo) for x in y["dip"]]
+        y = yeni[f"{s}:{a}"]; et = " ".join([v["eski"]] + v["eski_dip"]); m = duzelt(y["metin"], tablo, et); dp = [duzelt(x, tablo, et) for x in y["dip"]]
         if v["kaynak"] == "yalin":
             c.execute("UPDATE yalin_meal SET metin_osm=?, dipnotlar_osm=? WHERE s=? AND a=?", (m, json.dumps(dp, ensure_ascii=False), s, a))
         else:
