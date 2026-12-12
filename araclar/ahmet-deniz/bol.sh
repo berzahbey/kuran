@@ -22,6 +22,7 @@ kl = os.path.join("/veri/ses", os.environ["K"]); L = [int(x) for x in os.environ
 b = json.load(open(os.path.join(kl, ".bolumler.json"))).get("chapters", [])
 def n(x):
     x = unicodedata.normalize("NFKD", x.lower().replace("ı", "i").replace("İ", "i")); x = "".join(c for c in x if not unicodedata.combining(c))
+    x = re.sub(r"^bolum[_\s]*\d+[_\s]*", "", x.replace("_", " ")).strip()   # Kitap Okuma: Bolum_002_Bakara_Sûresi
     x = re.sub(r"s[uü]res[iı]\b|^\s*\d+[.)\-:\s]*", "", x); return re.sub(r"[^a-z]", "", x)
 AD = {n(a): i + 1 for i, a in enumerate(SURE_ADLARI)}
 print(f"M4B içinde {len(b)} bölüm var")

@@ -69,7 +69,9 @@ def metin(s, a):
     r = c.execute("SELECT metin FROM yalin_meal WHERE s=? AND a=? AND metin IS NOT NULL AND metin!=''", (s, a)).fetchone() \
         or c.execute("SELECT metin FROM meal WHERE id='zahir' AND s=? AND a=?", (s, a)).fetchone()
     return re.sub(r"\[\d+\]", "", r[0] if r else "").strip()
-def cumle(t): return max(1, len(re.findall(r"[.!?…]+[\"”’)]*(?=\s|$)", t)))
+def cumle(t):   # seslendirme EPUB'unda her ayet cümle sonuyla biter (epub_yap.py --dipnotsuz gizli nokta ekler)
+    n = len(re.findall(r"[.!?…]+[\"”’)]*(?=\s|$)", t))
+    return n + (0 if re.search(r"[.!?…][\"”’)]*\s*$", t) else 1)
 for f in sorted(os.listdir(KL)):
     m = re.fullmatch(r"(\d{3})\.sessiz", f)
     if not m: continue
