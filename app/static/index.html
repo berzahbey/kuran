@@ -371,13 +371,18 @@ body.ad-modu #calKari,body.ad-modu #calTekrar{display:none!important}
 .ayet .yalin.ek{display:none}
 .gz-dugmeler{display:flex;gap:4px}
 .gz-d{min-width:0;padding:0 10px;opacity:.45}
-.gz-d.acik{opacity:1;background:var(--vurgu2);border-color:var(--vurgu)}
+body.gz-ar .gz-d[data-gz="ar"],body.gz-tr .gz-d[data-gz="tr"],body.gz-osm .gz-d[data-gz="osm"]{opacity:1;background:var(--vurgu2);border-color:var(--vurgu)}
 body.ad-arapca .gz-d[data-gz="tr"],body.ad-arapca .gz-d[data-gz="osm"]{display:none}
-body.dinleniyor:not(.ad-arapca) main .ayet .ar,body.dinleniyor:not(.ad-arapca) main .besmele{display:none}
-body.dinleniyor.gz-ar main .ayet .ar,body.dinleniyor.gz-ar main .besmele{display:block}
-body.dinleniyor:not(.ad-arapca) main .ayet .dil-tr,body.dinleniyor:not(.ad-arapca) main .ayet .dil-osm{display:none}
-body.dinleniyor.gz-tr:not(.ad-arapca) main .ayet .dil-tr,body.dinleniyor.gz-osm:not(.ad-arapca) main .ayet .dil-osm{display:block}
-body.dinleniyor:not(.gz-ar) .sade-no{display:inline}
+body:not(.ad-arapca):not(.gz-ar) main .ayet .ar,body:not(.ad-arapca):not(.gz-ar) main .besmele{display:none}
+body.gz-ar main .ayet .ar,body.gz-ar main .besmele{display:block}
+body:not(.ad-arapca) main .ayet .dil-tr,body:not(.ad-arapca) main .ayet .dil-osm{display:none}
+body.gz-tr:not(.ad-arapca) main .ayet .dil-tr,body.gz-osm:not(.ad-arapca) main .ayet .dil-osm{display:block}
+body.gz-tr.gz-osm main .ayet .dil-osm{margin-top:2px}
+body:not(.gz-ar) .sade-no{display:inline}
+body.gz-ar.gz-tr.gz-osm main .ayet .dil-osm .sade-no,body.gz-tr.gz-osm main .ayet .dil-osm .sade-no{display:none}
+.gz-ust{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0 8px;justify-content:center;margin-bottom:4px}
+.gz-ust .gz-d{border:1px solid var(--cizgi);background:var(--zemin2);color:var(--yazi);border-radius:9px;height:34px;font-size:15px;cursor:pointer;padding:0 14px}
+body.ezber .gz-ust,body.odak .gz-ust{display:none}
 body.dinleniyor.ad-arapca main .ayet .yalin,body.dinleniyor.ad-arapca main .ayet .meal,body.dinleniyor.ad-arapca main .ayet .ust,body.dinleniyor.ad-arapca .besmele-tr,body.dinleniyor.ad-arapca .besmele-sade,body.dinleniyor.ad-arapca .sade-no{display:none!important}
 body.dinleniyor.ad-arapca main .ayet .ar,body.dinleniyor.ad-arapca main .besmele{display:block!important}
 /* Görünüm ayarları: her dil için satır arası, kelime aralığı, satır uzunluğu */
@@ -485,9 +490,9 @@ const DILLER={Turkish:"Türkçe",Ottoman:"Osmanlıca",Dutch:"Hollandaca",English
 const D={dil:(()=>{try{return localStorage.getItem("dil")||"tr"}catch(e){return "tr"}})(),arapca:(()=>{try{return localStorage.getItem("arapca")==="1"}catch(e){return false}})(),yz:false,sureler:[],s:null,a:null,meal:(()=>{try{return localStorage.getItem("karsilastir")||""}catch(e){return ""}})(),sekme:"kelime",ayet:null};
 
 function okunanAyet(){const m=$("#metin"),ust=m.getBoundingClientRect().top;for(const e of m.querySelectorAll(".ayet")){const r=e.getBoundingClientRect();if(r.bottom>ust+10)return {id:e.id,fark:r.top-ust}}return null}
-function dilDegistir(){D.dil=D.dil==="osm"?"tr":"osm";try{localStorage.setItem("dil",D.dil)}catch(e){};dilUygula();if(D.s)sureAc(D.s,$("#duzen").classList.contains("panel-kapali")?null:D.a,okunanAyet())}
+function dilDegistir(){if(typeof GZ!=="undefined"){const o=D.dil!=="osm";GZ.osm=o;GZ.tr=!o;try{localStorage.setItem("metin_goster",JSON.stringify(GZ))}catch(e){};gzUygula()}D.dil=D.dil==="osm"?"tr":"osm";try{localStorage.setItem("dil",D.dil)}catch(e){};dilUygula();if(D.s)sureAc(D.s,$("#duzen").classList.contains("panel-kapali")?null:D.a,okunanAyet())}
 function dilUygula(){const cd=$("#calDil");if(cd)cd.textContent=D.dil==="osm"?"Türkçe":"عثمانلیجه";for(const b of [$("#dilDugme"),$("#odakDil")]){if(!b)continue;b.textContent=D.dil==="osm"?"عثمانلیجه ⇄ Türkçe":"Türkçe ⇄ عثمانلیجه";b.classList.toggle("acik",D.dil==="osm")}}
-function arapcaDegistir(){D.arapca=!D.arapca;try{localStorage.setItem("arapca",D.arapca?"1":"0")}catch(e){};arapcaUygula()}
+function arapcaDegistir(){gzDegis("ar")}
 function arapcaUygula(){document.body.classList.toggle("arapca-gizli",!D.arapca);$("#arDugme").classList.toggle("acik",D.arapca);$("#odakAr")?.classList.toggle("acik",D.arapca)}
 function arayuzDili(){
   if(UI!=="Turkish")D.dil="tr";
@@ -527,7 +532,7 @@ async function sureAc(s,a=null,yer=null){
   D.s=s; sureListe(); $("#metin").innerHTML=`<div class="yukleniyor">${t("Yükleniyor…")}</div>`;
   const d=await api(`/api/sure/${s}?meal=${D.meal}&ana=${anaMeal()}`); D.sureVeri=d; const b=D.sureler[s-1]; const hazir=d.ayetler.filter(x=>x.yalin_durum==="onayli"||x.yalin_durum==="taslak").length; const onayli=d.ayetler.filter(x=>x.yalin_durum==="onayli").length;
   const kars=D.meal?$("#mealSec").selectedOptions[0]?.textContent:"";
-  $("#metin").innerHTML=`<div class="sure-baslik"><div class="ar">${esc(b.ad_ar)}</div><h2>${UI==="Turkish"?esc(d.ad)+" Sûresi":esc(sureAd(s))}</h2>
+  $("#metin").innerHTML=`<div class="gz-ust gz-dugmeler"><button class="gz-d" data-gz="ar" onclick="gzDegis('ar')" title="Arapça metin">عربی</button><button class="gz-d" data-gz="tr" onclick="gzDegis('tr')" title="Meal">${UI==="Turkish"?"Türkçe":t("Meal")}</button>${UI==="Turkish"?`<button class="gz-d" data-gz="osm" onclick="gzDegis('osm')" title="Osmanlıca meal">عثمانلی</button>`:""}</div><div class="sure-baslik"><div class="ar">${esc(b.ad_ar)}</div><h2>${UI==="Turkish"?esc(d.ad)+" Sûresi":esc(sureAd(s))}</h2>
    <span class="kucuk">${s}. ${t("sure")} · ${t(b.nuzul==="Mecca"?"Mekkî":"Medenî")} · ${t("iniş sırası")} ${b.sira} · ${b.ayet} ${t("ayet")} · <a href="#" onclick="ayetSec(${s},0);return false">${t("sure notları")}</a> <button class="odak-dugme" onclick="odak(!document.body.classList.contains('odak'))" title="Okuma modu: yalnız metin, tam ekran (Esc ile çıkış, ← → sure değiştirir)">${t("⛶ Okuma modu")}</button> <button class="odak-dugme" onclick="sureArastirma(${s})" title="Surenin tamamını meal, tefsir, rivayet, hadis ve görüşleriyle tam ekranda oku">🔎 ${t("Araştır")}</button></span></div>
    ${s!==1&&s!==9?`<div class="besmele">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ<div class="besmele-tr${D.dil==="osm"?" osm-b":""}">${D.dil==="osm"?"رحمان و رحیم اولان اللّهڭ اسمیله":t("Rahmân ve Rahîm olan Allah'ın ismiyle")}</div></div><div class="besmele-sade${D.dil==="osm"?" osm-b":""}">${D.dil==="osm"?"رحمان و رحیم اولان اللّهڭ اسمیله":t("Rahmân ve Rahîm olan Allah'ın ismiyle")}</div>`:""}`+
    d.ayetler.map(x=>`<div class="ayet" id="ay${x.a}" onclick="ayetSec(${s},${x.a})">
@@ -1402,12 +1407,18 @@ async function adOynat(s,t=null){
   if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(s)} Sûresi — Türkçe meal`,artist:SURE_AD[k][0],album:SURE_AD[k][1],artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
 SES.addEventListener("pause",syKayit);
 // Dinlerken ne aksın: Arapça / Türkçe / Osmanlıca — ayrı ayrı ya da birlikte
-let GZ;try{GZ=JSON.parse(localStorage.getItem("dinle_goster")||"null")}catch(e){}
-if(!GZ)GZ={ar:true,tr:true,osm:false};
-function gzUygula(){for(const k of ["ar","tr","osm"])document.body.classList.toggle("gz-"+k,!!GZ[k]);
-  document.querySelectorAll(".gz-d").forEach(b=>b.classList.toggle("acik",!!GZ[b.dataset.gz]))}
-function gzDegis(k){GZ[k]=!GZ[k];if(!GZ.ar&&!GZ.tr&&!GZ.osm)GZ[k]=true;
-  try{localStorage.setItem("dinle_goster",JSON.stringify(GZ))}catch(e){};gzUygula();
+// Okurken ve dinlerken ne görünsün: Arapça / Türkçe / Osmanlıca — ayrı ayrı ya da birlikte (cihazda saklanır)
+let GZ;try{GZ=JSON.parse(localStorage.getItem("metin_goster")||"null")}catch(e){}
+if(!GZ)GZ={ar:D.arapca!==false,tr:D.dil!=="osm",osm:D.dil==="osm"};
+function gzUygula(){if(UI!=="Turkish"&&GZ.osm&&!GZ.tr){GZ.tr=true}
+  for(const k of ["ar","tr","osm"])document.body.classList.toggle("gz-"+k,!!GZ[k]&&(k!=="osm"||UI==="Turkish"));
+  if(D.arapca!==!!GZ.ar){D.arapca=!!GZ.ar;try{localStorage.setItem("arapca",D.arapca?"1":"0")}catch(e){};arapcaUygula()}}
+function gzDegis(k){
+  const ust=okunanAyet();GZ[k]=!GZ[k];if(!GZ.ar&&!GZ.tr&&!GZ.osm)GZ[k]=true;
+  try{localStorage.setItem("metin_goster",JSON.stringify(GZ))}catch(e){};gzUygula();
+  // yalnız Osmanlıca ya da yalnız Türkçe seçilince besmele ve yan panel de o dile geçer
+  const dil=GZ.osm&&!GZ.tr?"osm":GZ.tr&&!GZ.osm?"tr":D.dil;
+  if(dil!==D.dil){D.dil=dil;try{localStorage.setItem("dil",D.dil)}catch(e){};dilUygula();if(D.s&&!DN.caliyor)sureAc(D.s,$("#duzen").classList.contains("panel-kapali")?null:D.a,ust)}
   const el=document.querySelector(".ayet.okunuyor");if(el)gorunurYap(el)}
 gzUygula();
 function modSinif(){document.body.classList.toggle("ad-modu",!!SURE_K[DN.mod]);document.body.classList.toggle("ad-arapca",DN.mod==="ad")}
