@@ -13,6 +13,9 @@ p.ayet[data-a]::before{content:attr(data-a) ". ";font-weight:bold;font-size:.85e
 .gizli{display:none}"""
 def xhtml(title,body):
     return f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="tr" xml:lang="tr"><head><meta charset="utf-8"/><title>{"." if DIPSIZ else html.escape(title)}</title><link rel="stylesheet" href="stil.css"/></head><body>{body}</body></html>'
+_AR_IBARE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s\u060C\u061B]+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)*")
+def _ar_izole(h):   # Türkçe dipnottaki Arapça ibare kendi yönünde ayrı tutulur (satır/noktalama sırası bozulmasın)
+    return _AR_IBARE.sub(lambda m: f'<span dir="rtl" lang="ar">{m.group()}</span>', h)
 chap=[]
 for f in files:
     d=json.load(open(f)); s=d['sure']; fid=f"s{s:03d}"
@@ -24,7 +27,7 @@ for f in files:
         # Seslendirme: her ayet bir cümle sonuyla biter (gizli nokta) ki ayet sınırında duraklama olsun; okuyucuda görünmez
         if DIPSIZ and not re.search(r'[.!?…]["”’)]*\s*$', t): t+='<span class="gizli">.</span>'
         paras.append(f'<p class="ayet" data-a="{a.get("a",i)}">{t}</p>')
-    notes=''.join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v)}</p></aside>' for k,v in d.get('dipnotlar',{}).items())
+    notes=''.join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {_ar_izole(html.escape(v))}</p></aside>' for k,v in d.get('dipnotlar',{}).items())
     besm='' if s in (1,9) else '<p class="besmele">Rahmân ve Rahîm olan Allah\'ın adıyla<span class="gizli">.</span></p>'
     nsec='' if DIPSIZ or not notes else '<section class="notlar" epub:type="footnotes"><h2>Dipnotlar</h2>'+notes+'</section>'
     # Bloklar arasına satır sonu: metni düz yazıya çeviren seslendirici (BeautifulSoup get_text) ayetleri birbirine yapıştırmasın

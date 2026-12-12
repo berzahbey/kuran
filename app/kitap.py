@@ -32,6 +32,10 @@ def _xhtml(baslik, govde):
             'xmlns:epub="http://www.idpf.org/2007/ops" lang="tr" xml:lang="tr"><head><meta charset="utf-8"/>'
             f'<title>{html.escape(baslik)}</title><link rel="stylesheet" href="stil.css"/></head><body>{govde}</body></html>')
 
+_AR_IBARE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s\u060C\u061B]+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)*")
+def _ar_izole(h):   # Türkçe dipnottaki Arapça ibare kendi yönünde ayrı tutulur (satır/noktalama sırası bozulmasın)
+    return _AR_IBARE.sub(lambda m: f'<span dir="rtl" lang="ar">{m.group()}</span>', h)
+
 def epub_yap(sureler, baslik="Kur'ân-ı Kerîm — Yalın Türkçe Meal", yazar="Dedplay", arapca=True, osmanlica=False):
     if osmanlica: baslik = "قرآن كریم — یالین مآل"
     """sureler: [{"s":68, "ad":"Kalem", "ad_ar":"القلم", "ayetler":[{"a":1,"arapca":"...","meal":"...[1]..."}], "dipnotlar":{"1":"..."}}]"""
@@ -50,7 +54,7 @@ def epub_yap(sureler, baslik="Kur'ân-ı Kerîm — Yalın Türkçe Meal", yazar
                 paras.append(f'<div class="ayet"><p class="ar" lang="ar" dir="rtl">{ar} <span class="no">﴿{str(ay["a"]).translate(AR_RAKAM)}﴾</span></p><p{tr_ozn}{no}>{t}</p></div>')
             else:
                 paras.append(f'<p{tr_ozn.replace(chr(34)+"tr", chr(34)+"tr sade")}{no}>{t}</p>')
-        notlar = "".join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"' + (' dir="rtl" lang="ota"' if osmanlica else '') + f'><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v)}</p></aside>'
+        notlar = "".join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"' + (' dir="rtl" lang="ota"' if osmanlica else '') + f'><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v) if osmanlica else _ar_izole(html.escape(v))}</p></aside>'
                          for k, v in sorted(d.get("dipnotlar", {}).items(), key=lambda x: int(x[0])))
         besm = "" if s in (1, 9) else (f'<div class="besmele">' + (f'<span class="ar" lang="ar" dir="rtl">{BESMELE_AR}</span>' if arapca else "") + '<span class="tr">' + ("رحمان و رحیم اولان اللّهڭ اسمیله" if osmanlica else "Rahmân ve Rahîm olan Allah\'ın ismiyle") + '</span></div>')
         govde = (f'<section epub:type="chapter"><h1><span class="ar" lang="ar" dir="rtl">{html.escape(d.get("ad_ar",""))}</span>'
