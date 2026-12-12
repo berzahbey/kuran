@@ -5,7 +5,10 @@
 #   docker exec -i kuran-calisma python3 - kontrol < osm_duzelt.py
 #   docker exec -i kuran-calisma python3 - uygula  < osm_duzelt.py
 #   docker exec -i kuran-calisma python3 - geri    < osm_duzelt.py     (en son osm yedeğini geri yükler)
-# Veri: /veri/osm-duzeltilmis.json  {"s:a": {"eski_tr","eski_osm","tr","dip","osm","osm_dip"}}
+# Veri: /veri/osm-duzeltilmis.json  {"s:a": {"eski_tr","eski_osm","tr","dip","osm","osm_dip", isteğe bağlı "ara_tr","ara_osm"}}
+# ara_*: bir önceki düzeltme dosyası uygulanmışsa veritabanında bulunabilecek ara durum (o da kabul edilir)
+# Hemze: okunuşu karışabilecek e/ö/ü ile başlayan Türkçe kelimelerde elif üstüne hemze (Hayrat yazımı):
+#   ev أو، el أل، et (yenen) أت، eyle أیله، eş أش، ez- أز، üç أوچ، öz/özel أوز، ölç- أولچ، ört- أورت، öğle، ötürü (öl- ئول kalır)
 import sys, os, json, time, sqlite3
 VERI = os.path.dirname(os.path.abspath(os.environ.get("KURAN_DB", "/veri/kuran.db")))
 DB = os.environ.get("KURAN_DB", os.path.join(VERI, "kuran.db"))
@@ -36,7 +39,7 @@ def k_kontrol():
     for k, x in v.items():
         m = mevcut(c, *anahtar(k))
         if (m["osm"], m["tr"], m["osm_dip"], m["dip"]) == (x["osm"], x["tr"], x["osm_dip"], x["dip"]): guncel += 1
-        elif m["osm"] == x["eski_osm"] and m["tr"] == x["eski_tr"]: hazir += 1
+        elif (m["osm"], m["tr"]) in [(x["eski_osm"], x["eski_tr"]), (x.get("ara_osm"), x.get("ara_tr"))]: hazir += 1
         else: farkli.append(k)
     print(f"{hazir} düzeltilecek ayet · {guncel} zaten güncel · {len(farkli)} ayette veritabanındaki metin beklenenden farklı {farkli[:10]}")
     return farkli
