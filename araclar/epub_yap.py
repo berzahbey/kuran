@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Onaylı meal JSON'undan açılır (popup) dipnotlu EPUB3 üretir. Kullanım: epub_yap.py <json...> -o kitap.epub"""
+"""Onaylı meal JSON'undan açılır (popup) dipnotlu EPUB3 üretir. Kullanım: epub_yap.py <json...> -o kitap.epub [--dipnotsuz]
+--dipnotsuz: seslendirme için; dipnotlar ve dipnot numaraları hiç girmez."""
 import json, re, sys, zipfile, uuid, html
-args=sys.argv[1:]; out=args[args.index('-o')+1]; files=[a for a in args if a.endswith('.json')]
+args=sys.argv[1:]; out=args[args.index('-o')+1]; files=[a for a in args if a.endswith('.json')]; DIPSIZ='--dipnotsuz' in args
 CSS="""body{font-family:serif;line-height:1.6;margin:1em}h1{text-align:center;font-size:1.5em;margin:1em 0 .3em}
 .besmele{text-align:center;font-style:italic;margin:0 0 1.5em}p.ayet{text-indent:0;margin:0 0 .8em;text-align:justify}
 a.noteref{vertical-align:super;font-size:.7em;text-decoration:none;font-weight:bold}
@@ -15,12 +16,13 @@ for f in files:
     d=json.load(open(f)); s=d['sure']; fid=f"s{s:03d}"
     paras=[]
     for a in d['ayetler']:
-        t=html.escape(a['meal'])
+        t=html.escape(re.sub(r'\[\d+\]','',a['meal']) if DIPSIZ else a['meal'])
         t=re.sub(r'\[(\d+)\]',lambda m:f'<a epub:type="noteref" class="noteref" id="{fid}-r{m[1]}" href="#{fid}-n{m[1]}">{m[1]}</a>',t)
         paras.append(f'<p class="ayet">{t}</p>')
     notes=''.join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v)}</p></aside>' for k,v in d.get('dipnotlar',{}).items())
     besm='' if s in (1,9) else '<p class="besmele">Rahmân ve Rahîm olan Allah\'ın adıyla</p>'
-    body=f'<section epub:type="chapter"><h1>{html.escape(d["ad"])} Sûresi</h1>{besm}{"".join(paras)}<section class="notlar" epub:type="footnotes"><h2>Dipnotlar</h2>{notes}</section></section>'
+    nsec='' if DIPSIZ or not notes else '<section class="notlar" epub:type="footnotes"><h2>Dipnotlar</h2>'+notes+'</section>'
+    body=f'<section epub:type="chapter"><h1>{html.escape(d["ad"])} Sûresi</h1>{besm}{"".join(paras)}{nsec}</section>'
     chap.append((fid,f'{d["ad"]} Sûresi',xhtml(d['ad'],body)))
 bid=str(uuid.uuid4())
 nav=xhtml('İçindekiler','<nav epub:type="toc"><h1>İçindekiler</h1><ol>'+''.join(f'<li><a href="{c[0]}.xhtml">{c[1]}</a></li>' for c in chap)+'</ol></nav>')
