@@ -43,7 +43,7 @@ Türkçe meal sesi `veri/ses/meal/` klasörüne konunca kendiliğinden kullanıl
 `bash araclar/ahmet-deniz/bol.sh "/DATA/Media/Music/Sesli Kitap/Kuran turkce meal/Kuran Meali.m4b"` → `veri/ses/ahmetdeniz/001.m4a … 114.m4a`
 
 **Türkçe meal, makine sesi (sure sure):** Kitap Okuma'nın ürettiği M4B aynı araçla bölünür: `bash araclar/ahmet-deniz/bol.sh "<M4B yolu>" zahir` → `veri/ses/zahir/`.
-Bizim mealin sesi dinlenirken metin de akar: okunan ayet vurgulanır (Ahmet Deniz başka bir meali okuduğu için onda metin akmaz). Ayet zamanları `veri/ses/<kaynak>/SSS.json` dosyasındaysa ({"1": 3.2, …}) ona göre, yoksa süre metnin uzunluğuna göre ayetlere paylaştırılarak (yaklaşık).
+Bizim mealin sesi dinlenirken metin de akar: okunan ayet vurgulanır. Dinle çubuğundaki عربی / Türkçe / عثمانلی düğmeleriyle Arapça, Türkçe ve Osmanlıca ayrı ayrı ya da birlikte gösterilir (seçim hatırlanır). Ahmet Deniz başka bir meali okuduğu için onda yalnız Arapça metin akar (süre Arapça uzunluğuna göre paylaştırılır, yaklaşık). Ayet zamanları `veri/ses/<kaynak>/SSS.json` dosyasındaysa ({"1": 3.2, …}) ona göre, yoksa süre metnin uzunluğuna göre ayetlere paylaştırılarak (yaklaşık).
 
 ## Ezber (🧠 Ezber)
 Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça metin ve tilavet; meal gizlenir.
