@@ -5,6 +5,7 @@
 #   bash seslendir.sh durum         kaç ayet bitti, şüpheliler
 #   bash seslendir.sh gunluk        son 40 satır günlük
 #   bash seslendir.sh durdur
+#   bash seslendir.sh yeniden 81:19,2:61   bu ayetleri sil ve yeniden okut (beğenmediğiniz okuma için)
 #   bash seslendir.sh zamanla [2,36]  geçici (Kitap Okuma) kaydında ayet başlangıçlarını Whisper ile bulur (kesin); boşsa tüm sureler
 # Ses: Charon, model gemini-3.8-flash-lite-tts (TTS_SES / TTS_MODEL ile değişir). Anahtarlar sunucudaki uygulamaların ayarlarından bulunur.
 cd "$(dirname "$0")"
@@ -28,6 +29,17 @@ case "$1" in
           calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 && echo "Arka planda başladı. İzlemek: bash seslendir.sh gunluk" ;;
   durdur) docker rm -f kuran-seslendir && echo "durduruldu (kaldığı yer saklı; baslat ile sürer)" ;;
   zamanla) indir; docker run --rm -v "$VERI":/veri -e WHISPER_MODEL -e WHISPER_IS --entrypoint python kuran-seslendir /is/zamanla_w.py zahir "${2:-}" ;;
+  yeniden) [ -n "$2" ] || { echo "ayet verin: bash seslendir.sh yeniden 81:19"; exit 1; }
+          docker exec -i -e A="$2" kuran-calisma python3 - <<'PY'
+import json, os
+y = "/veri/ses/meal-yz/durum.json"; d = json.load(open(y)) if os.path.exists(y) else {}
+for k in os.environ["A"].split(","):
+    s, a = map(int, k.split(":")); d.pop(f"{s}:{a}", None)
+    f = f"/veri/ses/meal/{s:03d}{a:03d}.mp3"
+    if os.path.exists(f): os.remove(f)
+json.dump(d, open(y, "w"), ensure_ascii=False); print("silindi:", os.environ["A"])
+PY
+          SURELER=$(echo "$2" | tr , '\n' | cut -d: -f1 | sort -un | paste -sd,); indir; anahtar; calistir --rm ;;
   gunluk) tail -n 40 "$VERI/ses/meal-yz/gunluk.txt" ;;
   durum)  docker exec -i kuran-calisma python3 - <<'PY'
 import json, os, collections
@@ -35,8 +47,9 @@ d = json.load(open("/veri/ses/meal-yz/durum.json")) if os.path.exists("/veri/ses
 c = collections.Counter(v["durum"] for v in d.values()); top = 6236
 print(f"Seslendirilen: {len(d)}/{top} ayet (%{len(d)*100//top}) · tamam {c['tamam']} · şüpheli {c['şüpheli']}")
 s = sorted((k for k, v in d.items() if v["durum"] != "tamam"), key=lambda k: tuple(map(int, k.split(":"))))
-if s: print("Şüpheli (dinleyip kontrol edin):", ", ".join(f"{k} %{int(d[k]['oran']*100)}" for k in s[:60]))
+if s: print("Şüpheli (dinleyip kontrol edin; beğenmezseniz: bash seslendir.sh yeniden <ayet>):")
+for k in s[:60]: print(f"  {k} %{int(d[k]['oran']*100)}  duyulan fark: {' | '.join(d[k].get('fark', []))[:200]}")
 PY
           ;;
-  *) sed -n 2,9p "$0" ;;
+  *) sed -n 2,10p "$0" ;;
 esac
