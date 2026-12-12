@@ -179,6 +179,35 @@ def sessiz(ms: int):
 # Kaynak: hasenat.net; ticari olmayan kişisel kullanım, kopyalama ve dağıtım serbest. araclar/ahmet-deniz/bol.sh ile M4B'den bölünür.
 AHMET_DENIZ = os.path.join(SES, "ahmetdeniz")
 
+# Sure sure kayıtlar (her surenin tek dosyası): araclar/ahmet-deniz/bol.sh ile M4B'den bölünür
+SURE_KAYNAKLAR = {"ahmetdeniz": "Ahmet Deniz (Döndüren meali)", "zahir": "Türkçe meal (makine sesi)"}
+
+def _sure_dosya(k, s):
+    kl = os.path.join(SES, k)
+    for uz in (".m4a", ".mp3"):
+        yol = os.path.join(kl, f"{s:03d}{uz}")
+        if os.path.exists(yol): return yol
+    return None
+
+@router.get("/api/ses/sure/{k}/var")
+def sure_kaynak_var(k: str):
+    kl = os.path.join(SES, k)
+    if k not in SURE_KAYNAKLAR or not os.path.isdir(kl): return []
+    return sorted({int(f[:3]) for f in os.listdir(kl) if f[:3].isdigit() and f.endswith((".m4a", ".mp3")) and ".part" not in f})
+
+@router.get("/api/ses/sure/{k}/{s}.ses")
+def sure_kaynak_ses(k: str, s: int):
+    yol = _sure_dosya(k, s) if k in SURE_KAYNAKLAR and 1 <= s <= 114 else None
+    if not yol: raise HTTPException(404, "Bu surenin kaydı sunucuda yok")
+    return FileResponse(yol, media_type="audio/mp4" if yol.endswith(".m4a") else "audio/mpeg", headers={"Cache-Control": "public, max-age=31536000"})
+
+@router.get("/api/ses/sure/{k}/{s}.json")
+def sure_kaynak_zaman(k: str, s: int):
+    """Varsa ayet başlangıç zamanları (saniye): {"1": 3.2, "2": 9.8, …} — yoksa uygulama süreyi ayet uzunluğuna göre paylaştırır."""
+    yol = os.path.join(SES, k, f"{s:03d}.json")
+    if k not in SURE_KAYNAKLAR or not os.path.exists(yol): raise HTTPException(404, "zamanlama yok")
+    return FileResponse(yol, media_type="application/json")
+
 @router.get("/api/ses/ahmetdeniz/var")
 def ahmet_deniz_var():
     if not os.path.isdir(AHMET_DENIZ): return []

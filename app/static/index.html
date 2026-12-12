@@ -404,7 +404,7 @@ body.ad-modu #calKari,body.ad-modu #calTekrar{display:none!important}
   <button class="ana" id="calOyna" onclick="dinleOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
   <button onclick="dinleAdim(1)" title="Sonraki ayet">⏭</button>
   <span class="yer" id="calYer">–</span>
-  <select id="calMod" title="Ne okunsun" onchange="dinleAyar('mod',this.value)"><option value="artr">Arapça + Türkçe</option><option value="ar">Yalnız Arapça</option><option value="tr">Yalnız Türkçe</option><option value="ad">Ahmet Deniz (Döndüren meali)</option></select>
+  <select id="calMod" title="Ne okunsun" onchange="dinleAyar('mod',this.value)"><option value="artr">Arapça + Türkçe</option><option value="ar">Yalnız Arapça</option><option value="tr">Yalnız Türkçe</option><option value="ad">Ahmet Deniz (Döndüren meali)</option><option value="zm">Türkçe meal, makine sesi (sure sure)</option></select>
   <select id="calKari" title="Kâri" onchange="dinleAyar('kari',this.value)"></select>
   <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select>
   <select id="calTekrar" title="Her ayeti kaç kez oku" onchange="dinleAyar('tekrar',this.value)"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option><option value="5">5 kez</option></select>
@@ -1073,7 +1073,7 @@ function trVar(s,a){return (DN.mealVar[s]||[]).includes(a)}
 function fazlar(s,a){const f=[];if(DN.mod!=="tr")f.push("ar");if(DN.mod!=="ar"&&trVar(s,a))f.push("tr");return f}
 function sesUrl(s,a,faz){return faz==="tr"?`/api/ses/meal/${s}/${a}.mp3`:faz==="besmele"?`/api/ses/tilavet/${DN.kari}/1/1.mp3`:`/api/ses/tilavet/${DN.kari}/${s}/${a}.mp3`}
 async function dinleOynat(s,a,faz=null){
-  if(DN.mod==="ad")return adOynat(s);
+  if(SURE_K[DN.mod])return adOynat(s);
   if(s!==D.s)await sureAc(s);
   const ays=D.sureler[s-1]?.ayet||V_AYET(s);
   if(a>ays){if(s<114)return dinleOynat(s+1,1);return dinleDur()}
@@ -1099,7 +1099,7 @@ function sonraki(){ // şimdiki fazdan sonra ne çalacak
   return [s,a+1,null]}
 function onYukle(){const n=sonraki();if(n[2])SES_ON.src=sesUrl(n[0],n[1],n[2]);else{const ays=D.sureler[n[0]-1]?.ayet||0;if(n[1]<=ays&&DN.mod!=="tr")SES_ON.src=sesUrl(n[0],n[1],"ar")}}
 SES.onended=()=>{if(!DN.caliyor)return;
-  if(DN.mod==="ad"){try{localStorage.removeItem("ad_yer")}catch(e){};return adOynat(DN.s+1,0)}
+  if(SURE_K[DN.mod]){try{localStorage.removeItem("sy_"+SURE_K[DN.mod])}catch(e){};return adOynat(DN.s+1,0)}
   const n=sonraki();if(n[3])DN.tekrar_i++;dinleOynat(n[0],n[1],n[2])};
 SES.onerror=()=>{if(!DN.caliyor||!SES.src)return;
   if(DN.faz==="ad"){bildir("Ahmet Deniz kaydı sunucuda yok (araclar/ahmet-deniz/bol.sh çalıştırılmalı)");dinleDur();return}
@@ -1110,7 +1110,7 @@ function dinleOynaDur(){if(DN.caliyor){dinleDur();return}
   if(DN.s&&!SES.ended&&SES.src&&SES.currentTime>0&&DN.s===D.s&&!/sessiz/.test(SES.src)){DN.caliyor=true;SES.play();$("#calOyna").textContent="⏸";oynaDurumu(true);return}
   const y=okunanAyet();dinleOynat(D.s||1,DN.s===D.s&&DN.a?DN.a:(y?+y.id.slice(2):1))}
 function dinleAdim(d){if(!DN.s){dinleOynaDur();return}
-  if(DN.mod==="ad"){if(d<0&&SES.currentTime>5)return adOynat(DN.s,0);return adOynat(DN.s+d,0)}
+  if(SURE_K[DN.mod]){if(d<0&&SES.currentTime>5)return adOynat(DN.s,0);return adOynat(DN.s+d,0)}
   let s=DN.s,a=DN.a+d;
   if(a<1){if(s>1){s--;a=D.sureler[s-1]?.ayet||1}else a=1}
   dinleOynat(s,a)}
@@ -1325,27 +1325,45 @@ try{if(localStorage.getItem("bar_kucuk"))document.body.classList.add("bar-kucuk"
   if(DN.acik&&DN.s===D.s&&DN.a){const el=document.getElementById("ay"+DN.a);if(el){el.classList.add("okunuyor")}}
   return r}}
 
-// Ahmet Deniz (Hamdi Döndüren meali) sure sure; uzun surelerde kalınan saniye saklanır
+// Sure sure kayıtlar (Ahmet Deniz, bizim mealin makine sesi): metin de ayet ayet akar
+const SURE_K={ad:"ahmetdeniz",zm:"zahir"};
+const SURE_AD={ahmetdeniz:["Ahmet Deniz","Hamdi Döndüren meali"],zahir:["Türkçe meal","makine sesi"]};
+DN.zaman=null;DN.agirlik=null;
+function syKayit(){const k=SURE_K[DN.mod];if(k&&DN.faz==="ad"&&SES.currentTime>0)try{localStorage.setItem("sy_"+k,JSON.stringify({s:DN.s,t:SES.currentTime}))}catch(e){}}
+function syAgirlik(s){   // zamanlama dosyası yoksa süre, metnin uzunluğuna göre ayetlere paylaştırılır
+  const v=D.sureVeri,temiz=x=>(x||"").replace(/\[\d+\]/g,"").length;
+  const p=[{a:0,w:temiz(sureAdKisa(s)+" Sûresi.")}];if(s!==1&&s!==9)p.push({a:0,w:40});
+  (v&&v.s===s?v.ayetler:[]).forEach(x=>p.push({a:x.a,w:Math.max(8,temiz(x.yalin)||temiz(x.arapca))}));
+  const top=p.reduce((a,b)=>a+b.w,0);let c=0;return p.map(x=>{const b=c;c+=x.w/top;return {a:x.a,b}})}
+function syAyet(){const t=SES.currentTime,d=SES.duration;if(!d)return 0;
+  if(DN.zaman){let a=0;for(const [k,v] of Object.entries(DN.zaman))if(v<=t&&+k>a)a=+k;return a}
+  const f=t/d;let a=0;for(const x of DN.agirlik||[])if(x.b<=f)a=x.a;return a}
 async function adOynat(s,t=null){
   if(s<1||s>114)return dinleDur();
   if(s!==D.s)await sureAc(s);
-  DN.s=s;DN.a=1;DN.faz="ad";DN.caliyor=true;
+  const k=SURE_K[DN.mod]||"ahmetdeniz";
+  DN.s=s;DN.a=0;DN.faz="ad";DN.caliyor=true;DN.zaman=null;DN.agirlik=syAgirlik(s);
+  fetch(`/api/ses/sure/${k}/${s}.json`).then(r=>r.ok?r.json():null).then(z=>{if(DN.s===s)DN.zaman=z}).catch(()=>{});
   document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));
-  if(t===null){let k=null;try{k=JSON.parse(localStorage.getItem("ad_yer")||"null")}catch(e){};t=(k&&k.s===s)?k.t:0}
-  $("#calOyna").textContent="⏸";$("#calYer").textContent=`${s}. ${sureAdKisa(s)} · Ahmet Deniz`;
-  const p=sesCal(`/api/ses/ahmetdeniz/${s}.m4a`);hizUygula();oynaDurumu(true);
+  if(t===null){let y=null;try{y=JSON.parse(localStorage.getItem("sy_"+k)||"null")}catch(e){};t=(y&&y.s===s)?y.t:0}
+  $("#calOyna").textContent="⏸";$("#calYer").textContent=`${s}. ${sureAdKisa(s)} · ${SURE_AD[k][0]}`;
+  const p=sesCal(`/api/ses/sure/${k}/${s}.ses`);hizUygula();oynaDurumu(true);
   if(t>1)SES.addEventListener("loadedmetadata",()=>{SES.currentTime=t},{once:true});
   try{await p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
   try{localStorage.setItem("dinle_yer",JSON.stringify({s,a:1}))}catch(e){}
-  if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(s)} Sûresi — Türkçe meal`,artist:"Ahmet Deniz",album:"Hamdi Döndüren meali",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
-SES.addEventListener("pause",()=>{if(DN.faz==="ad"&&SES.currentTime>0)try{localStorage.setItem("ad_yer",JSON.stringify({s:DN.s,t:SES.currentTime}))}catch(e){}});
-function modSinif(){document.body.classList.toggle("ad-modu",DN.mod==="ad")}
+  if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(s)} Sûresi — Türkçe meal`,artist:SURE_AD[k][0],album:SURE_AD[k][1],artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
+SES.addEventListener("pause",syKayit);
+function modSinif(){document.body.classList.toggle("ad-modu",!!SURE_K[DN.mod])}
 modSinif();
 let _adKayit=0;
 SES.addEventListener("timeupdate",()=>{if(DN.faz!=="ad"||!DN.caliyor)return;
   const sn=Math.floor(SES.currentTime),d=Math.floor(SES.duration||0),f=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`;
   $("#calYer").textContent=`${DN.s}. ${sureAdKisa(DN.s)} · ${f(sn)}${d?" / "+f(d):""}`;
-  if(Date.now()-_adKayit>5000){_adKayit=Date.now();try{localStorage.setItem("ad_yer",JSON.stringify({s:DN.s,t:SES.currentTime}))}catch(e){}}});
+  if(SURE_K[DN.mod]!=="zahir")return;   // metni uygulamada olmayan meal (Ahmet Deniz/Döndüren): metin akmaz
+  const a=syAyet();
+  if(a!==DN.a){DN.a=a;document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));
+    const el=a?document.getElementById("ay"+a):null;if(el){el.classList.add("okunuyor");gorunurYap(el)}}
+  if(Date.now()-_adKayit>5000){_adKayit=Date.now();syKayit()}});
 
 // Ezber adım listesi: istenen adımdan başla
 function ezAdimAdi(x){const ay=EZ.ayar.yontem==="ayet",r=x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;

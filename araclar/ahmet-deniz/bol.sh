@@ -1,10 +1,11 @@
 #!/bin/bash
 # Ahmet Deniz'in seslendirdiği Hamdi Döndüren meali (hasenat.net; ticari olmayan kişisel kullanım, kopyalama ve dağıtım serbest)
 # M4B'sini bölümlerinden (sure sure) ayırır: veri/ses/ahmetdeniz/001.m4a … 114.m4a. Yeniden kodlamaz, kalite aynı kalır.
-#   bash bol.sh                       (varsayılan M4B yolu)
+#   bash bol.sh                                   (Ahmet Deniz, varsayılan M4B yolu)
 #   bash bol.sh "/yol/Kuran Meali.m4b"
+#   bash bol.sh "/yol/Kuran Turkce Meal.m4b" zahir   (bizim mealin makine sesi; Kitap Okuma'nın M4B'si)
 KAYNAK="${1:-/DATA/Media/Music/Sesli Kitap/Kuran turkce meal/Kuran Meali.m4b}"
-HEDEF="${VERI:-/DATA/AppData/kuran-calisma/veri}/ses/ahmetdeniz"
+HEDEF="${VERI:-/DATA/AppData/kuran-calisma/veri}/ses/${2:-ahmetdeniz}"
 [ -f "$KAYNAK" ] || { echo "M4B bulunamadı: $KAYNAK"; exit 1; }
 mkdir -p "$HEDEF"
 docker run --rm --entrypoint bash -e A="$(basename "$KAYNAK")" \
