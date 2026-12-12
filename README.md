@@ -39,6 +39,9 @@ Sesler sunucuda `veri/ses/` altında ayet ayet durur (`tilavet/<kâri>/SSSAAA.mp
 Kaynak: everyayah.com ayet ayet kayıtları. **M** işaretli kâriler Kral Fahd Mushaf Basım Kompleksi (Mücemma) kayıtlarıdır, uygulamalarda serbest kullanıma açıktır; diğerleri kişisel kullanım içindir (bu proje ticari değildir).
 Türkçe meal sesi `veri/ses/meal/` klasörüne konunca kendiliğinden kullanılır (henüz üretilmedi).
 
+**Ahmet Deniz (Hamdi Döndüren meali):** Dinle → "Ne okunsun" listesinden seçilir; sure sure çalar, bitince sonraki sureye geçer, uzun surelerde kalınan saniye saklanır. Kaynak hasenat.net (ticari olmayan kişisel kullanım, kopyalama ve dağıtım serbest). Sunucudaki M4B'den bir kez bölünür:
+`bash araclar/ahmet-deniz/bol.sh "/DATA/Media/Music/Sesli Kitap/Kuran turkce meal/Kuran Meali.m4b"` → `veri/ses/ahmetdeniz/001.m4a … 114.m4a`
+
 ## Ezber (🧠 Ezber)
 Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça metin ve tilavet; meal gizlenir.
 - Sure, ayet uzunluğuna göre **gruplara** bölünür (kısa ayetlerde 4-5, uzunlarda 2-3, çok uzun ayet tek başına; istenirse sabit sayıda).

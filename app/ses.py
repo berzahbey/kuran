@@ -174,3 +174,18 @@ def sessiz(ms: int):
         _sessiz[ms] = (b"RIFF" + _st.pack("<I", 36 + n) + b"WAVEfmt " + _st.pack("<IHHIIHH", 16, 1, 1, sr, sr, 1, 8)
                        + b"data" + _st.pack("<I", n) + b"\x80" * n)
     return Response(_sessiz[ms], media_type="audio/wav", headers={"Cache-Control": "public, max-age=31536000"})
+
+# ---------------- Ahmet Deniz (Hamdi Döndüren meali), sure sure ----------------
+# Kaynak: hasenat.net; ticari olmayan kişisel kullanım, kopyalama ve dağıtım serbest. araclar/ahmet-deniz/bol.sh ile M4B'den bölünür.
+AHMET_DENIZ = os.path.join(SES, "ahmetdeniz")
+
+@router.get("/api/ses/ahmetdeniz/var")
+def ahmet_deniz_var():
+    if not os.path.isdir(AHMET_DENIZ): return []
+    return sorted(int(f[:3]) for f in os.listdir(AHMET_DENIZ) if f.endswith(".m4a") and f[:3].isdigit() and ".part" not in f)
+
+@router.get("/api/ses/ahmetdeniz/{s}.m4a")
+def ahmet_deniz(s: int):
+    yol = os.path.join(AHMET_DENIZ, f"{s:03d}.m4a")
+    if not 1 <= s <= 114 or not os.path.exists(yol): raise HTTPException(404, "Ahmet Deniz kaydı sunucuda yok")
+    return FileResponse(yol, media_type="audio/mp4", headers={"Cache-Control": "public, max-age=31536000"})
