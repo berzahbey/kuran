@@ -12,6 +12,7 @@ h1 .ar{display:block;font-family:"AmiriQuran",serif;font-size:1.1em;margin-botto
 .besmele .ar{display:block;font-family:"AmiriQuran",serif;font-size:1.35em;line-height:2}
 .besmele .tr{font-style:italic}
 .ayet{margin:0 0 1.3em}
+p[data-a]::before{content:attr(data-a) ". ";font-weight:bold;font-size:.85em}
 p.ar{font-family:"AmiriQuran",serif;font-size:1.45em;text-align:right;line-height:2.1;margin:0 0 .25em}
 p.tr{margin:0;text-align:justify}
 p.tr.sade{margin:0 0 .7em}
@@ -43,10 +44,12 @@ def epub_yap(sureler, baslik="Kur'ân-ı Kerîm — Yalın Türkçe Meal", yazar
             ar = html.escape(ay["arapca"])
             # Fâtiha'nın 1. ayeti besmeledir; ayrı besmele basılmaz
             tr_ozn = ' class="tr osm" lang="ota" dir="rtl"' if osmanlica else ' class="tr"'
+            # ayet numarası metne yazılmaz, CSS ile gösterilir (okuyucuda görünür, seslendirmede okunmaz)
+            no = f' data-a="{str(ay["a"]).translate(AR_RAKAM) if osmanlica else ay["a"]}"'
             if arapca:
-                paras.append(f'<div class="ayet"><p class="ar" lang="ar" dir="rtl">{ar} <span class="no">﴿{str(ay["a"]).translate(AR_RAKAM)}﴾</span></p><p{tr_ozn}>{t}</p></div>')
+                paras.append(f'<div class="ayet"><p class="ar" lang="ar" dir="rtl">{ar} <span class="no">﴿{str(ay["a"]).translate(AR_RAKAM)}﴾</span></p><p{tr_ozn}{no}>{t}</p></div>')
             else:
-                paras.append(f'<p{tr_ozn.replace(chr(34)+"tr", chr(34)+"tr sade")}>{t}</p>')
+                paras.append(f'<p{tr_ozn.replace(chr(34)+"tr", chr(34)+"tr sade")}{no}>{t}</p>')
         notlar = "".join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"' + (' dir="rtl" lang="ota"' if osmanlica else '') + f'><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v)}</p></aside>'
                          for k, v in sorted(d.get("dipnotlar", {}).items(), key=lambda x: int(x[0])))
         besm = "" if s in (1, 9) else (f'<div class="besmele">' + (f'<span class="ar" lang="ar" dir="rtl">{BESMELE_AR}</span>' if arapca else "") + '<span class="tr">' + ("رحمان و رحیم اولان اللّهڭ اسمیله" if osmanlica else "Rahmân ve Rahîm olan Allah\'ın ismiyle") + '</span></div>')

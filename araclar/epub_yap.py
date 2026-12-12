@@ -8,17 +8,19 @@ CSS="""body{font-family:serif;line-height:1.6;margin:1em}h1{text-align:center;fo
 a.noteref{vertical-align:super;font-size:.7em;text-decoration:none;font-weight:bold}
 aside.dipnot{font-size:.9em;margin:.6em 0;border-top:1px solid #ccc;padding-top:.4em}
 aside.dipnot a.geri{text-decoration:none}
-.notlar{margin-top:2.5em} .notlar h2{font-size:1em;font-weight:normal}"""
+.notlar{margin-top:2.5em} .notlar h2{font-size:1em;font-weight:normal}
+p.ayet[data-a]::before{content:attr(data-a) ". ";font-weight:bold;font-size:.85em}"""
 def xhtml(title,body):
     return f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="tr" xml:lang="tr"><head><meta charset="utf-8"/><title>{html.escape(title)}</title><link rel="stylesheet" href="stil.css"/></head><body>{body}</body></html>'
 chap=[]
 for f in files:
     d=json.load(open(f)); s=d['sure']; fid=f"s{s:03d}"
     paras=[]
-    for a in d['ayetler']:
+    for i,a in enumerate(d['ayetler'],1):
         t=html.escape(re.sub(r'\[\d+\]','',a['meal']) if DIPSIZ else a['meal'])
         t=re.sub(r'\[(\d+)\]',lambda m:f'<a epub:type="noteref" class="noteref" id="{fid}-r{m[1]}" href="#{fid}-n{m[1]}">{m[1]}</a>',t)
-        paras.append(f'<p class="ayet">{t}</p>')
+        # ayet numarası metne yazılmaz, CSS ile gösterilir: okuyucuda görünür, seslendirmede okunmaz
+        paras.append(f'<p class="ayet" data-a="{a.get("a",i)}">{t}</p>')
     notes=''.join(f'<aside epub:type="footnote" class="dipnot" id="{fid}-n{k}"><p><a class="geri" href="#{fid}-r{k}">{k}.</a> {html.escape(v)}</p></aside>' for k,v in d.get('dipnotlar',{}).items())
     besm='' if s in (1,9) else '<p class="besmele">Rahmân ve Rahîm olan Allah\'ın adıyla</p>'
     nsec='' if DIPSIZ or not notes else '<section class="notlar" epub:type="footnotes"><h2>Dipnotlar</h2>'+notes+'</section>'

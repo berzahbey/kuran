@@ -14,6 +14,7 @@ docker run --rm --entrypoint bash -e L="$L" -v "$HEDEF":/o linuxserver/ffmpeg -c
   if [ -n "$L" ]; then LS=$(echo "$L" | tr , " "); else LS=$(ls /o | sed -n "s/^\([0-9][0-9][0-9]\)\.m4a$/\1/p"); fi
   for s in $LS; do f=$(printf "/o/%03d.m4a" $((10#$s))); [ -s "$f" ] || continue; b=${f%.m4a}
     ffmpeg -nostdin -hide_banner -i "$f" -af silencedetect=noise=-35dB:d=0.15 -f null - 2>&1 | grep -o "silence_[se][a-z]*: [0-9.]*" > "$b.sessiz"
+    ffmpeg -nostdin -hide_banner -i "$f" -af silencedetect=noise=-30dB:d=0.07 -f null - 2>&1 | grep -o "silence_[se][a-z]*: [0-9.]*" > "$b.sessiz2"
     ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$f" > "$b.sure"; done'
 docker exec -i -e K="$K" kuran-calisma python3 - <<'PY'
 import os, re, json, sqlite3
@@ -75,18 +76,27 @@ for f in sorted(os.listdir(KL)):
     s = int(m.group(1)); b = os.path.join(KL, m.group(1))
     try: T = float(open(b + ".sure").read().strip())
     except Exception: continue
-    S, bas = [], None
-    for l in open(b + ".sessiz"):
-        k, v = l.split(":"); v = float(v)
-        if k.strip() == "silence_start": bas = v
-        elif bas is not None: S.append((bas, v)); bas = None
+    def oku(yol):
+        S, bas = [], None
+        try: sat = open(yol).read().splitlines()
+        except Exception: return S
+        for l in sat:
+            k, v = l.split(":"); v = float(v)
+            if k.strip() == "silence_start": bas = v
+            elif bas is not None: S.append((bas, v)); bas = None
+        return S
+    S1, S2 = oku(b + ".sessiz"), oku(b + ".sessiz2")
+    if s > 114: continue
     ay = [r[0] for r in c.execute("SELECT DISTINCT a FROM meal WHERE id='zahir' AND s=? ORDER BY a", (s,))] \
         or [r[0] for r in c.execute("SELECT a FROM yalin_meal WHERE s=? ORDER BY a", (s,))]
     tm = [metin(s, a) for a in ay]
     w = [15] + ([40] if s not in (1, 9) else []) + [max(8, len(t)) for t in tm]
     cu = [1] + ([1] if s not in (1, 9) else []) + [cumle(t) for t in tm]
+    # önce sıkı ölçüt (belirgin duraklamalar); kısa surelerde duraklama azsa daha hassas ölçüt
+    S = S1 if len(S1) >= 1.3 * (len(w) - 1) or len(S2) < len(w) - 1 else S2
     r = hizala(w, S, T, B=3.0, cumle=cu, C=0.6)
-    os.remove(b + ".sessiz"); os.remove(b + ".sure")
+    for u in (".sessiz", ".sessiz2", ".sure"):
+        if os.path.exists(b + u): os.remove(b + u)
     if not r: print(f"{s:03d}: sessizlik yetersiz ({len(S)}), zamanlama yazılmadı"); continue
     bs, q = r; off = len(w) - len(ay)
     json.dump({str(a): round(bs[off + i], 2) for i, a in enumerate(ay)}, open(b + ".json", "w"))
