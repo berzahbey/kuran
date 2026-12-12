@@ -1,0 +1,40 @@
+#!/bin/bash
+# Mealin yapay zekâ seslendirmesi (asıl Türkçe ses) — dedplay sunucusunda:
+#   bash seslendir.sh dene 93,81    örnek sureler, ekranda izlenir (bitince uygulamada "Yalnız Türkçe" ile dinleyin)
+#   bash seslendir.sh baslat        bütün meal, arka planda; kota dolunca ertesi gün kendi sürer, sunucu açılınca da devam eder
+#   bash seslendir.sh durum         kaç ayet bitti, şüpheliler
+#   bash seslendir.sh gunluk        son 40 satır günlük
+#   bash seslendir.sh durdur
+# Ses: Charon, model gemini-3.8-flash-lite-tts (TTS_SES / TTS_MODEL ile değişir). Anahtarlar sunucudaki uygulamaların ayarlarından bulunur.
+cd "$(dirname "$0")"
+VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"
+API=https://api.github.com/repos/berzahbey/kuran/contents/araclar
+indir() { for f in seslendir/seslendir.py seslendir/Dockerfile ses-deneme/ton.py ses-deneme/hizala.py ses-deneme/dogrula.py; do
+    curl -fsL -H "Accept: application/vnd.github.raw" "$API/$f" -o "$(basename $f)" || { echo "indirilemedi: $f"; exit 1; }; done
+  docker build -q -t kuran-seslendir . >/dev/null && echo "seslendirme imajı hazır"; }
+anahtar() {
+  ortamlar() { for c in $(docker ps -q); do docker inspect "$c" --format '{{range .Config.Env}}{{println .}}{{end}}'; done 2>/dev/null; }
+  [ -n "$GEMINI_KEY" ] || GEMINI_KEY=$(docker inspect kuran-calisma --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^YZ_ANAHTAR=//p')
+  [ -n "$GEMINI_KEY" ] || GEMINI_KEY=$(ortamlar | grep -o 'AIza[0-9A-Za-z_-]\{30,\}' | head -1)
+  [ -n "$NVIDIA_KEY" ] || NVIDIA_KEY=$(ortamlar | grep -o 'nvapi-[0-9A-Za-z_-]\{20,\}' | head -1)
+  echo "Gemini anahtarı: $([ -n "$GEMINI_KEY" ] && echo bulundu || echo YOK)   NVIDIA (okuma notları): $([ -n "$NVIDIA_KEY" ] && echo bulundu || echo 'yok, notları Gemini yazar')"
+  [ -n "$GEMINI_KEY" ] || { echo "GEMINI_KEY yok"; exit 1; }; }
+calistir() { docker run "$@" -v "$VERI":/veri -e GEMINI_KEY="$GEMINI_KEY" -e NVIDIA_KEY="$NVIDIA_KEY" \
+  -e TTS_MODEL -e TTS_SES -e PASAJ_HARF -e DOGRULA_ESIK -e WHISPER_MODEL -e WHISPER_IS kuran-seslendir "$SURELER"; }
+case "$1" in
+  dene)   SURELER="${2:-93,81}"; indir; anahtar; calistir --rm ;;
+  baslat) SURELER="${2:-}"; indir; anahtar; docker rm -f kuran-seslendir >/dev/null 2>&1
+          calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 && echo "Arka planda başladı. İzlemek: bash seslendir.sh gunluk" ;;
+  durdur) docker rm -f kuran-seslendir && echo "durduruldu (kaldığı yer saklı; baslat ile sürer)" ;;
+  gunluk) tail -n 40 "$VERI/ses/meal-yz/gunluk.txt" ;;
+  durum)  docker exec -i kuran-calisma python3 - <<'PY'
+import json, os, collections
+d = json.load(open("/veri/ses/meal-yz/durum.json")) if os.path.exists("/veri/ses/meal-yz/durum.json") else {}
+c = collections.Counter(v["durum"] for v in d.values()); top = 6236
+print(f"Seslendirilen: {len(d)}/{top} ayet (%{len(d)*100//top}) · tamam {c['tamam']} · şüpheli {c['şüpheli']}")
+s = sorted((k for k, v in d.items() if v["durum"] != "tamam"), key=lambda k: tuple(map(int, k.split(":"))))
+if s: print("Şüpheli (dinleyip kontrol edin):", ", ".join(f"{k} %{int(d[k]['oran']*100)}" for k in s[:60]))
+PY
+          ;;
+  *) sed -n 2,8p "$0" ;;
+esac
