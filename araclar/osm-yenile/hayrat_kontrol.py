@@ -63,7 +63,11 @@ def main():
     sedde_var = sedde > 1000
     F = json.load(open(os.path.join(VERI, "osm-farklar.json"), encoding="utf-8"))
     yol_d = os.path.join(VERI, "osm-duzeltme.json")
-    onceki = {(e, y): d for e, y, d in json.load(open(yol_d, encoding="utf-8")).get("kurallar", [])} if os.path.exists(yol_d) else {}
+    liste = json.load(open(yol_d, encoding="utf-8")).get("kurallar", []) if os.path.exists(yol_d) else []
+    onceki = {(e, y): d for e, y, d in liste}
+    # Rapor düzeltmeler uygulanmış hâli karşılaştırmış olabilir: (eski, benim düzeltmem) çiftini çeviricinin ham çıktısına bağla
+    duz = {(e, d): y for e, y, d in liste if d not in (e, y)}
+    kural = dict(onceki)                        # rapora girmeyen (geri alınmış) kurallar aynen kalır
 
     def sayi(ifade):   # çok kelimeli ifadede en az geçen kelimenin sayısı
         ks = [norm(w) for w in ARAP.findall(ifade)]
@@ -75,7 +79,8 @@ def main():
         e, y = x["eski"], x["yeni"]
         if not e or not y: ozet["boş"] += 1; continue
         ne, ny = sayi(e), sayi(y)
-        benim = onceki.get((e, y), y)          # önceki karar (kural yoksa yeni yazım kabul edilmişti)
+        ham = duz.get((e, y), y)               # çeviricinin ham yazımı
+        benim = onceki.get((e, ham), ham)      # önceki karar (kural yoksa yeni yazım kabul edilmişti)
         nb = sayi(benim) if benim not in (e, y) else None
         if nb:                                  # benim düzeltmem külliyatta geçiyorsa
             karar, neden = benim, "düzeltme külliyatta var"
@@ -90,10 +95,12 @@ def main():
         else:
             karar, neden = e, "külliyat: yalnız eski"
         ozet[neden] += x["kac"]
-        if karar != y: kurallar.append([e, y, karar])
+        if karar != ham: kural[(e, ham)] = karar
+        else: kural.pop((e, ham), None)
         kayit.append({"eski": e, "yeni": y, "turkce": x["turkce"], "kac": x["kac"], "ornek": x["ornek"],
-                      "hayrat_eski": ne, "hayrat_yeni": ny, **({"duzeltme": benim, "hayrat_duzeltme": nb} if nb is not None else {}),
-                      "karar": karar, "neden": neden, "degisti": karar != (benim if (e, y) in onceki else y)})
+                      "hayrat_eski": ne, "hayrat_yeni": ny, "cevirici": ham, **({"duzeltme": benim, "hayrat_duzeltme": nb} if nb is not None else {}),
+                      "karar": karar, "neden": neden, "degisti": karar != benim})
+    kurallar = [[e, y, d] for (e, y), d in kural.items()]
     json.dump({"kulliyat": dz, "kelime": sum(C.values()), "kararlar": kayit}, open(os.path.join(VERI, "osm-hayrat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if os.path.exists(yol_d): os.replace(yol_d, yol_d.replace(".json", time.strftime("-onceki-%Y%m%d-%H%M.json")))
     json.dump({"kurallar": kurallar}, open(yol_d, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
