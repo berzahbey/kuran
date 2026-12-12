@@ -380,6 +380,19 @@ body.dinleniyor.gz-tr:not(.ad-arapca) main .ayet .dil-tr,body.dinleniyor.gz-osm:
 body.dinleniyor:not(.gz-ar) .sade-no{display:inline}
 body.dinleniyor.ad-arapca main .ayet .yalin,body.dinleniyor.ad-arapca main .ayet .meal,body.dinleniyor.ad-arapca main .ayet .ust,body.dinleniyor.ad-arapca .besmele-tr,body.dinleniyor.ad-arapca .besmele-sade,body.dinleniyor.ad-arapca .sade-no{display:none!important}
 body.dinleniyor.ad-arapca main .ayet .ar,body.dinleniyor.ad-arapca main .besmele{display:block!important}
+/* Görünüm ayarları: her dil için satır arası, kelime aralığı, satır uzunluğu */
+main .ayet .ar,main .besmele,.panel-ust .ar{line-height:var(--ar-satir,2.15)!important;word-spacing:var(--ar-kelime,0);max-width:var(--ar-gen,100%);margin-left:auto}
+main .ayet .yalin:not(.osm),.panel-meal:not(.osm),.ok-meal,.besmele-tr:not(.osm-b),.besmele-sade:not(.osm-b){line-height:var(--tr-satir,1.7)!important;word-spacing:var(--tr-kelime,0);max-width:var(--tr-gen,100%)}
+main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!important;word-spacing:var(--osm-kelime,0);max-width:var(--osm-gen,100%);margin-left:auto}
+.g-kart{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin:12px 0}
+.g-bas{display:flex;gap:8px;align-items:center;margin-bottom:6px}.g-bas b{flex:1}.g-bas select{max-width:150px}
+.g-ornek{border-radius:8px;background:var(--bg);padding:6px 8px;margin:6px 0 8px;border:1px dashed var(--cizgi)}
+.g-ar{font-family:var(--ar-font);font-size:calc(27px*var(--ar-boy));line-height:var(--ar-satir);word-spacing:var(--ar-kelime);color:var(--ar-renk);max-width:var(--ar-gen);margin-left:auto}
+.g-tr{font-family:var(--tr-font);font-size:calc(17px*var(--tr-boy));line-height:var(--tr-satir);word-spacing:var(--tr-kelime);color:var(--tr-renk);max-width:var(--tr-gen)}
+.g-osm{font-family:var(--osm-font);font-size:calc(22px*var(--osm-boy));line-height:var(--osm-satir);word-spacing:var(--osm-kelime);color:var(--osm-renk);max-width:var(--osm-gen);margin-left:auto}
+.g-kay{display:grid;grid-template-columns:120px 1fr 72px;gap:10px;align-items:center;margin:6px 0}
+.g-kay input[type=range]{width:100%;height:30px}.g-kay output{font-variant-numeric:tabular-nums;text-align:right;color:var(--soluk);font-size:13px}
+@media (max-width:760px){.g-kay{grid-template-columns:96px 1fr 62px;gap:8px}}
 </style>
 </head>
 <body>
@@ -1008,38 +1021,56 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.targ
 basla();
 
 // ---------- Görünüm (tema, yazı tipi, boyut, renk) ----------
-const G_VARS={tema:"acik",taban:"",ar_font:"AmiriQuran",ar_boy:100,ar_renk:"",tr_font:"Georgia",tr_boy:100,tr_renk:"",osm_font:"Amiri",osm_boy:100,osm_renk:"",resim_boy:100,genislik:720,satir:170,kenar:28,hiza:"left"};
+// Varsayılan: beyaz zemin, siyah yazı; her dil için okunaklı satır aralığı. Ayarlar yalnız bu cihazda saklanır.
+const G_VARS={tema:"acik",taban:"",resim_boy:100,genislik:720,kenar:28,hiza:"left",
+ ar_font:"AmiriQuran",ar_boy:100,ar_renk:"",ar_satir:215,ar_kelime:0,ar_gen:100,
+ tr_font:"Georgia",tr_boy:100,tr_renk:"",tr_satir:170,tr_kelime:0,tr_gen:100,
+ osm_font:"Amiri",osm_boy:100,osm_renk:"",osm_satir:215,osm_kelime:0,osm_gen:100};
+const G_DIL={ar:"Arapça",tr:"Türkçe",osm:"Osmanlıca"};
+const G_ORNEK={ar:"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ۝ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ مَٰلِكِ يَوْمِ ٱلدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+ tr:"Hamd, âlemlerin Rabbi Allah’a mahsustur. O, Rahmân’dır, Rahîm’dir. Din gününün sahibidir. Yalnız Sana kulluk eder, yalnız Senden yardım dileriz.",
+ osm:"حمد، عالملرڭ ربّی اللّهه مخصوصدر. او، رحماندر، رحیمدر. دین گونینڭ صاحبیدر. یالڭز سکا قوللق ایدر، یالڭز سندن یاردم دیلرز."};
 const G_FONT={ar:[["AmiriQuran","Amiri Kur'an"],["Amiri","Amiri"],["Scheherazade New","Scheherazade"],["Noto Naskh Arabic","Noto Nesih"],["Lateef","Lateef"]],
  osm:[["Amiri","Amiri"],["Scheherazade New","Scheherazade"],["Noto Naskh Arabic","Noto Nesih"],["Lateef","Lateef"]],
  tr:[["Georgia","Georgia"],["Palatino Linotype","Palatino"],["Times New Roman","Times"],["system-ui","Sade (sans)"],["Verdana","Verdana"]]};
 const G_TEMA=[["acik","Açık","#f7f5f0","#1f2328"],["sepya","Sepya","#f4ecd8","#5b4636"],["gri","Gri","#e6e6e3","#26282b"],["yesil","Yeşil","#e3eedf","#233423"],["koyu","Koyu","#1d1f22","#e2e2e0"],["siyah","Siyah","#000","#d8d8d8"]];
-let G=(()=>{try{return Object.assign({},G_VARS,JSON.parse(localStorage.getItem("gorunum")||"{}"))}catch(e){return Object.assign({},G_VARS)}})();
+let G=(()=>{try{const k=JSON.parse(localStorage.getItem("gorunum")||"{}");if(k.satir&&!k.tr_satir)k.tr_satir=k.satir;delete k.satir;return Object.assign({},G_VARS,k)}catch(e){return Object.assign({},G_VARS)}})();
 function gorunumUygula(){const r=document.documentElement.style,b=document.body;
   G_TEMA.forEach(t=>b.classList.remove("tema-"+t[0])); if(G.tema!=="acik")b.classList.add("tema-"+G.tema);
   const yedek={ar:"Amiri,serif",osm:"Amiri,serif",tr:"Georgia,serif"};
-  for(const d of ["ar","tr","osm"]){r.setProperty(`--${d}-font`,`"${G[d+"_font"]}",${yedek[d]}`);r.setProperty(`--${d}-boy`,G[d+"_boy"]/100);r.setProperty(`--${d}-renk`,G[d+"_renk"]||"inherit")}
-  r.setProperty("--resim-boy",G.resim_boy/100);r.setProperty("--ar-oku",(G.arastirma_boy||100)/100);r.setProperty("--okuma-gen",G.genislik+"px");r.setProperty("--satir",G.satir/100);r.setProperty("--kenar",G.kenar+"px");r.setProperty("--hiza",G.hiza);
+  for(const d of ["ar","tr","osm"]){r.setProperty(`--${d}-font`,`"${G[d+"_font"]}",${yedek[d]}`);r.setProperty(`--${d}-boy`,G[d+"_boy"]/100);r.setProperty(`--${d}-renk`,G[d+"_renk"]||"inherit");r.setProperty(`--${d}-satir`,G[d+"_satir"]/100);r.setProperty(`--${d}-kelime`,G[d+"_kelime"]/100+"em");r.setProperty(`--${d}-gen`,G[d+"_gen"]+"%")}
+  r.setProperty("--resim-boy",G.resim_boy/100);r.setProperty("--ar-oku",(G.arastirma_boy||100)/100);r.setProperty("--okuma-gen",G.genislik+"px");r.setProperty("--satir",G.tr_satir/100);r.setProperty("--kenar",G.kenar+"px");r.setProperty("--hiza",G.hiza);
   if(G.taban){r.setProperty("--bg",G.taban);r.setProperty("--kart",G.taban)}else{r.removeProperty("--bg");r.removeProperty("--kart")}
-  try{localStorage.setItem("gorunum",JSON.stringify(G))}catch(e){}
-  if(gorunumHazir){clearTimeout(gorunumZaman);gorunumZaman=setTimeout(()=>fetch("/api/gorunum",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(G)}).catch(()=>{}),600)}}
+  try{localStorage.setItem("gorunum",JSON.stringify(G))}catch(e){}}
 let gorunumHazir=false,gorunumZaman=null;
+function gAyar(k,v,el,b){G[k]=v;if(el)el.textContent=(b==="em"?(v/100).toFixed(2)+" em":b==="x"?(v/100).toFixed(2):v+b);gorunumUygula()}
+function gDilSifirla(d){for(const k of Object.keys(G_VARS))if(k.startsWith(d+"_"))G[k]=G_VARS[k];gorunumUygula();gorunumAc()}
+function gKaydir(k,ad,mn,mx,st,b){const v=G[k],g=b==="em"?(v/100).toFixed(2)+" em":b==="x"?(v/100).toFixed(2):v+b;
+  return `<label class="g-kay"><span>${t(ad)}</span><input type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" oninput="gAyar('${k}',+this.value,this.parentNode.querySelector('output'),'${b}')"><output>${g}</output></label>`}
+function gDilKart(d){
+  return `<div class="g-kart"><div class="g-bas"><b>${t(G_DIL[d])}</b>
+    <select onchange="G.${d}_font=this.value;gorunumUygula()">${G_FONT[d].map(([v,tt])=>`<option value="${v}" ${G[d+"_font"]===v?"selected":""}>${tt}</option>`).join("")}</select>
+    <button class="btn ikincil" onclick="gDilSifirla('${d}')" title="Bu dili varsayılana döndür">↺</button></div>
+   <div class="g-ornek g-${d}" ${d!=="tr"?'dir="rtl"':""}>${G_ORNEK[d]}</div>
+   ${gKaydir(d+"_boy","Büyüklük",60,220,2,"%")}
+   ${gKaydir(d+"_satir","Satır arası",100,320,5,"x")}
+   ${gKaydir(d+"_kelime","Kelime aralığı",-10,80,2,"em")}
+   ${gKaydir(d+"_gen","Satır uzunluğu",40,100,2,"%")}
+   <label class="g-kay"><span>${t("Renk")}</span><span><input type="color" value="${G[d+"_renk"]||"#111111"}" oninput="G.${d}_renk=this.value;gorunumUygula()"> <a href="#" class="kucuk" onclick="G.${d}_renk='';gorunumUygula();gorunumAc();return false">${t("temaya göre")}</a></span><span></span></label></div>`}
 function gorunumHtml(){
-  const satir=(d,ad)=>`<div class="gorunum-satir"><b>${ad}</b>
-    ${G_FONT[d]?`<select onchange="G.${d}_font=this.value;gorunumUygula()">${G_FONT[d].map(([v,tt])=>`<option value="${v}" ${G[d+"_font"]===v?"selected":""}>${tt}</option>`).join("")}</select>`:"<span></span>"}
-    <input type="range" min="70" max="200" step="5" value="${G[d+"_boy"]}" oninput="G.${d}_boy=+this.value;this.nextElementSibling.textContent=this.value+'%';gorunumUygula()"><span class="kucuk">${G[d+"_boy"]}%</span>
-    ${d!=="resim"?`<span><input type="color" title="Yazı rengi" value="${G[d+"_renk"]||"#1f2328"}" oninput="G.${d}_renk=this.value;gorunumUygula()"> <a href="#" class="kucuk" onclick="G.${d}_renk='';gorunumUygula();gorunumAc();return false">${t("temaya göre")}</a></span>`:"<span></span>"}</div>`;
   const diller=[...new Set(MEAL_LISTE.map(m=>m.dil))].filter(d=>d!=="Ottoman").sort((a,b)=>a==="Turkish"?-1:b==="Turkish"?1:a.localeCompare(b));
   const dilSec=`<div class="gorunum-satir"><b>${t("Dil")}</b><select onchange="dilSec(this.value)">${diller.map(d=>`<option value="${d}" ${d===UI?"selected":""}>${d==="Turkish"?"Türkçe":d==="Dutch"?"Nederlands":d}</option>`).join("")}</select><span class="kucuk">${t("Bu cihazın dili")}</span><span></span><span></span></div>
    ${UI!=="Turkish"?`<div class="gorunum-satir"><b>${t("Ana meal")}</b><select onchange="G.ana=Object.assign({},G.ana||{},{[UI]:this.value});gorunumUygula();if(D.s)sureAc(D.s,D.a)">${MEAL_LISTE.filter(m=>m.dil===UI).map(m=>`<option value="${m.id}" ${m.id===anaMeal()?"selected":""}>${esc(m.yazar)}</option>`).join("")}</select><span></span><span></span><span></span></div>`:""}
    <hr style="border:0;border-top:1px solid var(--cizgi)">`;
   return dilSec+`<b>${t("Tema")}</b><div class="tema-sec">${G_TEMA.map(([k,tt,bg,y])=>`<button class="${G.tema===k?"aktif":""}" style="background:${bg};color:${y}" onclick="G.tema='${k}';G.taban='';gorunumUygula();gorunumAc()">${t(tt)}</button>`).join("")}</div>
-   <p><b>${t("Taban rengi")}</b> &nbsp;<input type="color" value="${G.taban||"#f7f5f0"}" oninput="G.taban=this.value;gorunumUygula()"> <a href="#" class="kucuk" onclick="G.taban='';gorunumUygula();gorunumAc();return false">${t("temaya göre")}</a></p>
-   <div class="gorunum-satir kucuk" style="margin-bottom:0"><span></span><span>${t("Yazı tipi")}</span><span>${t("Büyüklük")}</span><span></span><span>${t("Renk")}</span></div>
-   ${satir("ar",t("Arapça"))}${satir("tr",t("Türkçe"))}${UI==="Turkish"?satir("osm","Osmanlıca")+satir("resim","Hayrat resmi"):""}
-   <hr style="border:0;border-top:1px solid var(--cizgi)"><b>${t("Sayfa")}</b>
-   ${[["genislik","Satır genişliği",480,1200,20,"px"],["satir","Satır aralığı",120,260,5,"%"],["kenar","Kenar boşluğu",8,120,4,"px"]].map(([k,ad,mn,mx,st,b])=>`<div class="gorunum-satir"><span>${t(ad)}</span><span></span><input type="range" min="${mn}" max="${mx}" step="${st}" value="${G[k]}" oninput="G.${k}=+this.value;this.nextElementSibling.textContent=this.value+'${b}';gorunumUygula()"><span class="kucuk">${G[k]}${b}</span><span></span></div>`).join("")}
-   <div class="gorunum-satir"><span>${t("Hizalama")}</span><span><label><input type="radio" name="hiza" ${G.hiza==="left"?"checked":""} onchange="G.hiza='left';gorunumUygula()"> ${t("Sola")}</label> &nbsp; <label><input type="radio" name="hiza" ${G.hiza==="justify"?"checked":""} onchange="G.hiza='justify';gorunumUygula()"> ${t("İki yana")}</label></span><span></span><span></span><span></span></div>
-   <p style="margin-top:14px"><button class="btn ikincil" onclick="G=Object.assign({},G_VARS);gorunumUygula();gorunumAc()">${t("Varsayılana dön")}</button> <span class="kucuk">${t("Ayarlar sunucuda saklanır; her cihazda aynı gelir.")}</span></p>`}
+   <p><b>${t("Taban rengi")}</b> &nbsp;<input type="color" value="${G.taban||"#ffffff"}" oninput="G.taban=this.value;gorunumUygula()"> <a href="#" class="kucuk" onclick="G.taban='';gorunumUygula();gorunumAc();return false">${t("temaya göre")}</a></p>
+   ${gDilKart("ar")}${gDilKart("tr")}${UI==="Turkish"?gDilKart("osm"):""}
+   <div class="g-kart"><div class="g-bas"><b>${t("Sayfa")}</b></div>
+   ${gKaydir("genislik","Sayfa genişliği",360,1400,10,"px")}
+   ${gKaydir("kenar","Kenar boşluğu",0,120,2,"px")}
+   ${UI==="Turkish"?gKaydir("resim_boy","Hayrat resmi",60,200,5,"%"):""}
+   <label class="g-kay"><span>${t("Hizalama")}</span><span><label><input type="radio" name="hiza" ${G.hiza==="left"?"checked":""} onchange="G.hiza='left';gorunumUygula()"> ${t("Sola")}</label> &nbsp; <label><input type="radio" name="hiza" ${G.hiza==="justify"?"checked":""} onchange="G.hiza='justify';gorunumUygula()"> ${t("İki yana")}</label></span><span></span></label></div>
+   <p style="margin-top:14px"><button class="btn" onclick="G=Object.assign({},G_VARS,{ana:G.ana});gorunumUygula();gorunumAc()">${t("Tümünü varsayılana döndür")}</button><br><span class="kucuk">${t("Varsayılan: beyaz zemin, siyah yazı. Ayarlar yalnız bu cihazda saklanır; her cihaz kendi ayarını tutar.")}</span></p>`}
 function gorunumAc(){ayarlarAc("gorunum")}
 function dilSec(d){UI=d;try{localStorage.setItem("ui_dil",d)}catch(e){};arayuzDili();sureListe();const sel=$("#mealSec");modalKapat();basla()}
 function odakBoy(d){const k=UI==="Turkish"&&D.dil==="osm"?"osm_boy":"tr_boy";G[k]=Math.max(70,Math.min(200,(G[k]||100)+d));if(D.arapca)G.ar_boy=Math.max(70,Math.min(200,(G.ar_boy||100)+d));gorunumUygula()}
@@ -1421,7 +1452,7 @@ async function seslerCiz(){const g=$("#ayarGovde");if(!g||!document.querySelecto
 async function sesIndir(id){await api("/api/ses/indir",{method:"POST",body:JSON.stringify({kariler:[id]})});seslerCiz()}
 
 gorunumUygula();
-fetch("/api/gorunum").then(r=>r.json()).then(d=>{gorunumHazir=true;if(d&&Object.keys(d).length){G=Object.assign({},G_VARS,d);gorunumUygula();if(UI!=="Turkish"&&d.ana&&d.ana[UI]&&D.s)sureAc(D.s,D.a)}else if(JSON.stringify(G)!==JSON.stringify(G_VARS))gorunumUygula()}).catch(()=>{gorunumHazir=true});
+gorunumUygula();   // görünüm ayarları cihaza özel (localStorage)
 
 // Ekranı açık tut (Screen Wake Lock) — iPad ana ekran uygulaması için
 let ekranKilidi=null;
