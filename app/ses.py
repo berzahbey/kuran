@@ -199,7 +199,8 @@ def sure_kaynak_var(k: str):
 def sure_kaynak_ses(k: str, s: int):
     yol = _sure_dosya(k, s) if k in SURE_KAYNAKLAR and 1 <= s <= 114 else None
     if not yol: raise HTTPException(404, "Bu surenin kaydı sunucuda yok")
-    return FileResponse(yol, media_type="audio/mp4" if yol.endswith(".m4a") else "audio/mpeg", headers={"Cache-Control": "public, max-age=31536000"})
+    # no-cache: kayıt yeniden seslendirilip bölününce tarayıcı eskisini çalmasın (ETag ile denetler, değişmediyse yeniden indirmez)
+    return FileResponse(yol, media_type="audio/mp4" if yol.endswith(".m4a") else "audio/mpeg", headers={"Cache-Control": "no-cache"})
 
 @router.get("/api/ses/sure/{k}/{s}.json")
 def sure_kaynak_zaman(k: str, s: int):
