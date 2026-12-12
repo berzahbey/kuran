@@ -206,7 +206,10 @@ body.dinleniyor main#metin{padding-bottom:110px}
 .calar button{border:1px solid var(--cizgi);background:var(--zemin2);color:var(--yazi);border-radius:9px;min-width:36px;height:34px;cursor:pointer;font-size:15px}
 .calar button.ana{background:var(--vurgu);color:#fff;border-color:var(--vurgu);min-width:46px;font-size:17px}
 .calar select{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:8px;height:34px;padding:0 6px;font-size:13px;max-width:210px}
-.calar .yer{color:var(--soluk);min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.calar .yer{color:var(--soluk);min-width:70px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted}
+.ag-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:10px;max-height:62vh;overflow:auto}
+.ag-izgara button{padding:11px 0;font-size:16px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:none;color:inherit;cursor:pointer}
+.ag-izgara button.simdi{background:rgba(128,128,128,.25);font-weight:700}
 .ayet.okunuyor{border-left-color:var(--uyari);background:color-mix(in srgb,var(--sec) 80%,transparent)}
 .ayet.okunuyor .yalin{color:var(--yazi)}
 .ses-tablo{width:100%;border-collapse:collapse;font-size:13px}.ses-tablo td{padding:5px 4px;border-bottom:1px solid var(--cizgi2)}
@@ -408,6 +411,7 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
 <header>
   <button class="mob" onclick="mSureler(true)" title="Sureler" aria-label="Sureler">☰</button>
   <div class="mob m-baslik" id="mBaslik" onclick="mSureler(true)">Kur'ân-ı Kerîm</div>
+  <button class="mob" onclick="ayetGitAc()" title="Ayete git" aria-label="Ayete git">#</button>
   <button class="mob" onclick="mAra()" title="Ara" aria-label="Ara">⌕</button>
   <h1><img src="/static/ikon.svg" alt="" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px;border-radius:6px">Dedplay Kur'ân-ı Kerîm Çalışma</h1>
   <button id="sureDugme" onclick="mSureler(!document.body.classList.contains('m-sureler'))" title="Sure seç">☰ Sureler</button>
@@ -440,7 +444,7 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
   <button onclick="dinleAdim(-1)" title="Önceki ayet">⏮</button>
   <button class="ana" id="calOyna" onclick="dinleOynaDur()" title="Oynat / duraklat (Boşluk)">▶</button>
   <button onclick="dinleAdim(1)" title="Sonraki ayet">⏭</button>
-  <span class="yer" id="calYer">–</span>
+  <span class="yer" id="calYer" onclick="ayetGitAc(DN.s||D.s)" title="Ayete git">–</span>
   <select id="calMod" title="Ne okunsun" onchange="dinleAyar('mod',this.value)"><option value="artr">Arapça + Türkçe</option><option value="ar">Yalnız Arapça</option><option value="tr">Yalnız Türkçe</option><option value="ad">Ahmet Deniz (Döndüren meali)</option><option value="zm">Türkçe meal, makine sesi (sure sure)</option></select>
   <select id="calKari" title="Kâri" onchange="dinleAyar('kari',this.value)"></select>
   <select id="calHiz" title="Hız" onchange="dinleAyar('hiz',this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select>
@@ -537,7 +541,7 @@ async function sureAc(s,a=null,yer=null){
   const d=await api(`/api/sure/${s}?meal=${D.meal}&ana=${anaMeal()}`); D.sureVeri=d; const b=D.sureler[s-1]; const hazir=d.ayetler.filter(x=>x.yalin_durum==="onayli"||x.yalin_durum==="taslak").length; const onayli=d.ayetler.filter(x=>x.yalin_durum==="onayli").length;
   const kars=D.meal?$("#mealSec").selectedOptions[0]?.textContent:"";
   $("#metin").innerHTML=`<div class="gz-ust gz-dugmeler"><button class="gz-d" data-gz="ar" onclick="gzDegis('ar')" title="Arapça metin">عربی</button><button class="gz-d" data-gz="tr" onclick="gzDegis('tr')" title="Meal">${UI==="Turkish"?"Türkçe":t("Meal")}</button>${UI==="Turkish"?`<button class="gz-d" data-gz="osm" onclick="gzDegis('osm')" title="Osmanlıca meal">عثمانلی</button>`:""}</div><div class="sure-baslik"><div class="ar">${esc(b.ad_ar)}</div><h2>${UI==="Turkish"?esc(d.ad)+" Sûresi":esc(sureAd(s))}</h2>
-   <span class="kucuk">${s}. ${t("sure")} · ${t(b.nuzul==="Mecca"?"Mekkî":"Medenî")} · ${t("iniş sırası")} ${b.sira} · ${b.ayet} ${t("ayet")} · <a href="#" onclick="ayetSec(${s},0);return false">${t("sure notları")}</a> <button class="odak-dugme" onclick="odak(!document.body.classList.contains('odak'))" title="Okuma modu: yalnız metin, tam ekran (Esc ile çıkış, ← → sure değiştirir)">${t("⛶ Okuma modu")}</button> <button class="odak-dugme" onclick="sureArastirma(${s})" title="Surenin tamamını meal, tefsir, rivayet, hadis ve görüşleriyle tam ekranda oku">🔎 ${t("Araştır")}</button></span></div>
+   <span class="kucuk">${s}. ${t("sure")} · ${t(b.nuzul==="Mecca"?"Mekkî":"Medenî")} · ${t("iniş sırası")} ${b.sira} · ${b.ayet} ${t("ayet")} · <a href="#" onclick="ayetSec(${s},0);return false">${t("sure notları")}</a> · <a href="#" onclick="ayetGitAc(${s});return false">${t("ayete git")}</a> <button class="odak-dugme" onclick="odak(!document.body.classList.contains('odak'))" title="Okuma modu: yalnız metin, tam ekran (Esc ile çıkış, ← → sure değiştirir)">${t("⛶ Okuma modu")}</button> <button class="odak-dugme" onclick="sureArastirma(${s})" title="Surenin tamamını meal, tefsir, rivayet, hadis ve görüşleriyle tam ekranda oku">🔎 ${t("Araştır")}</button></span></div>
    ${s!==1&&s!==9?`<div class="besmele">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ<div class="besmele-tr${D.dil==="osm"?" osm-b":""}">${D.dil==="osm"?"رحمان و رحیم اولان اللّهڭ اسمیله":t("Rahmân ve Rahîm olan Allah'ın ismiyle")}</div></div><div class="besmele-sade${D.dil==="osm"?" osm-b":""}">${D.dil==="osm"?"رحمان و رحیم اولان اللّهڭ اسمیله":t("Rahmân ve Rahîm olan Allah'ın ismiyle")}</div>`:""}`+
    d.ayetler.map(x=>`<div class="ayet" id="ay${x.a}" onclick="ayetTik(${s},${x.a})">
      <div class="ar">${esc(x.arapca)} <span class="no">﴿${arRakam(x.a)}﴾</span></div>
@@ -1009,6 +1013,19 @@ async function kaynakAc(yenile=false){const d=await api("/api/durum");const y=(a
 function sayfaGoster(mid,n){modalAc(`<h3 style="margin-top:0">Kitabın aslı · sayfa ${n}</h3>
   <p class="kucuk"><a href="#" onclick="sayfaGoster('${mid}',${n-1});return false">‹ önceki</a> · <a href="#" onclick="sayfaGoster('${mid}',${n+1});return false">sonraki ›</a></p>
   <img src="/api/ozel/${mid}/sayfa/${n}.png" style="max-width:100%;max-height:75vh;display:block;margin:auto;box-shadow:0 2px 12px rgba(0,0,0,.2)" onerror="this.outerHTML='<p class=kucuk>Sayfa görüntüsü yok: PDF dosyası sunucudaki veri/ozel klasöründe olmalı.</p>'">`)}
+
+// ---- Ayete git: sure ve ayet numarası seçilir; dinleme açıksa ses oraya atlar ----
+function ayetGitAc(s){s=s||D.s||1;const n=D.sureler[s-1]?.ayet||V_AYET(s),su=(DN.acik&&DN.s===s?DN.a:0)||(D.s===s?D.a:0);
+  modalAc(`<h3 style="margin:0 0 8px">${t("Ayete git")}</h3>
+  <select onchange="ayetGitAc(+this.value)" style="width:100%;font-size:16px;padding:8px">${D.sureler.map((x,i)=>`<option value="${i+1}"${i+1===s?" selected":""}>${i+1}. ${esc(sureAdKisa(i+1))} (${x.ayet})</option>`).join("")}</select>
+  <div class="ag-izgara">${Array.from({length:n},(_,i)=>`<button class="${i+1===su?"simdi":""}" onclick="ayetGit(${s},${i+1})">${i+1}</button>`).join("")}</div>`);
+  setTimeout(()=>document.querySelector(".ag-izgara .simdi")?.scrollIntoView({block:"center"}),30)}
+async function ayetGit(s,a){modalKapat();
+  if(DN.acik&&!EZ.acik)return dinleOynat(s,a);   // dinlerken: ses o ayete atlar ve oradan sürer
+  if(s!==D.s)await sureAc(s);
+  document.querySelectorAll(".ayet.secili").forEach(e=>e.classList.remove("secili"));
+  const el=document.getElementById("ay"+a);if(el){el.classList.add("secili");el.scrollIntoView({block:"center"})}
+  D.a=a}   // "Dinle"ye basınca buradan başlar
 
 // ---- Arama ----
 $("#ara").onkeydown=async e=>{if(e.key!=="Enter")return;const q=e.target.value.trim();if(!q)return;
