@@ -1,28 +1,60 @@
 #!/bin/bash
-# Ahmet Deniz'in seslendirdiği Hamdi Döndüren meali (hasenat.net; ticari olmayan kişisel kullanım, kopyalama ve dağıtım serbest)
-# M4B'sini bölümlerinden (sure sure) ayırır: veri/ses/ahmetdeniz/001.m4a … 114.m4a. Yeniden kodlamaz, kalite aynı kalır.
-#   bash bol.sh                                   (Ahmet Deniz, varsayılan M4B yolu)
-#   bash bol.sh "/yol/Kuran Meali.m4b"
-#   bash bol.sh "/yol/Kuran Turkce Meal.m4b" zahir   (bizim mealin makine sesi; Kitap Okuma'nın M4B'si)
+# Bir meal M4B'sini bölümlerinden (sure sure) ayırır: veri/ses/<k>/001.m4a … 114.m4a. Yeniden kodlamaz, kalite aynı kalır.
+# Bölümler başlıklarından sureye eşlenir ("Bakara Sûresi" → 002); "İçindekiler" gibi sure olmayan bölümler atlanır.
+# Başlıklar sure adı değilse sırayla eşlenir (115 bölüm varsa ilki içindekiler sayılıp atlanır).
+#   bash bol.sh                                   (Ahmet Deniz / Hamdi Döndüren meali, hasenat.net; varsayılan M4B yolu)
+#   bash bol.sh "/yol/Kuran Turkce Meal.m4b" zahir   (bizim mealin seslendirmesi; Kitap Okuma'nın M4B'si)
 #   ZORLA=1 bash bol.sh "/yol/X.m4b" zahir           (var olan sure dosyalarının üzerine yazar — yeni seslendirme)
-#   bash bol.sh "/yol/X.m4b" zahir 22,23,35          (yalnız bu sureleri içeren kısa kayıt: 1. bölüm → 22. sure …; üzerine yazar)
+#   bash bol.sh "/yol/X.m4b" zahir 22,23,35          (yalnız bu sureleri içeren kısa kayıt: sure bölümleri sırayla 22, 23, 35; üzerine yazar)
+# Bölmeden sonra ayet zamanlaması için: bash zamanla.sh <k>
 KAYNAK="${1:-/DATA/Media/Music/Sesli Kitap/Kuran turkce meal/Kuran Meali.m4b}"
-HEDEF="${VERI:-/DATA/AppData/kuran-calisma/veri}/ses/${2:-ahmetdeniz}"
+K="${2:-ahmetdeniz}"
+HEDEF="${VERI:-/DATA/AppData/kuran-calisma/veri}/ses/$K"
 [ -f "$KAYNAK" ] || { echo "M4B bulunamadı: $KAYNAK"; exit 1; }
 mkdir -p "$HEDEF"
-docker run --rm --entrypoint bash -e A="$(basename "$KAYNAK")" -e L="${3:-}" -e Z="${ZORLA:-}" \
-  -v "$(dirname "$KAYNAK")":/d:ro -v "$HEDEF":/o linuxserver/ffmpeg -c '
-  n=$(ffprobe -v quiet -show_entries chapter=start_time -of csv=p=0 "/d/$A" | wc -l)
-  echo "M4B içinde $n bölüm var"
-  IFS=, read -ra LS <<< "$L"
-  if [ ${#LS[@]} -gt 0 ] && [ ${#LS[@]} -ne $n ]; then echo "Bölüm sayısı ($n) verilen sure sayısıyla (${#LS[@]}) aynı değil"; exit 1; fi
-  i=0
-  ffprobe -v quiet -show_entries chapter=start_time,end_time -of csv=p=0 "/d/$A" | while IFS=, read b e; do
-    i=$((i+1))
-    if [ ${#LS[@]} -gt 0 ]; then s=$(printf %03d ${LS[$((i-1))]}); else s=$(printf %03d $i); fi
-    if [ -s /o/$s.m4a ] && [ -z "$Z" ] && [ ${#LS[@]} -eq 0 ]; then continue; fi
+D=(-v "$(dirname "$KAYNAK")":/d:ro -v "$HEDEF":/o)
+docker run --rm --entrypoint ffprobe "${D[@]}" linuxserver/ffmpeg -v quiet -show_chapters -of json "/d/$(basename "$KAYNAK")" > "$HEDEF/.bolumler.json" \
+  || { echo "Bölümler okunamadı"; exit 1; }
+docker exec -i -e K="$K" -e L="${3:-}" kuran-calisma python3 - <<'PY' || exit 1
+import json, os, re, sys, unicodedata
+sys.path.insert(0, "/uygulama"); from app.veri import SURE_ADLARI
+kl = os.path.join("/veri/ses", os.environ["K"]); L = [int(x) for x in os.environ.get("L", "").split(",") if x.strip()]
+b = json.load(open(os.path.join(kl, ".bolumler.json"))).get("chapters", [])
+def n(x):
+    x = unicodedata.normalize("NFKD", x.lower().replace("ı", "i").replace("İ", "i")); x = "".join(c for c in x if not unicodedata.combining(c))
+    x = re.sub(r"s[uü]res[iı]\b|^\s*\d+[.)\-:\s]*", "", x); return re.sub(r"[^a-z]", "", x)
+AD = {n(a): i + 1 for i, a in enumerate(SURE_ADLARI)}
+print(f"M4B içinde {len(b)} bölüm var")
+es = []
+for i, c in enumerate(b):
+    t = (c.get("tags") or {}).get("title", ""); s = AD.get(n(t))
+    es.append([float(c["start_time"]), float(c["end_time"]), s, t])
+if L:
+    sur = [e for e in es if e[2] or not re.search(r"(?i)i̇?çindekiler|contents", e[3])]
+    if len(sur) != len(L): print(f"Sure bölümü sayısı ({len(sur)}) verilen sure sayısıyla ({len(L)}) aynı değil"); sys.exit(1)
+    for e, s in zip(sur, L): e[2] = s
+elif sum(1 for e in es if e[2]) < len(es) // 2:   # başlıklar sure adı değil: sırayla
+    print("Bölüm başlıkları sure adı değil, sırayla eşleniyor")
+    if len(es) == 115: print(f"  1. bölüm ({es[0][3] or 'adsız'}) içindekiler sayıldı, atlanıyor"); es[0][2] = None; k = es[1:]
+    else: k = es
+    for i, e in enumerate(k): e[2] = i + 1
+sat = []
+for bs, sn, s, t in es:
+    if not s: print(f"  atlandı: {t or 'adsız bölüm'} ({round(sn - bs)} sn)"); continue
+    sat.append(f"{bs},{sn},{s:03d}")
+eksik = sorted(set(range(1, 115)) - {int(x.split(',')[2]) for x in sat}) if not L else []
+if eksik: print("Eşlenemeyen sureler:", eksik)
+f = [e for e in es if e[2] == 1]
+if f and f[0][1] - f[0][0] > 150: print(f"Uyarı: Fâtiha bölümü {round(f[0][1]-f[0][0])} sn — başında başka bir şey (içindekiler?) okunuyor olabilir")
+open(os.path.join(kl, ".bolumler.txt"), "w").write("\n".join(sat) + "\n")
+PY
+docker run --rm --entrypoint bash -e A="$(basename "$KAYNAK")" -e L="${3:-}" -e Z="${ZORLA:-}" "${D[@]}" linuxserver/ffmpeg -c '
+  while IFS=, read b e s; do
+    [ -n "$s" ] || continue
+    if [ -s /o/$s.m4a ] && [ -z "$Z" ] && [ -z "$L" ]; then continue; fi
     rm -f /o/$s.json
     ffmpeg -nostdin -v error -ss "$b" -to "$e" -i "/d/$A" -map 0:a:0 -map_chapters -1 -map_metadata -1 \
       -c copy -movflags +faststart /o/$s.m4a.part.m4a && mv /o/$s.m4a.part.m4a /o/$s.m4a && echo "  $s tamam"
-  done'
-echo "Klasörde $(ls "$HEDEF"/*.m4a 2>/dev/null | wc -l) sure dosyası var: $HEDEF"
+  done < /o/.bolumler.txt'
+rm -f "$HEDEF/.bolumler.json" "$HEDEF/.bolumler.txt"
+echo "Klasörde $(ls "$HEDEF"/[0-9][0-9][0-9].m4a 2>/dev/null | wc -l) sure dosyası var: $HEDEF"
