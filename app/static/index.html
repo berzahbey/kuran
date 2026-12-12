@@ -386,7 +386,7 @@ body.ezber .gz-ust,body.odak .gz-ust{display:none}
 .eski-gizli{display:none!important}
 .gz-bas{gap:6px;align-items:center}.gz-bas .gz-d{opacity:1;padding:0 14px;height:34px;font-size:15px;border-radius:9px;border:1px solid var(--cizgi);background:var(--zemin2);color:var(--yazi);cursor:pointer}
 body.gz-ar .gz-bas .gz-d[data-gz="ar"],body.gz-tr .gz-bas .gz-d[data-gz="tr"],body.gz-osm .gz-bas .gz-d[data-gz="osm"]{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
-@media (min-width:761px){.gz-ust{display:none}}
+@media (min-width:761px){.gz-ust{display:none}#calar .gz-dugmeler{display:none}}
 body.dinleniyor.ad-arapca main .ayet .yalin,body.dinleniyor.ad-arapca main .ayet .meal,body.dinleniyor.ad-arapca main .ayet .ust,body.dinleniyor.ad-arapca .besmele-tr,body.dinleniyor.ad-arapca .besmele-sade,body.dinleniyor.ad-arapca .sade-no{display:none!important}
 body.dinleniyor.ad-arapca main .ayet .ar,body.dinleniyor.ad-arapca main .besmele{display:block!important}
 /* Görünüm ayarları: her dil için satır arası, kelime aralığı, satır uzunluğu */
@@ -1383,6 +1383,7 @@ try{if(localStorage.getItem("bar_kucuk"))document.body.classList.add("bar-kucuk"
 
 // Sure sure kayıtlar (Ahmet Deniz, bizim mealin makine sesi): metin de ayet ayet akar
 const SURE_K={ad:"ahmetdeniz",zm:"zahir"};
+const SURE_VAR={};
 const SURE_AD={ahmetdeniz:["Ahmet Deniz","Hamdi Döndüren meali"],zahir:["Türkçe meal","makine sesi"]};
 DN.zaman=null;DN.agirlik=null;
 function syKayit(){const k=SURE_K[DN.mod];if(k&&DN.faz==="ad"&&SES.currentTime>0)try{localStorage.setItem("sy_"+k,JSON.stringify({s:DN.s,t:SES.currentTime}))}catch(e){}}
@@ -1404,6 +1405,9 @@ async function adOynat(s,t=null){
   document.querySelectorAll(".ayet.okunuyor").forEach(e=>e.classList.remove("okunuyor"));
   if(t===null){let y=null;try{y=JSON.parse(localStorage.getItem("sy_"+k)||"null")}catch(e){};t=(y&&y.s===s)?y.t:0}
   $("#calOyna").textContent="⏸";$("#calYer").textContent=`${s}. ${sureAdKisa(s)} · ${SURE_AD[k][0]}`;
+  if(!SURE_VAR[k])try{SURE_VAR[k]=new Set(await api(`/api/ses/sure/${k}/var`))}catch(e){SURE_VAR[k]=new Set()}
+  if(!SURE_VAR[k].has(s)){DN.caliyor=false;oynaDurumu(false);$("#calOyna").textContent="▶";
+    bildir(SURE_VAR[k].size?`${SURE_AD[k][0]}: ${sureAdKisa(s)} sûresinin kaydı sunucuda yok.`:`${SURE_AD[k][0]} kaydı henüz sunucuya eklenmemiş (sureleri bölme adımı yapılmalı).`);return}
   const p=sesCal(`/api/ses/sure/${k}/${s}.ses`);hizUygula();oynaDurumu(true);
   if(t>1)SES.addEventListener("loadedmetadata",()=>{SES.currentTime=t},{once:true});
   try{await p}catch(e){if(e.name!=="AbortError"){bildir("Ses çalınamadı: "+e.message);dinleDur()}return}
