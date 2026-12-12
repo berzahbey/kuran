@@ -5,11 +5,12 @@
 #   bash seslendir.sh durum         kaç ayet bitti, şüpheliler
 #   bash seslendir.sh gunluk        son 40 satır günlük
 #   bash seslendir.sh durdur
+#   bash seslendir.sh zamanla [2,36]  geçici (Kitap Okuma) kaydında ayet başlangıçlarını Whisper ile bulur (kesin); boşsa tüm sureler
 # Ses: Charon, model gemini-3.8-flash-lite-tts (TTS_SES / TTS_MODEL ile değişir). Anahtarlar sunucudaki uygulamaların ayarlarından bulunur.
 cd "$(dirname "$0")"
 VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"
 API=https://api.github.com/repos/berzahbey/kuran/contents/araclar
-indir() { for f in seslendir/seslendir.py seslendir/Dockerfile ses-deneme/ton.py ses-deneme/hizala.py ses-deneme/dogrula.py; do
+indir() { for f in seslendir/seslendir.py seslendir/zamanla_w.py seslendir/Dockerfile ses-deneme/ton.py ses-deneme/hizala.py ses-deneme/dogrula.py; do
     curl -fsL -H "Accept: application/vnd.github.raw" "$API/$f" -o "$(basename $f)" || { echo "indirilemedi: $f"; exit 1; }; done
   docker build -q -t kuran-seslendir . >/dev/null && echo "seslendirme imajı hazır"; }
 anahtar() {
@@ -26,6 +27,7 @@ case "$1" in
   baslat) SURELER="${2:-}"; indir; anahtar; docker rm -f kuran-seslendir >/dev/null 2>&1
           calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 && echo "Arka planda başladı. İzlemek: bash seslendir.sh gunluk" ;;
   durdur) docker rm -f kuran-seslendir && echo "durduruldu (kaldığı yer saklı; baslat ile sürer)" ;;
+  zamanla) indir; docker run --rm -v "$VERI":/veri -e WHISPER_MODEL -e WHISPER_IS --entrypoint python kuran-seslendir /is/zamanla_w.py zahir "${2:-}" ;;
   gunluk) tail -n 40 "$VERI/ses/meal-yz/gunluk.txt" ;;
   durum)  docker exec -i kuran-calisma python3 - <<'PY'
 import json, os, collections
@@ -36,5 +38,5 @@ s = sorted((k for k, v in d.items() if v["durum"] != "tamam"), key=lambda k: tup
 if s: print("Şüpheli (dinleyip kontrol edin):", ", ".join(f"{k} %{int(d[k]['oran']*100)}" for k in s[:60]))
 PY
           ;;
-  *) sed -n 2,8p "$0" ;;
+  *) sed -n 2,9p "$0" ;;
 esac
