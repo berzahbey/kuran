@@ -10,11 +10,11 @@ from collections import Counter
 
 VERI = os.environ.get("VERI", "/DATA/AppData/kuran-calisma/veri")
 UZANTI = (".txt", ".html", ".htm", ".xhtml", ".json", ".md", ".xml")
-HAREKE = re.compile("[ً-ِْ-ٰٟـ]")   # şedde (0651) korunur, diğer harekeler ve tatvil atılır
-ARAP = re.compile("[ء-غف-يّٱ-ۓۺ-ۿ‌]+")
+HAREKE = re.compile("[\u064B-\u0650\u0652-\u065F\u0670\u0640]")   # şedde (0651) korunur, diğer harekeler ve tatvil atılır
+ARAP = re.compile("[\u0621-\u063A\u0641-\u064A\u0651\u0671-\u06D3\u06D5\u06EE-\u06FF\u200c]+")   # 06D5 (ە): Hayrat kelime sonu he
 
 def norm(k):
-    k = HAREKE.sub("", k).replace("ي", "ی").replace("ى", "ی").replace("ک", "ك").replace("ۀ", "ه").replace("ة", "ه")
+    k = HAREKE.sub("", k).replace("ي", "ی").replace("ى", "ی").replace("ک", "ك").replace("ۀ", "ه").replace("ة", "ه").replace("ە", "ه")
     return k.replace("‌", "")
 
 def klasorler():
