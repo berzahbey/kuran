@@ -1406,6 +1406,9 @@ async function ezberAdim(d){const cal=EZ.caliyor;ezberDur();EZ.devam=false;EZ.se
   if(EZ.i>=EZ.adimlar.length&&d>0){if(EZ.s<114)await sureAc(EZ.s+1);return}
   EZ.i=Math.max(0,Math.min(EZ.adimlar.length-1,EZ.i+d));EZ.tekrar=0;EZ.j=0;ezKayit();ezGoster();if(cal)ezberOynaDur()}
 function ezberGizle(){document.body.classList.toggle("ezber-gizli");$("#ezGizle").classList.toggle("acik",document.body.classList.contains("ezber-gizli"))}
+// iPhone kilit ekranı: her yeni dosyada (ayet, tekrar arası sessizlik) Safari durumu "duraklatıldı"ya çevirip süreyi sıfırlıyor;
+// ses gerçekten çalmaya başlayınca durumu ve bölümün süre konumunu yeniden bildir
+SES.addEventListener("playing",()=>{if(EZ.acik&&EZ.caliyor){oynaDurumu(true);ezKonumBildir()}else if(DN.caliyor)oynaDurumu(true)});
 SES.addEventListener("ended",()=>{if(!EZ.acik||!EZ.caliyor)return;if(EZ.sessiz){EZ.sessiz=false;ezCal()}else ezIlerle()});
 SES.addEventListener("error",()=>{if(EZ.acik&&EZ.caliyor){bildir("Tilavet alınamadı");ezberDur()}});
 function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
