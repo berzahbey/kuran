@@ -1,98 +1,198 @@
 {
-"2:61": {
-"eski_tr": "Hani: \"Ey Mûsâ! Tek bir yemeğe asla katlanamayacağız. Bizim için Rabbine dua et de yerin bitirdiklerinden; sebzesinden, hıyarından, sarımsağından, mercimeğinden ve soğanından çıkarsın\" demiştiniz. (Mûsâ): \"Daha hayırlı olanı, daha aşağı olanla mı değişmek istiyorsunuz? Bir şehre[1] inin, istediğiniz şeyler orada vardır\" dedi. Üzerlerine zillet ve meskenet damgası vuruldu ve Allah’ın gazabına uğradılar. Bu, Allah’ın ayetlerini inkâr etmeleri ve peygamberleri haksız yere öldürmeleri sebebiyledir. Bu, isyan etmeleri ve haddi aşmaları sebebiyledir.",
-"eski_osm": "هانی: \"ای موسی! تك بر ییمگه اصلاً قاتلانامایاجغز. بزم ایچون ربّڭه دعا ایت ده یرڭ بیتیردكلرندن؛ سبزه‌سندن، خیارندن، صاریمساغندن، مرجمگندن و صوغانندن چیقارسین\" دیمشدیڭز. (موسی): \"داها خیرلی اولانی، داها آشاغی اولانله‌می دگیشمك ایسته‌یورسڭز؟ بر شهره[1] اینڭ، ایسته‌دیگڭز شیلر اوراده واردر\" دیدی. اوزرلرینه ذلّت و مسكنت طامغه‌سی اورولدی و اللّهڭ غضبنه اوغرادیلر. بو، اللّهڭ آیتلرینی انكار ایتمه‌لری و پیغمبرلری حقسز یره ئولدیرملری سببیله‌در. بو، عصیان ایتمه‌لری و حدّی آشمه‌لری سببیله‌در.",
-"tr": "Hani: \"Ey Mûsâ! Tek bir yemeğe asla katlanamayacağız. Bizim için Rabbine dua et de yerin bitirdiklerinden; sebzesinden, hıyarından, sarımsağından, mercimeğinden ve soğanından çıkarsın\" demiştiniz. (Mûsâ): \"Daha hayırlı olanı, daha aşağı olanla mı değişmek istiyorsunuz? Bir şehre[1] inin, istediğiniz şeyler orada vardır\" dedi. Üzerlerine aşağılanma ve düşkünlük[2] damgası vuruldu ve Allah’ın gazabına uğradılar. Bu, Allah’ın ayetlerini inkâr etmeleri ve peygamberleri haksız yere öldürmeleri sebebiyledir. Bu, isyan etmeleri ve haddi aşmaları sebebiyledir.",
-"osm": "هانی: \"ای موسی! تك بر ییمگه اصلاً قاتلانامایاجغز. بزم ایچون ربّڭه دعا ایت ده یرڭ بیتیردكلرندن؛ سبزه‌سندن، خیارندن، صاریمساغندن، مرجمگندن و صوغانندن چیقارسین\" دیمشدیڭز. (موسی): \"داها خیرلی اولانی، داها آشاغی اولانله‌می دگیشمك ایسته‌یورسڭز؟ بر شهره[1] اینڭ، ایسته‌دیگڭز شیلر اوراده واردر\" دیدی. اوزرلرینه آشاغیلانمه و دوشكونلك[2] طامغه‌سی اورولدی و اللّهڭ غضبنه اوغرادیلر. بو، اللّهڭ آیتلرینی انكار ایتمه‌لری و پیغمبرلری حقسز یره ئولدیرملری سببیله‌در. بو، عصیان ایتمه‌لری و حدّی آشمه‌لری سببیله‌در.",
+"2:6": {
+"eski_tr": "Şüphesiz inkâr edenleri uyarsan de uyarmasan de onlar için birdir; inanmazlar.",
+"eski_osm": "شبهه‌سز انكار ایدنلری اویارسه‌ڭ ده اویارماسه‌ڭ ده اونلر ایچون بردر؛ اینانمازلر.",
+"tr": "Şüphesiz inkâr edenleri uyarsan da uyarmasan da onlar için birdir; inanmazlar.",
+"osm": "شبهه‌سز انكار ایدنلری اویارسه‌ڭ ده اویارماسه‌ڭ ده اونلر ایچون بردر؛ اینانمازلر.",
+"dip": [],
+"osm_dip": []
+},
+"36:10": {
+"eski_tr": "Onları uyarsan de uyarmasan de birdir; inanmazlar.",
+"eski_osm": "اونلری اویارسه‌ڭ ده اویارماسه‌ڭ ده بردر؛ اینانمازلر.",
+"tr": "Onları uyarsan da uyarmasan da birdir; inanmazlar.",
+"osm": "اونلری اویارسه‌ڭ ده اویارماسه‌ڭ ده بردر؛ اینانمازلر.",
+"dip": [],
+"osm_dip": []
+},
+"10:95": {
+"eski_tr": "Allah’ın ayetlerini yalanlayanlardan de olma; yoksa hüsrana uğrayanlardan olursun.",
+"eski_osm": "اللّهڭ آیتلرینی یالانلایانلردن ده اولما؛ یوقسه خسرانه اوغرایانلردن اولورسڭ.",
+"tr": "Allah’ın ayetlerini yalanlayanlardan da olma; yoksa hüsrana uğrayanlardan olursun.",
+"osm": "اللّهڭ آیتلرینی یالانلایانلردن ده اولما؛ یوقسه خسرانه اوغرایانلردن اولورسڭ.",
+"dip": [],
+"osm_dip": []
+},
+"34:44": {
+"eski_tr": "Oysa Biz onlara okuyacakları bir kitap vermemiş ve senden önce onlara bir uyarıcı de göndermemiştik.",
+"eski_osm": "اویسه بز اونلره اوقویاجقلری بر كتاب ویرمه‌مش و سندن اوڭجه اونلره بر اویاریجی ده كوندرمه‌مشدك.",
+"tr": "Oysa Biz onlara okuyacakları bir kitap vermemiş ve senden önce onlara bir uyarıcı da göndermemiştik.",
+"osm": "اویسه بز اونلره اوقویاجقلری بر كتاب ویرمه‌مش و سندن اوڭجه اونلره بر اویاریجی ده كوندرمه‌مشدك.",
+"dip": [],
+"osm_dip": []
+},
+"35:37": {
+"eski_tr": "Orada: \"Rabbimiz! Bizi çıkar, (daha önce) yaptıklarımızdan başka salih ameller işleyelim\" diye feryat ederler. \"Nasihat alacak birinin nasihat alabileceği kadar size ömür vermedik mi? Size uyarıcı de gelmişti. Öyleyse (azabı) tadın; zalimler için bir yardımcı yoktur.\"",
+"eski_osm": "اوراده: \"ربّمز! بزی چیقار، (داها اوڭجه) یاپدقلریمزدن باشقه صالح عمللر ایشله‌یه‌لم\" دییه فریاد ایدرلر. \"نصیحت آلاجق برینڭ نصیحت آلابیله‌جگی قدر سزه عمر ویرمدكمی؟ سزه اویاریجی ده كلمشدی. اویله‌یسه (عذابی) طادڭ؛ ظالملر ایچون بر یاردیمجی یوقدر.\"",
+"tr": "Orada: \"Rabbimiz! Bizi çıkar, (daha önce) yaptıklarımızdan başka salih ameller işleyelim\" diye feryat ederler. \"Nasihat alacak birinin nasihat alabileceği kadar size ömür vermedik mi? Size uyarıcı da gelmişti. Öyleyse (azabı) tadın; zalimler için bir yardımcı yoktur.\"",
+"osm": "اوراده: \"ربّمز! بزی چیقار، (داها اوڭجه) یاپدقلریمزدن باشقه صالح عمللر ایشله‌یه‌لم\" دییه فریاد ایدرلر. \"نصیحت آلاجق برینڭ نصیحت آلابیله‌جگی قدر سزه عمر ویرمدكمی؟ سزه اویاریجی ده كلمشدی. اویله‌یسه (عذابی) طادڭ؛ ظالملر ایچون بر یاردیمجی یوقدر.\"",
+"dip": [],
+"osm_dip": []
+},
+"19:86": {
+"eski_tr": "Suçluları de suya koşan susuz develer gibi cehenneme süreriz.",
+"eski_osm": "صوچلیلری ده صویه قوشان صوسز دوه‌لر كبی جهنّمه سوررز.",
+"tr": "Suçluları da suya koşan susuz develer gibi cehenneme süreriz.",
+"osm": "صوچلیلری ده صویه قوشان صوسز دوه‌لر كبی جهنّمه سوررز.",
+"dip": [],
+"osm_dip": []
+},
+"56:82": {
+"eski_tr": "Size verilen rızka, yalanlamayı mi karşılık kılıyorsunuz?",
+"eski_osm": "سزه ویریلن رزقه، یالانلامه‌ییمی قارشیلق قیلییورسڭز؟",
+"tr": "Size verilen rızka, yalanlamayı mı karşılık kılıyorsunuz?",
+"osm": "سزه ویریلن رزقه، یالانلامه‌ییمی قارشیلق قیلییورسڭز؟",
+"dip": [],
+"osm_dip": []
+},
+"2:58": {
+"eski_tr": "Hani: \"Şu şehre (Kudüs’e) girin, oradaki yiyeceklerden dilediğiniz yerde bol bol yiyin; kapıdan secde ederek (boyun eğerek) girin ve 'Hıtta' (Bizi mağfiret et) deyin ki hatalarınızı mağfiret edelim. Iyilik yapanlara (mükâfatlarını) artıracağız\" demiştik.",
+"eski_osm": "هانی: \"شو شهره (قدسه) كیرڭ، اوراده‌كی یییه‌جكلردن دیله‌دیگڭز یرده بول بول یییڭ؛ قاپودن سجده ایدرك (بویون اگه‌رك) كیرڭ و حطّه (بزی مغفرت ایت) دیڭكه خطالریڭزی مغفرت ایده‌لم. اییلك یاپانلره (مكافاتلرینی) آرتیراجغز\" دیمشدك.",
+"tr": "Hani: \"Şu şehre (Kudüs’e) girin, oradaki yiyeceklerden dilediğiniz yerde bol bol yiyin; kapıdan secde ederek (boyun eğerek) girin ve 'Hıtta' (Bizi mağfiret et) deyin ki hatalarınızı mağfiret edelim. İyilik yapanlara (mükâfatlarını) artıracağız\" demiştik.",
+"osm": "هانی: \"شو شهره (قدسه) كیرڭ، اوراده‌كی یییه‌جكلردن دیله‌دیگڭز یرده بول بول یییڭ؛ قاپودن سجده ایدرك (بویون اگه‌رك) كیرڭ و حطّه (بزی مغفرت ایت) دیڭكه خطالریڭزی مغفرت ایده‌لم. اییلك یاپانلره (مكافاتلرینی) آرتیراجغز\" دیمشدك.",
+"dip": [],
+"osm_dip": []
+},
+"5:85": {
+"eski_tr": "Bu sözleri sebebiyle Allah onları, altlarından nehirler akan, içinde ebedî kalacakları cennetlerle mükâfatlandırdı. Iyilik yapanların mükâfatı işte budur.",
+"eski_osm": "بو سوزلری سببیله الله اونلری، آلتلرندن نهرلر آقان، ایچنده ابدی قالاجقلری جنّتلرله مكافاتلاندیردی. اییلك یاپانلرڭ مكافاتی ایشته بودر.",
+"tr": "Bu sözleri sebebiyle Allah onları, altlarından nehirler akan, içinde ebedî kalacakları cennetlerle mükâfatlandırdı. İyilik yapanların mükâfatı işte budur.",
+"osm": "بو سوزلری سببیله الله اونلری، آلتلرندن نهرلر آقان، ایچنده ابدی قالاجقلری جنّتلرله مكافاتلاندیردی. اییلك یاپانلرڭ مكافاتی ایشته بودر.",
+"dip": [],
+"osm_dip": []
+},
+"6:84": {
+"eski_tr": "Ona İshâk’ı ve Ya‘kûb’u bağışladık; hepsini hidayete erdirdik. Daha önce Nûh’u da hidayete erdirmiştik. Onun soyundan Dâvûd’u, Süleymân’ı, Eyyûb’u, Yûsuf’u, Mûsâ’yı ve Hârûn’u da (hidayete erdirdik). Iyilik yapanları işte böyle mükâfatlandırırız.",
+"eski_osm": "اوڭا اسحاقی و یعقوبی باغیشلادق؛ هپسنی هدایته ایردیردك. داها اوڭجه نوحی ده هدایته ایردیرمشدك. اونڭ صویندن داودی، سلیمانی، ایّوبی، یوسفی، موسی یی و هارونی ده (هدایته ایردیردك). اییلك یاپانلری ایشته بویله مكافاتلاندیریرز.",
+"tr": "Ona İshâk’ı ve Ya‘kûb’u bağışladık; hepsini hidayete erdirdik. Daha önce Nûh’u da hidayete erdirmiştik. Onun soyundan Dâvûd’u, Süleymân’ı, Eyyûb’u, Yûsuf’u, Mûsâ’yı ve Hârûn’u da (hidayete erdirdik). İyilik yapanları işte böyle mükâfatlandırırız.",
+"osm": "اوڭا اسحاقی و یعقوبی باغیشلادق؛ هپسنی هدایته ایردیردك. داها اوڭجه نوحی ده هدایته ایردیرمشدك. اونڭ صویندن داودی، سلیمانی، ایّوبی، یوسفی، موسی یی و هارونی ده (هدایته ایردیردك). اییلك یاپانلری ایشته بویله مكافاتلاندیریرز.",
+"dip": [],
+"osm_dip": []
+},
+"7:161": {
+"eski_tr": "Hani onlara denilmişti ki: \"Şu şehirde[1] yerleşin, orada dilediğiniz yerden yiyin; 'Hıtta' (Bizi mağfiret et) deyin ve kapıdan secde ederek girin ki hatalarınızı mağfiret edelim. Iyilik yapanlara (mükâfatlarını) artıracağız.\"",
+"eski_osm": "هانی اونلره دینیلمشدیكه: \"شو شهرده[1] یرلشڭ، اوراده دیله‌دیگڭز یردن یییڭ؛ حطّه (بزی مغفرت ایت) دیڭ و قاپودن سجده ایدرك كیرڭكه خطالریڭزی مغفرت ایده‌لم. اییلك یاپانلره (مكافاتلرینی) آرتیراجغز.\"",
+"tr": "Hani onlara denilmişti ki: \"Şu şehirde[1] yerleşin, orada dilediğiniz yerden yiyin; 'Hıtta' (Bizi mağfiret et) deyin ve kapıdan secde ederek girin ki hatalarınızı mağfiret edelim. İyilik yapanlara (mükâfatlarını) artıracağız.\"",
+"osm": "هانی اونلره دینیلمشدیكه: \"شو شهرده[1] یرلشڭ، اوراده دیله‌دیگڭز یردن یییڭ؛ حطّه (بزی مغفرت ایت) دیڭ و قاپودن سجده ایدرك كیرڭكه خطالریڭزی مغفرت ایده‌لم. اییلك یاپانلره (مكافاتلرینی) آرتیراجغز.\"",
 "dip": [
-"مِصْرًا: tenvinli olduğu için \"herhangi bir şehir\" demektir. İbn Mes‘ûd ve Übey b. Ka‘b’ın mushaflarında tenvinsiz مِصْرَ geçtiği rivayet edilir; buna göre Mısır kastedilmiştir.",
-"ذِلَّة: aşağılanma, hor görülme. مَسْكَنَة: yoksulluk ve düşkünlük; içine sinmiş, ezik, çaresiz hâl (\"miskin\" ile aynı kökten)."
+"Müfessirlerin çoğuna göre Kudüs; bir görüşe göre Eriha."
 ],
 "osm_dip": [
-"مِصْرًا: تنوینلی اولدیغی ایچون \"هر هانكی بر شهر\" دیمكدر. ابن مسعود و ابیّ بن كعبڭ مصحفلرنده تنوینسز مِصْرَ كچدیگی روایت ایدیلیر؛ بوڭا كوره مصر قصد ایدیلمشدر.",
-"ذِلَّة: آشاغیلانمه، خور كورولمه. مَسْكَنَة: یوقسوللق و دوشكونلك؛ ایچنه سینمش، أزیك، چاره‌سز حال (\"مسكین\" ایله عین كوكدن)."
+"مفسّرلرڭ چوغنه كوره قدس؛ بر كوروشه كوره اریحا."
 ]
 },
-"3:112": {
-"eski_tr": "Nerede bulunurlarsa bulunsunlar, -Allah’ın ipine ve insanların ipine (ahdine) sığınanlar müstesna- üzerlerine zillet damgası vurulmuştur. Allah’ın gazabına uğradılar ve üzerlerine meskenet damgası vuruldu. Bu, Allah’ın ayetlerini inkâr etmeleri ve peygamberleri haksız yere öldürmeleri sebebiyledir. Bu, isyan etmeleri ve haddi aşmaları sebebiyledir.",
-"eski_osm": "نره‌ده بولونورلرسه بولونسونلر، اللّهڭ ایپنه و انسانلرڭ ایپنه (عهدینه) صیغینانلر مستثنا اوزرلرینه ذلّت طامغه‌سی اورولمشدر. اللّهڭ غضبنه اوغرادیلر و اوزرلرینه مسكنت طامغه‌سی اورولدی. بو، اللّهڭ آیتلرینی انكار ایتمه‌لری و پیغمبرلری حقسز یره ئولدیرملری سببیله‌در. بو، عصیان ایتمه‌لری و حدّی آشمه‌لری سببیله‌در.",
-"tr": "Nerede bulunurlarsa bulunsunlar, -Allah’ın ipine ve insanların ipine (ahdine) sığınanlar müstesna- üzerlerine aşağılanma[1] damgası vurulmuştur. Allah’ın gazabına uğradılar ve üzerlerine düşkünlük[2] damgası vuruldu. Bu, Allah’ın ayetlerini inkâr etmeleri ve peygamberleri haksız yere öldürmeleri sebebiyledir. Bu, isyan etmeleri ve haddi aşmaları sebebiyledir.",
-"osm": "نره‌ده بولونورلرسه بولونسونلر، اللّهڭ ایپنه و انسانلرڭ ایپنه (عهدینه) صیغینانلر مستثنا اوزرلرینه آشاغیلانمه[1] طامغه‌سی اورولمشدر. اللّهڭ غضبنه اوغرادیلر و اوزرلرینه دوشكونلك[2] طامغه‌سی اورولدی. بو، اللّهڭ آیتلرینی انكار ایتمه‌لری و پیغمبرلری حقسز یره ئولدیرملری سببیله‌در. بو، عصیان ایتمه‌لری و حدّی آشمه‌لری سببیله‌در.",
-"dip": [
-"ذِلَّة: aşağılanma, hor görülme.",
-"مَسْكَنَة: yoksulluk ve düşkünlük; içine sinmiş, ezik, çaresiz hâl (\"miskin\" ile aynı kökten)."
-],
-"osm_dip": [
-"ذِلَّة: آشاغیلانمه، خور كورولمه.",
-"مَسْكَنَة: یوقسوللق و دوشكونلك؛ ایچنه سینمش، أزیك، چاره‌سز حال (\"مسكین\" ایله عین كوكدن)."
-]
-},
-"26:173": {
-"eski_tr": "Üzerlerine bir (taş) yağmuru yağdırdık. İnzar edilenlerin yağmuru ne kötüdür!",
-"eski_osm": "اوزرلرینه بر (طاش) یاغموری یاغدیردق. انذار ایدیلنلرڭ یاغموری نه كوتودر!",
-"tr": "Üzerlerine bir (taş) yağmuru yağdırdık. Uyarılanların yağmuru ne kötüdür!",
-"osm": "اوزرلرینه بر (طاش) یاغموری یاغدیردق. اویاریلانلرڭ یاغموری نه كوتودر!",
+"9:91": {
+"eski_tr": "Allah ve Resulü’ne sadık kaldıkları müddetçe; zayıflara, hastalara ve (sefer için) harcayacak bir şey bulamayanlara bir vebal yoktur. Iyilik yapanların aleyhine bir yol yoktur. Allah Gafûr’dur, Rahîm’dir.",
+"eski_osm": "الله و رسولنه صادق قالدقلری مدّتجه؛ ضعیفلره، خسته‌لره و (سفر ایچون) خرجایاجق بر شی بولامایانلره بر وبال یوقدر. اییلك یاپانلرڭ علیهنه بر یول یوقدر. الله غفوردر، رحیمدر.",
+"tr": "Allah ve Resulü’ne sadık kaldıkları müddetçe; zayıflara, hastalara ve (sefer için) harcayacak bir şey bulamayanlara bir vebal yoktur. İyilik yapanların aleyhine bir yol yoktur. Allah Gafûr’dur, Rahîm’dir.",
+"osm": "الله و رسولنه صادق قالدقلری مدّتجه؛ ضعیفلره، خسته‌لره و (سفر ایچون) خرجایاجق بر شی بولامایانلره بر وبال یوقدر. اییلك یاپانلرڭ علیهنه بر یول یوقدر. الله غفوردر، رحیمدر.",
 "dip": [],
 "osm_dip": []
 },
-"27:58": {
-"eski_tr": "Üzerlerine (taş) yağmuru yağdırdık. İnzar edilenlerin yağmuru ne kötüdür!",
-"eski_osm": "اوزرلرینه (طاش) یاغموری یاغدیردق. انذار ایدیلنلرڭ یاغموری نه كوتودر!",
-"tr": "Üzerlerine (taş) yağmuru yağdırdık. Uyarılanların yağmuru ne kötüdür!",
-"osm": "اوزرلرینه (طاش) یاغموری یاغدیردق. اویاریلانلرڭ یاغموری نه كوتودر!",
+"22:37": {
+"eski_tr": "Onların ne etleri ne de kanları Allah’a ulaşır; fakat O’na ancak sizin takvanız ulaşır. Sizi hidayete erdirmesi sebebiyle Allah’ı yüceltesiniz diye onları size böyle boyun eğdirdi. (Ey Muhammed!) Iyilik yapanları müjdele.",
+"eski_osm": "اونلرڭ نه أتلری نه ده قانلری اللّهه اولاشیر؛ فقط اوڭا آنجق سزڭ تقواڭز اولاشیر. سزی هدایته ایردیرمه‌سی سببیله اللّهی یوجه‌لته‌سڭز دییه اونلری سزه بویله بویون اگدیردی. (ای محمّد!) اییلك یاپانلری مژده‌له.",
+"tr": "Onların ne etleri ne de kanları Allah’a ulaşır; fakat O’na ancak sizin takvanız ulaşır. Sizi hidayete erdirmesi sebebiyle Allah’ı yüceltesiniz diye onları size böyle boyun eğdirdi. (Ey Muhammed!) İyilik yapanları müjdele.",
+"osm": "اونلرڭ نه أتلری نه ده قانلری اللّهه اولاشیر؛ فقط اوڭا آنجق سزڭ تقواڭز اولاشیر. سزی هدایته ایردیرمه‌سی سببیله اللّهی یوجه‌لته‌سڭز دییه اونلری سزه بویله بویون اگدیردی. (ای محمّد!) اییلك یاپانلری مژده‌له.",
 "dip": [],
 "osm_dip": []
 },
-"37:73": {
-"eski_tr": "İnzar edilenlerin sonu bak nasıl oldu!",
-"eski_osm": "انذار ایدیلنلرڭ صوڭی باق ناصل اولدی!",
-"tr": "Uyarılanların sonu bak nasıl oldu!",
-"osm": "اویاریلانلرڭ صوڭی باق ناصل اولدی!",
+"31:3": {
+"eski_tr": "Iyilik yapanlar için bir hidayet ve rahmettir.",
+"eski_osm": "اییلك یاپانلر ایچون بر هدایت و رحمتدر.",
+"tr": "İyilik yapanlar için bir hidayet ve rahmettir.",
+"osm": "اییلك یاپانلر ایچون بر هدایت و رحمتدر.",
 "dip": [],
 "osm_dip": []
 },
-"3:28": {
-"eski_tr": "Müminler, müminleri bırakıp da inkâr edenleri velî edinmesinler. Kim bunu yaparsa, Allah ile ilişiği kesilmiş olur; ancak onlardan (gelecek bir tehlikeden) sakınmanız müstesna. Allah sizi Kendisine karşı tahzir eder. Dönüş ancak Allah’adır.",
-"eski_osm": "مؤمنلر، مؤمنلری بیراقوب ده انكار ایدنلری ولی ایدینمه‌سینلر. كیم بونی یاپارسه، الله ایله ایلیشیگی كسیلمش اولور؛ آنجق اونلردن (كله‌جك بر تهلكه‌دن) صاقینمه‌ڭز مستثنا. الله سزی كندیسنه قارشو تحذیر ایدر. دونوش آنجق اللّهه‌در.",
-"tr": "Müminler, müminleri bırakıp da inkâr edenleri velî edinmesinler. Kim bunu yaparsa, Allah ile ilişiği kesilmiş olur; ancak onlardan (gelecek bir tehlikeden) sakınmanız müstesna. Allah sizi Kendisinden sakındırır. Dönüş ancak Allah’adır.",
-"osm": "مؤمنلر، مؤمنلری بیراقوب ده انكار ایدنلری ولی ایدینمه‌سینلر. كیم بونی یاپارسه، الله ایله ایلیشیگی كسیلمش اولور؛ آنجق اونلردن (كله‌جك بر تهلكه‌دن) صاقینمه‌ڭز مستثنا. الله سزی كندیسندن صاقیندیرر. دونوش آنجق اللّهه‌در.",
+"77:1": {
+"eski_tr": "Ard arda gönderilenlere yemin olsun,",
+"eski_osm": "آرد آرده كوندریلنلره یمین اولسون،",
+"tr": "Art arda gönderilenlere yemin olsun,",
+"osm": "آرت آرده كوندریلنلره یمین اولسون،",
 "dip": [],
 "osm_dip": []
 },
-"3:30": {
-"eski_tr": "O gün her nefis; yaptığı hayrı da, işlediği kötülüğü de hazır bulacaktır. (İnsan) kötülüğü ile kendi arasında uzak bir mesafe olmasını ister. Allah sizi Kendisine karşı tahzir eder. Allah kullarına karşı çok şefkatlidir.",
-"eski_osm": "او كون هر نفس؛ یاپدیغی خیری ده، ایشله‌دیگی كوتولگی ده حاضر بولاجقدر. (انسان) كوتولگی ایله كندی آراسنده اوزاق بر مسافه اولمه‌سنی ایستر. الله سزی كندیسنه قارشو تحذیر ایدر. الله قوللرینه قارشو چوق شفقتلیدر.",
-"tr": "O gün her nefis; yaptığı hayrı da, işlediği kötülüğü de hazır bulacaktır. (İnsan) kötülüğü ile kendi arasında uzak bir mesafe olmasını ister. Allah sizi Kendisinden sakındırır. Allah kullarına karşı çok şefkatlidir.",
-"osm": "او كون هر نفس؛ یاپدیغی خیری ده، ایشله‌دیگی كوتولگی ده حاضر بولاجقدر. (انسان) كوتولگی ایله كندی آراسنده اوزاق بر مسافه اولمه‌سنی ایستر. الله سزی كندیسندن صاقیندیرر. الله قوللرینه قارشو چوق شفقتلیدر.",
+"21:90": {
+"eski_tr": "Biz de onun duasını kabul ettik, ona Yahyâ’yı bağışladık ve eşini onun için (doğuruma) elverişli kıldık. Şüphesiz onlar hayırlarda yarışırlar, umut ve korkuyla Bize yalvarırlardı; Bize karşı derin hürmet duyarlardı.",
+"eski_osm": "بز ده اونڭ دعاسنی قبول ایتدك، اوڭا یحیییی باغیشلادق و أشنی اونڭ ایچون (طوغورومه) الویریشلی قیلدق. شبهه‌سز اونلر خیرلرده یاریشیرلر، اوموت و قورقویله بزه یالواریرلردی؛ بزه قارشو درین حرمت دویارلردی.",
+"tr": "Biz de onun duasını kabul ettik, ona Yahyâ’yı bağışladık ve eşini onun için (doğurmaya) elverişli kıldık. Şüphesiz onlar hayırlarda yarışırlar, umut ve korkuyla Bize yalvarırlardı; Bize karşı derin hürmet duyarlardı.",
+"osm": "بز ده اونڭ دعاسنی قبول ایتدك، اوڭا یحیییی باغیشلادق و أشنی اونڭ ایچون (طوغورمغه) الویریشلی قیلدق. شبهه‌سز اونلر خیرلرده یاریشیرلر، اوموت و قورقویله بزه یالواریرلردی؛ بزه قارشو درین حرمت دویارلردی.",
 "dip": [],
 "osm_dip": []
 },
-"4:172": {
-"eski_tr": "Ne Mesih ne de mukarreb melekler Allah’a kul olmaktan asla çekinmez. Kim O’na ibadetten çekinir ve kibirlenirse; (Allah) onların hepsini huzurunda toplayacaktır.",
-"eski_osm": "نه مسیح نه ده مقرّب ملكلر اللّهه قول اولمقدن اصلاً چكینمز. كیم اوڭا عبادتدن چكینیر و كبرلنیرسه؛ (الله) اونلرڭ هپسنی حضورنده طوپلایاجقدر.",
-"tr": "Ne Mesih ne de (Allah’a) yakın kılınmış melekler Allah’a kul olmaktan asla çekinmez. Kim O’na ibadetten çekinir ve kibirlenirse; (Allah) onların hepsini huzurunda toplayacaktır.",
-"osm": "نه مسیح نه ده (اللّهه) یاقین قیلینمش ملكلر اللّهه قول اولمقدن اصلاً چكینمز. كیم اوڭا عبادتدن چكینیر و كبرلنیرسه؛ (الله) اونلرڭ هپسنی حضورنده طوپلایاجقدر.",
+"87:5": {
+"eski_tr": "Sonra onu kapkara bir çerçöpe çevirdi.",
+"eski_osm": "صوڭره اونی قاپ قره بر چرچوپه چویردی.",
+"tr": "Sonra onu kapkara bir çer çöpe çevirdi.",
+"osm": "صوڭره اونی قاپ قره بر چر چوپه چویردی.",
 "dip": [],
 "osm_dip": []
 },
-"4:23": {
-"eski_tr": "Size şunlar haram kılındı: Analarınız, kızlarınız, kız kardeşleriniz, halalarınız, teyzeleriniz, erkek kardeşin kızları, kız kardeşin kızları, sizi emziren süt anneleriniz, süt kardeşleriniz, eşlerinizin anaları, kendileriyle gerdeğe girdiğiniz eşlerinizden olup evlerinizde bulunan üvey kızlarınız -eğer anneleriyle gerdeğe girmemişseniz onlarla evlenmenizde bir vebal yoktur-, kendi sulbünüzden gelmiş oğullarınızın eşleri ve iki kız kardeşi bir arada nikâhlamanız; ancak geçmişte olanlar müstesna. Şüphesiz Allah Gafûr’dur, Rahîm’dir.",
-"eski_osm": "سزه شونلر حرام قیلیندی: آنالریڭز، قیزلریڭز، قیز قرداشلریڭز، خاله‌لریڭز، تیزه‌لریڭز، اركك قرداشڭ قیزلری، قیز قرداشڭ قیزلری، سزی امزیرن سوت آننه‌لریڭز، سوت قرداشلریڭز، أشلریڭزڭ آنالری، كندیلریله كردكه كیردیگڭز أشلریڭزدن اولوب أولریڭزده بولونان اوگی قیزلریڭز اگر آننه‌لریله كردكه كیرمه‌مشسه‌ڭز اونلرله أولنمه‌ڭزده بر وبال یوقدر ، كندی صلبڭزدن كلمش اوغوللریڭزڭ أشلری و ایكی قیز قرداشی بر آراده نكاحلامه‌ڭز؛ آنجق كچمشده اولانلر مستثنا. شبهه‌سز الله غفوردر، رحیمدر.",
-"tr": "Size şunlar haram kılındı: Analarınız, kızlarınız, kız kardeşleriniz, halalarınız, teyzeleriniz, erkek kardeşin kızları, kız kardeşin kızları, sizi emziren süt anneleriniz, süt kardeşleriniz, eşlerinizin anaları, kendileriyle gerdeğe girdiğiniz eşlerinizden olup evlerinizde bulunan üvey kızlarınız -eğer anneleriyle gerdeğe girmemişseniz onlarla evlenmenizde bir vebal yoktur-, kendi soyunuzdan gelen oğullarınızın eşleri ve iki kız kardeşi bir arada nikâhlamanız; ancak geçmişte olanlar müstesna. Şüphesiz Allah Gafûr’dur, Rahîm’dir.",
-"osm": "سزه شونلر حرام قیلیندی: آنالریڭز، قیزلریڭز، قیز قرداشلریڭز، خاله‌لریڭز، تیزه‌لریڭز، اركك قرداشڭ قیزلری، قیز قرداشڭ قیزلری، سزی امزیرن سوت آننه‌لریڭز، سوت قرداشلریڭز، أشلریڭزڭ آنالری، كندیلریله كردكه كیردیگڭز أشلریڭزدن اولوب أولریڭزده بولونان اوگی قیزلریڭز اگر آننه‌لریله كردكه كیرمه‌مشسه‌ڭز اونلرله أولنمه‌ڭزده بر وبال یوقدر ، كندی صویوڭزدن كلن اوغوللریڭزڭ أشلری و ایكی قیز قرداشی بر آراده نكاحلامه‌ڭز؛ آنجق كچمشده اولانلر مستثنا. شبهه‌سز الله غفوردر، رحیمدر.",
+"24:54": {
+"eski_tr": "De ki: \"Allah’a itaat edin, Resul’e itaat edin.\" Eğer yüz çevirirseniz, ona düşen ancak kendisine yüklenen (tebliğ), size düşen de size yüklenen (itaat)dir. Eğer ona itaat ederseniz hidayete erersiniz. Resule düşen ancak apaçık bir tebliğdir.",
+"eski_osm": "دیكه: \"اللّهه اطاعت ایدڭ، رسوله اطاعت ایدڭ.\" اگر یوز چویریرسه‌ڭز، اوڭا دوشن آنجق كندیسنه یوكلنن (تبلیغ)، سزه دوشن ده سزه یوكلنن (اطاعت)در. اگر اوڭا اطاعت ایدرسه‌ڭز هدایته ایررسڭز. رسوله دوشن آنجق آپ آچیق بر تبلیغدر.",
+"tr": "De ki: \"Allah’a itaat edin, Resul’e itaat edin.\" Eğer yüz çevirirseniz, ona düşen ancak kendisine yüklenen (tebliğ), size düşen de size yüklenen (itaat)tir. Eğer ona itaat ederseniz hidayete erersiniz. Resule düşen ancak apaçık bir tebliğdir.",
+"osm": "دیكه: \"اللّهه اطاعت ایدڭ، رسوله اطاعت ایدڭ.\" اگر یوز چویریرسه‌ڭز، اوڭا دوشن آنجق كندیسنه یوكلنن (تبلیغ)، سزه دوشن ده سزه یوكلنن (اطاعت)در. اگر اوڭا اطاعت ایدرسه‌ڭز هدایته ایررسڭز. رسوله دوشن آنجق آپ آچیق بر تبلیغدر.",
 "dip": [],
 "osm_dip": []
 },
-"6:98": {
-"eski_tr": "Sizi tek bir nefisten yaratan O’dur. (Sizin için) bir karar yeri ve bir emanet yeri[1] vardır. Anlayan bir kavim için ayetleri işte böyle ayrıntılı olarak açıkladık.",
-"eski_osm": "سزی تك بر نفسدن یارادان اودر. (سزڭ ایچون) بر قرار یری و بر امانت یری[1] واردر. آڭلایان بر قوم ایچون آیتلری ایشته بویله آیرینتیلی اولارق آچیقلادق.",
-"tr": "Sizi tek bir nefisten yaratan O’dur. (Sizin için) bir karar yeri ve bir emanet yeri[1] vardır. Anlayan bir kavim için ayetleri işte böyle ayrıntılı olarak açıkladık.",
-"osm": "سزی تك بر نفسدن یارادان اودر. (سزڭ ایچون) بر قرار یری و بر امانت یری[1] واردر. آڭلایان بر قوم ایچون آیتلری ایشته بویله آیرینتیلی اولارق آچیقلادق.",
-"dip": [
-"Çoğunluğa göre karar yeri ana rahmi, emanet yeri babanın belidir (Garîb, Müyesser). Başka görüşlere göre karar yeri dünya, emanet yeri kabirdir; yahut karar yeri yeryüzü, emanet yeri ana rahmidir."
-],
-"osm_dip": [
-"چوغنلغه كوره قرار یری آنا رحمی، امانت یری بابانڭ بلیدر (غریب، میسّر). باشقه كوروشلره كوره قرار یری دنیا، امانت یری قبردر؛ یاخود قرار یری یر یوزی، امانت یری آنا رحمیدر."
-]
+"78:15": {
+"eski_tr": "Onunla taneler, bitkiler",
+"eski_osm": "اونڭله دانه‌لر، بیتكیلر",
+"tr": "Onunla taneler, bitkiler,",
+"osm": "اونڭله دانه‌لر، بیتكیلر،",
+"dip": [],
+"osm_dip": []
+},
+"82:3": {
+"eski_tr": "Denizler kaynatılıp (yataklarından taşarak) birbirine katıldığı zaman",
+"eski_osm": "دڭزلر قایناتیلوب (یاتاقلرندن طاشارق) بربرینه قاتیلدیغی زمان",
+"tr": "Denizler kaynatılıp (yataklarından taşarak) birbirine katıldığı zaman,",
+"osm": "دڭزلر قایناتیلوب (یاتاقلرندن طاشارق) بربرینه قاتیلدیغی زمان،",
+"dip": [],
+"osm_dip": []
+},
+"4:7": {
+"eski_tr": "Ana babanın ve akrabanın bıraktığı mirastan erkekler için bir pay vardır; ana babanın ve akrabanın bıraktığı mirastan kadınlar için de -azından da çoğundan da- tayin edilmiş bir pay vardır.",
+"eski_osm": "آنا بابانڭ و اقربانڭ بیراقدیغی میراثدن ارككلر ایچون بر پای واردر؛ آنا بابانڭ و اقربانڭ بیراقدیغی میراثدن قادینلر ایچون ده  آزندن ده چوغندن ده تعیین ایدیلمش بر پای واردر.",
+"tr": "Ana babanın ve akrabanın bıraktığı mirastan erkekler için bir pay vardır; ana babanın ve akrabanın bıraktığı mirastan kadınlar için de -azından da çoğundan da- tayin edilmiş bir pay vardır.",
+"osm": "آنا بابانڭ و اقربانڭ بیراقدیغی میراثدن ارككلر ایچون بر پای واردر؛ آنا بابانڭ و اقربانڭ بیراقدیغی میراثدن قادینلر ایچون ده آزندن ده چوغندن ده تعیین ایدیلمش بر پای واردر.",
+"dip": [],
+"osm_dip": []
+},
+"5:95": {
+"eski_tr": "Ey iman edenler! İhramlıyken avı öldürmeyin. Sizden kim onu kasten öldürürse, cezası; öldürdüğünün benzeri olan bir hayvanı kurban etmektir ki -buna içinizden adalet sahibi iki kişi karar verir- Kâbe’ye ulaşacak bir kurbanlık olur; yahut miskinleri doyurmak şeklinde bir kefaret ya da yaptığı işin vebalini tatması için buna denk bir oruçtur. Allah geçmiştekileri affetmiştir; kim bir daha dönerse Allah ondan intikam alır. Allah Azîz’dir, intikam sahibidir.",
+"eski_osm": "ای ایمان ایدنلر! احراملییكن آوی ئولدیرمه‌یڭ. سزدن كیم اونی قصداً ئولدیریرسه، جزاسی؛ ئولدیردیگنڭ بڭزری اولان بر حیوانی قربان ایتمكدركه  بوڭا ایچڭزدن عدالت صاحبی ایكی كیشی قرار ویرر كعبه‌یه اولاشاجق بر قربانلق اولور؛ یاخود مسكینلری طویورمق شكلنده بر كفارت یا ده یاپدیغی ایشڭ وبالنی طاتمه‌سی ایچون بوڭا دنك بر اوروچدر. الله كچمشده‌كیلری عفو ایتمشدر؛ كیم بر داها دونرسه الله اوندن انتقام آلیر. الله عزیزدر، انتقام صاحبیدر.",
+"tr": "Ey iman edenler! İhramlıyken avı öldürmeyin. Sizden kim onu kasten öldürürse, cezası; öldürdüğünün benzeri olan bir hayvanı kurban etmektir ki -buna içinizden adalet sahibi iki kişi karar verir- Kâbe’ye ulaşacak bir kurbanlık olur; yahut miskinleri doyurmak şeklinde bir kefaret ya da yaptığı işin vebalini tatması için buna denk bir oruçtur. Allah geçmiştekileri affetmiştir; kim bir daha dönerse Allah ondan intikam alır. Allah Azîz’dir, intikam sahibidir.",
+"osm": "ای ایمان ایدنلر! احراملییكن آوی ئولدیرمه‌یڭ. سزدن كیم اونی قصداً ئولدیریرسه، جزاسی؛ ئولدیردیگنڭ بڭزری اولان بر حیوانی قربان ایتمكدركه بوڭا ایچڭزدن عدالت صاحبی ایكی كیشی قرار ویرر كعبه‌یه اولاشاجق بر قربانلق اولور؛ یاخود مسكینلری طویورمق شكلنده بر كفارت یا ده یاپدیغی ایشڭ وبالنی طاتمه‌سی ایچون بوڭا دنك بر اوروچدر. الله كچمشده‌كیلری عفو ایتمشدر؛ كیم بر داها دونرسه الله اوندن انتقام آلیر. الله عزیزدر، انتقام صاحبیدر.",
+"dip": [],
+"osm_dip": []
+},
+"2:222": {
+"eski_tr": "Sana hayız (adet) halini soruyorlar. De ki: \"O bir ezadır (rahatsızlıktır). Hayız halindeyken kadınlardan uzak durun (cinsî münasebete girmeyin) ve temizleninceye kadar onlara yaklaşmayın. Temizlendikleri vakit, Allah’ın size emrettiği yerden onlara yaklaşın. Şüphesiz Allah çokça tövbe edenleri sever, tertemiz olanları sever.\"",
+"eski_osm": "سڭا حیض (عادت) حالنی صورویورلر. دیكه: \"او بر اذادر (راحتسزلقدر). حیض حالنده‌یكن قادینلردن اوزاق طورڭ (جنسی مناسبته كیرمه‌یڭ) و تمیزلننجه‌یه قدر اونلره یاقلاشمایڭ. تمیزلندكلری وقت، اللّهڭ سزه امر ایتدیگی یردن اونلره یاقلاشڭ. شبهه‌سز الله چوقجه توبه ایدنلری سور، تر تمیز اولانلری سور.\"",
+"tr": "Sana hayız (âdet) halini soruyorlar. De ki: \"O bir ezadır (rahatsızlıktır). Hayız halindeyken kadınlardan uzak durun (cinsî münasebete girmeyin) ve temizleninceye kadar onlara yaklaşmayın. Temizlendikleri vakit, Allah’ın size emrettiği yerden onlara yaklaşın. Şüphesiz Allah çokça tövbe edenleri sever, tertemiz olanları sever.\"",
+"osm": "سڭا حیض (عادت) حالنی صورویورلر. دیكه: \"او بر اذادر (راحتسزلقدر). حیض حالنده‌یكن قادینلردن اوزاق طورڭ (جنسی مناسبته كیرمه‌یڭ) و تمیزلننجه‌یه قدر اونلره یاقلاشمایڭ. تمیزلندكلری وقت، اللّهڭ سزه امر ایتدیگی یردن اونلره یاقلاشڭ. شبهه‌سز الله چوقجه توبه ایدنلری سور، تر تمیز اولانلری سور.\"",
+"dip": [],
+"osm_dip": []
+},
+"65:4": {
+"eski_tr": "Kadınlarınızdan adetten kesilmiş olanlar ile henüz adet görmemiş olanların (iddetleri) hususunda şüpheye düşerseniz, onların bekleme müddeti üç aydır. Hamile olanların müddetleri ise çocuklarını doğurmalarına kadardır. Kim Allah’tan sakınırsa, (Allah) ona işinde bir kolaylık verir.",
+"eski_osm": "قادینلریڭزدن عادتدن كسیلمش اولانلر ایله هنوز عادت كورمه‌مش اولانلرڭ (عدّتلری) خصوصنده شبهه‌یه دوشرسه‌ڭز، اونلرڭ بكله‌مه مدّتی أوچ آیدر. حامله اولانلرڭ مدّتلری ایسه چوجقلرینی طوغورمه‌لرینه قدردر. كیم اللّهدن صاقینیرسه، (الله) اوڭا ایشنده بر قولایلق ویرر.",
+"tr": "Kadınlarınızdan âdetten kesilmiş olanlar ile henüz âdet görmemiş olanların (iddetleri) hususunda şüpheye düşerseniz, onların bekleme müddeti üç aydır. Hamile olanların müddetleri ise çocuklarını doğurmalarına kadardır. Kim Allah’tan sakınırsa, (Allah) ona işinde bir kolaylık verir.",
+"osm": "قادینلریڭزدن عادتدن كسیلمش اولانلر ایله هنوز عادت كورمه‌مش اولانلرڭ (عدّتلری) خصوصنده شبهه‌یه دوشرسه‌ڭز، اونلرڭ بكله‌مه مدّتی أوچ آیدر. حامله اولانلرڭ مدّتلری ایسه چوجقلرینی طوغورمه‌لرینه قدردر. كیم اللّهدن صاقینیرسه، (الله) اوڭا ایشنده بر قولایلق ویرر.",
+"dip": [],
+"osm_dip": []
 }
 }
