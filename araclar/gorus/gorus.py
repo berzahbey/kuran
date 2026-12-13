@@ -25,16 +25,30 @@ def istek(url, veri=None, baslik=None, zaman=900):
     r = urllib.request.Request(url, data=None if veri is None else json.dumps(veri).encode(), headers=b, method="GET" if veri is None else "POST")
     with urllib.request.urlopen(r, timeout=zaman) as y: return json.loads(y.read())
 
-def nv_model():
-    if os.environ.get("NVIDIA_MODEL"): return os.environ["NVIDIA_MODEL"]
+def nv_modeller():
+    """Tercih sırasıyla birkaç model: biri yoğunsa (503/504) sıradakine geçilir."""
     ids = [m["id"] for m in istek("https://integrate.api.nvidia.com/v1/models", baslik={"Authorization": "Bearer " + NV})["data"]]
-    return next((i for k in TERCIH for i in ids if k in i.lower() and not any(x in i.lower() for x in ("embed", "safety", "guard", "reward", "vl", "coder"))), ids[0])
+    uygun = [i for i in ids if not any(x in i.lower() for x in ("embed", "safety", "guard", "reward", "vl", "coder", "vision", "parse", "rerank"))]
+    l = [] if not os.environ.get("NVIDIA_MODEL") else [os.environ["NVIDIA_MODEL"]]
+    for k in TERCIH:
+        for i in uygun:
+            if k in i.lower() and i not in l: l.append(i); break
+    return l[:5] or ids[:1]
 
 class Kota(Exception): pass
+class Yogun(Exception): pass
 
-def yaz(sistem, mesaj, model):
+# model sağlığı: üst üste yoğun cevap veren model bir süre dinlendirilir
+_dinlen = {}; _hata = {}
+def _siradaki(modeller):
+    simdi = time.time()
+    hazir = [m for m in modeller if _dinlen.get(m, 0) <= simdi]
+    return hazir or sorted(modeller, key=lambda m: _dinlen.get(m, 0))[:1]
+
+def yaz(sistem, mesaj, modeller):
     son = ""
-    for i in range(6):
+    for i in range(10):
+        model = _siradaki(modeller)[0] if NV else modeller[0]
         try:
             if NV:
                 y = istek("https://integrate.api.nvidia.com/v1/chat/completions",
@@ -50,27 +64,37 @@ def yaz(sistem, mesaj, model):
             t = re.sub(r"<think>.*?</think>", "", t, flags=re.S)
             j = re.search(r"\{.*\}", t, re.S)
             if not j: raise ValueError("JSON yok")
-            return json.loads(j.group(0))
+            d = json.loads(j.group(0)); _hata[model] = 0; d["_model"] = model
+            return d
         except urllib.error.HTTPError as e:
-            g = e.read().decode(errors="ignore")[:300]; son = f"{e.code} {g}"
+            g = e.read().decode(errors="ignore")[:300]; son = f"{model}: {e.code} {g}"
             if e.code == 429 and ("day" in g.lower() or not NV): raise Kota(g)
+            if NV and e.code in (429, 500, 502, 503, 504):   # yoğun: bu modeli dinlendir, hemen sıradakini dene
+                _hata[model] = _hata.get(model, 0) + 1
+                if _hata[model] >= 2: _dinlen[model] = time.time() + 900 * min(4, _hata[model] - 1)
+                time.sleep(5); continue
             time.sleep(min(300, 30 * (i + 1)))
+        except (TimeoutError, OSError) as e:   # zaman aşımı da yoğunluk sayılır
+            son = f"{model}: {repr(e)[:200]}"
+            if NV: _hata[model] = _hata.get(model, 0) + 1; _dinlen[model] = time.time() + 900
+            time.sleep(5)
         except Exception as e:
-            son = repr(e)[:300]; time.sleep(15 * (i + 1))
+            son = f"{model}: {repr(e)[:250]}"; time.sleep(15)
     raise RuntimeError(son)
 
-def isle(k, model):
+def isle(k, modeller):
     s, a = k.split(":")
     p = istek(f"{UYG}/api/ayet/{s}/{a}/kaynak")
-    d = yaz(p["sistem"], p["mesaj"], model)
+    d = yaz(p["sistem"], p["mesaj"], modeller); m = d.pop("_model", "")
     d.setdefault("kelimeler", []); d.setdefault("ayet", [])
     istek(f"{UYG}/api/ayet/{s}/{a}/analiz-kaydet", d)
+    d["_model"] = m
     return d
 
 if __name__ == "__main__":
     if not NV and not GM: sys.exit("Anahtar yok")
-    model = nv_model() if NV else os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
-    log(f"Başladı: {'NVIDIA' if NV else 'Gemini'} {model}, {ISCI} işçi")
+    modeller = nv_modeller() if NV else [os.environ.get("GEMINI_MODEL", "gemini-flash-latest")]
+    log(f"Başladı: {'NVIDIA' if NV else 'Gemini'} {', '.join(modeller)}, {ISCI} işçi")
     while True:
         try: eksik = istek(f"{UYG}/api/analiz/eksik")
         except Exception as e: log("uygulamaya ulaşılamadı:", e); time.sleep(120); continue
@@ -83,7 +107,7 @@ if __name__ == "__main__":
                     if not sira: return
                     k = sira.pop(0)
                 try:
-                    d = isle(k, model); log(f"{k} önem {d.get('onem')}  {str(d.get('ozet', ''))[:90]}")
+                    d = isle(k, modeller); log(f"{k} önem {d.get('onem')} [{d.get('_model', '').split('/')[-1]}]  {str(d.get('ozet', ''))[:80]}")
                 except Kota as e:
                     log("Günlük kota doldu, 1 saat bekleniyor:", str(e)[:150]); sira.insert(0, k); time.sleep(3600)
                 except Exception as e:
@@ -91,4 +115,4 @@ if __name__ == "__main__":
         th = [threading.Thread(target=calis) for _ in range(ISCI)]
         for t in th: t.start()
         for t in th: t.join()
-        if hatali: time.sleep(600)
+        if hatali: time.sleep(300)
