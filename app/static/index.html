@@ -299,9 +299,14 @@ body.ezber .ezber-bar{display:flex}
   .m-menu button{display:flex;width:100%;align-items:center;gap:12px;padding:14px 8px;font-size:17px;background:none;border:0;border-bottom:1px solid var(--cizgi2);color:var(--yazi);text-align:left}
   .m-menu button b{width:28px;text-align:center;font-weight:400;font-size:20px}
   .m-menu select{width:100%;font-size:16px;padding:10px;margin:6px 0 10px;border-radius:8px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi)}
-  .odak-cik{opacity:.9;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:none;text-align:right}
-  body.odak .odak-cik{display:block}
-  .odak-cik .btn{padding:8px 10px;margin:2px}
+  /* Okuma modu (telefon): düğmeler yazının üstüne binmesin — üstte tek satır, kaydırılabilir, opak şerit */
+  .odak-cik{opacity:1;top:0;left:0;right:0;display:none;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:var(--bg);border-bottom:1px solid var(--cizgi2);
+    flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;box-sizing:border-box}
+  .odak-cik::-webkit-scrollbar{display:none}
+  body.odak .odak-cik{display:flex}
+  .odak-cik .btn{padding:8px 10px;margin:0;flex:0 0 auto;white-space:nowrap}
+  #odakCik{order:-1}
+  body.odak main#metin{box-sizing:border-box;height:100dvh;padding-top:calc(62px + env(safe-area-inset-top))}
   #arastirma,#okuyucu{padding-top:env(safe-area-inset-top)}
   .ar-ust{padding:8px 10px}
   .dn-pop{left:10px!important;right:10px;max-width:none}
