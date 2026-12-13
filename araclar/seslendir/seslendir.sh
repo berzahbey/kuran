@@ -22,7 +22,7 @@ anahtar() {
   echo "Gemini anahtarı: $([ -n "$GEMINI_KEY" ] && echo bulundu || echo YOK)   NVIDIA (okuma notları): $([ -n "$NVIDIA_KEY" ] && echo bulundu || echo 'yok, notları Gemini yazar')"
   [ -n "$GEMINI_KEY" ] || { echo "GEMINI_KEY yok"; exit 1; }; }
 calistir() { docker run "$@" -v "$VERI":/veri -e GEMINI_KEY="$GEMINI_KEY" -e NVIDIA_KEY="$NVIDIA_KEY" \
-  -e TTS_MODEL -e TTS_SES -e PASAJ_HARF -e DOGRULA_ESIK -e WHISPER_MODEL -e WHISPER_IS kuran-seslendir "$SURELER"; }
+  -e TTS_MODEL -e TTS_SES -e OKUMA_NOTU -e PASAJ_HARF -e DOGRULA_ESIK -e WHISPER_MODEL -e WHISPER_IS kuran-seslendir "$SURELER"; }
 case "$1" in
   dene)   SURELER="${2:-93,81}"; indir; anahtar; calistir --rm ;;
   baslat) SURELER="${2:-}"; indir; anahtar; docker rm -f kuran-seslendir >/dev/null 2>&1

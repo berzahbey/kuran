@@ -29,6 +29,7 @@ ESIK = float(os.environ.get("DOGRULA_ESIK", "0.92"))
 DENEME = int(os.environ.get("TEKRAR", "3"))
 ARA = float(os.environ.get("TTS_ARA", "21"))           # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
 TEMEL = ton.TEMEL
+NOTLU = os.environ.get("OKUMA_NOTU", "0") == "1"   # pasaja özel okuma notu; Fâtiha denemesinde notsuz okuma daha iyi bulundu
 SR = 24000
 os.makedirs(CIKTI, exist_ok=True); os.makedirs(IS, exist_ok=True)
 DURUM_YOL = os.path.join(IS, "durum.json")
@@ -147,13 +148,16 @@ def yarina_kadar_bekle(neden):
 
 def sure_isle(s):
     metin = meal(s)
-    bekleyen = [a for a in metin if not (durum.get(f"{s}:{a}", {}).get("imza") == imza(metin[a])
-                                         and os.path.exists(os.path.join(CIKTI, f"{s:03d}{a:03d}.mp3")))]
+    def bitti(a):
+        d = durum.get(f"{s}:{a}", {})
+        return (d.get("imza") == imza(metin[a]) and bool(d.get("not")) == NOTLU
+                and os.path.exists(os.path.join(CIKTI, f"{s:03d}{a:03d}.mp3")))
+    bekleyen = [a for a in metin if not bitti(a)]
     if not bekleyen: return
     log(f"== {s}. sure: {len(bekleyen)}/{len(metin)} ayet okunacak")
     for grup in pasajlar(bekleyen, metin):
         metinler = [metin[a] for a in grup]
-        notu = okuma_notu(s, metinler)
+        notu = okuma_notu(s, metinler) if NOTLU else ""
         log(f"   {s}:{grup[0]}-{grup[-1]}  not: {notu}")
         pcm = oku(metinler, notu)
         parca = bol(pcm, metinler)
@@ -179,7 +183,7 @@ def sure_isle(s):
 
 if __name__ == "__main__":
     sureler = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if x.strip()] or list(range(1, 115))
-    log(f"Başladı: {len(sureler)} sure, model {MODEL}, ses {SES}")
+    log(f"Başladı: {len(sureler)} sure, model {MODEL}, ses {SES}, {'okuma notlu' if NOTLU else 'notsuz (temel üslup)'}")
     for tur in (1, 2):   # ikinci tur: ilk turda okunamayan ayetler
       i = 0
       while i < len(sureler):
