@@ -406,6 +406,8 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
 .g-kay{display:grid;grid-template-columns:120px 1fr 72px;gap:10px;align-items:center;margin:6px 0}
 .g-kay input[type=range]{width:100%;height:30px}.g-kay output{font-variant-numeric:tabular-nums;text-align:right;color:var(--soluk);font-size:13px}
 @media (max-width:760px){.g-kay{grid-template-columns:96px 1fr 62px;gap:8px}}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -417,7 +419,7 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
   <h1><img src="/static/ikon.svg" alt="" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px;border-radius:6px">Dedplay Kur'ân-ı Kerîm Çalışma</h1>
   <button id="sureDugme" onclick="mSureler(!document.body.classList.contains('m-sureler'))" title="Sure seç">☰ Sureler</button>
   <button onclick="ayetGitAc()" title="Sure ve ayet numarası seçip oraya git (dinlerken ses de oraya atlar)"># Ayete git</button>
-  <input id="ara" placeholder="Ara: Arapça veya Türkçe (örn. القلم, sabır)…">
+  <input id="ara" type="search" name="kuran-ara" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Ara: Arapça veya Türkçe (örn. القلم, sabır)…">
   <label style="font-size:13px;white-space:nowrap"><span class="etiket-yazi">Karşılaştır: </span><select id="mealSec" title="Yalın mealin altında gösterilecek karşılaştırma meali"></select></label>
   <span class="gz-dugmeler gz-bas"><button class="gz-d" data-gz="ar" onclick="gzDegis('ar')" title="Arapça aslını göster/gizle">عربی</button><button class="gz-d" data-gz="tr" onclick="gzDegis('tr')" title="Türkçe meali göster/gizle">Türkçe</button><button class="gz-d" data-gz="osm" onclick="gzDegis('osm')" title="Osmanlıca meali göster/gizle">عثمانلی</button></span>
   <button id="dilDugme" class="eski-gizli" onclick="dilDegistir()"></button><button id="arDugme" class="eski-gizli" onclick="arapcaDegistir()"></button>
@@ -428,7 +430,7 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
   <button onclick="ayarlarAc()" title="Görünüm ve kaynaklar">⚙ Ayarlar</button>
 </header>
 <div class="duzen panel-kapali" id="duzen">
-  <nav id="sureler"><div class="m-kapat" style="display:none"><span>Sureler</span><button onclick="mSureler(false)" aria-label="Kapat">✕</button></div><input id="sureFiltre" placeholder="Sure ara…"><div id="sureListe"></div></nav>
+  <nav id="sureler"><div class="m-kapat" style="display:none"><span>Sureler</span><button onclick="mSureler(false)" aria-label="Kapat">✕</button></div><input id="sureFiltre" type="search" name="sure-ara" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Sure ara…"><div id="sureListe"></div></nav>
   <main id="metin"><div class="bos">Soldan bir sure seçin.</div></main>
   <div class="odak-cik"><button class="btn ikincil" onclick="odakBoy(-10)" title="Yazıyı küçült">A−</button> <button class="btn ikincil" onclick="odakBoy(10)" title="Yazıyı büyüt">A+</button> <button class="btn ikincil" onclick="ayarlarAc('gorunum')" title="Tema, yazı tipi, renk ve sayfa ayarları">Aa</button> <button class="btn ikincil" id="odakAr" onclick="arapcaDegistir()" title="Arapça aslını göster/gizle (A tuşu)">ع Arapça</button> <button class="btn ikincil" id="odakDil" onclick="dilDegistir()" title="Türkçe ⇄ Osmanlıca (O tuşu)">Türkçe ⇄ عثمانلیجه</button> <button class="btn ikincil" id="odakDinle" onclick="dinleAcKapa()" title="Dinle">▶ Dinle</button> <button class="btn ikincil" id="odakEzber" onclick="ezberAcKapa()" title="Ezber">🧠 Ezber</button> <button class="btn ikincil" id="odakCik" onclick="odak(false)" title="Okuma modundan çık (Esc)">✕ Okuma modu</button></div>
   <aside id="panel"></aside>
@@ -979,7 +981,7 @@ async function yalinOneri(b){b.disabled=true;b.textContent="Kök, tefsir ve meal
 async function notlarSekme(){
   const n=await api(`/api/notlar?s=${D.s}&a=${D.a}`);
   ic(`<textarea id="notMetin" placeholder="Bu ${D.a?"ayet":"sure"} hakkında notunuz…"></textarea>
-   <div style="display:flex;gap:6px;margin:6px 0"><input class="tam" id="notEtiket" placeholder="Etiket (örn. lügat, tefsir, soru)"><button class="btn" onclick="notEkle()">Ekle</button></div>
+   <div style="display:flex;gap:6px;margin:6px 0"><input class="tam" id="notEtiket" autocomplete="off" placeholder="Etiket (örn. lügat, tefsir, soru)"><button class="btn" onclick="notEkle()">Ekle</button></div>
    <div id="notListe">${n.map(notKutu).join("")||'<p class="kucuk">Henüz not yok.</p>'}</div>`);
 }
 const notKutu=x=>`<div class="not" id="not${x.id}"><div>${esc(x.metin).replace(/\n/g,"<br>")}</div><div class="alt"><span>${x.etiket?"#"+esc(x.etiket)+" · ":""}${esc((x.guncelleme||x.olusturma||"").slice(0,16))}</span><span><a href="#" onclick="notDuzenle(${x.id});return false">düzenle</a> · <a href="#" onclick="notSil(${x.id});return false">sil</a></span></div></div>`;
@@ -987,19 +989,19 @@ async function notEkle(){const m=$("#notMetin").value.trim();if(!m)return;await 
 async function notSil(id){if(!confirmSil())return;await api("/api/notlar/"+id,{method:"DELETE"});document.getElementById("not"+id)?.remove()}
 function confirmSil(){return true}
 async function notDuzenle(id){const el=document.getElementById("not"+id);const n=(await api(`/api/notlar?s=${D.s}&a=${D.a}`)).find(x=>x.id===id)||(await api("/api/notlar")).find(x=>x.id===id);
-  el.innerHTML=`<textarea>${esc(n.metin)}</textarea><input class="tam" value="${esc(n.etiket)}"><button class="btn">Kaydet</button>`;
+  el.innerHTML=`<textarea>${esc(n.metin)}</textarea><input class="tam" autocomplete="off" value="${esc(n.etiket)}"><button class="btn">Kaydet</button>`;
   el.querySelector("button").onclick=async()=>{const r=await api("/api/notlar/"+id,{method:"PUT",body:JSON.stringify({metin:el.querySelector("textarea").value,etiket:el.querySelector("input").value})});el.outerHTML=notKutu(r)}}
 
 // ---- Modallar ----
 function modalAc(h){$("#modalIcerik").innerHTML=h;$("#modalArka").style.display="flex"}
 function modalKapat(){$("#modalArka").style.display="none"}
 async function notlarAc(q=""){const n=await api("/api/notlar?q="+encodeURIComponent(q));
-  modalAc(`<h2 style="margin-top:0">Notlarım (${n.length})</h2><div style="display:flex;gap:6px"><input class="tam" id="notAra" placeholder="Notlarda ara…" value="${esc(q)}"><a class="btn" href="/api/notlar/disa-aktar" download="kuran-notlarim.md">Dışa aktar (.md)</a></div>
+  modalAc(`<h2 style="margin-top:0">Notlarım (${n.length})</h2><div style="display:flex;gap:6px"><input class="tam" id="notAra" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Notlarda ara…" value="${esc(q)}"><a class="btn" href="/api/notlar/disa-aktar" download="kuran-notlarim.md">Dışa aktar (.md)</a></div>
    ${n.map(x=>`<div class="not" style="cursor:pointer" onclick="modalKapat();sureAc(${x.s},${x.a||"null"});${x.a?"":`setTimeout(()=>ayetSec(${x.s},0),300)`}"><b>${esc(x.sure)} ${x.s}${x.a?":"+x.a:" (genel)"}</b>${x.etiket?' <span class="rozet">#'+esc(x.etiket)+"</span>":""}<div>${esc(x.metin).replace(/\n/g,"<br>")}</div></div>`).join("")}`);
   $("#notAra").onchange=e=>notlarAc(e.target.value);}
 async function kitapAc(){
   modalAc(`<h2 style="margin-top:0">E-Kitap (EPUB)</h2><p>Türkçe meal; dipnotlar numaraya dokununca açılır.</p>
-   <p><input class="tam" id="kSureler" placeholder="Sureler: boş = tüm Kur'an · 68 · ihlas · 78-114 · felak, nas" style="max-width:420px"></p>
+   <p><input class="tam" id="kSureler" autocomplete="off" placeholder="Sureler: boş = tüm Kur'an · 68 · ihlas · 78-114 · felak, nas" style="max-width:420px"></p>
    <p><label><input type="radio" name="kDil" value="tr" checked> Türkçe</label> &nbsp; <label><input type="radio" name="kDil" value="osm"> Osmanlıca </label></p>
    <label><input type="checkbox" id="kArapca"> Arapça aslını da ekle</label><br>
    <p><button class="btn" onclick="kitapIndir()">EPUB indir</button> <span class="kucuk" id="kDurum"></span></p>`)}
