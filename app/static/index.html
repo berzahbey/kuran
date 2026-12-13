@@ -1237,17 +1237,45 @@ if("mediaSession" in navigator){try{   // kilit ekranı ve kulaklık düğmeleri
   const ms=navigator.mediaSession;
   ms.setActionHandler("play",()=>{if(EZ.acik){if(!EZ.caliyor)ezberOynaDur()}else if(DN.acik){if(!DN.caliyor)dinleOynaDur()}else dinleAcKapa()});
   ms.setActionHandler("pause",()=>{if(EZ.acik){EZ.devam=true;ezberDur()}else dinleDur()});
-  ms.setActionHandler("nexttrack",()=>{EZ.acik?ezberAdim(1):dinleAdim(1)});
-  ms.setActionHandler("previoustrack",()=>{EZ.acik?ezberAdim(-1):dinleAdim(-1)});
+  ms.setActionHandler("nexttrack",()=>{EZ.acik?ezParca(1):dinleAdim(1)});
+  ms.setActionHandler("previoustrack",()=>{EZ.acik?ezParca(-1):dinleAdim(-1)});
+  try{ms.setActionHandler("seekto",x=>{if(EZ.acik)ezSar(x.seekTime);else if(SES.duration)SES.currentTime=x.seekTime})}catch(e){}
   try{ms.setActionHandler("stop",()=>{EZ.acik?ezberDur():dinleDur()})}catch(e){}
-  try{ms.setActionHandler("seekbackward",x=>{SES.currentTime=Math.max(0,SES.currentTime-(x.seekOffset||15))});ms.setActionHandler("seekforward",x=>{SES.currentTime=Math.min(SES.duration||1e9,SES.currentTime+(x.seekOffset||15))})}catch(e){}
+  try{ms.setActionHandler("seekbackward",x=>{if(EZ.acik)return ezSar(ezKonum().pos-(x.seekOffset||15));SES.currentTime=Math.max(0,SES.currentTime-(x.seekOffset||15))});ms.setActionHandler("seekforward",x=>{if(EZ.acik)return ezSar(ezKonum().pos+(x.seekOffset||15));SES.currentTime=Math.min(SES.duration||1e9,SES.currentTime+(x.seekOffset||15))})}catch(e){}
 }catch(e){}}
 // Ses dışarıdan durdurulursa (kulaklık çıkarıldı, arama geldi) durum düğmelere yansısın; devam edince aynı yerden sürer
 SES.addEventListener("pause",()=>{if(SES.ended||SES._gecis)return;
   if(DN.caliyor){DN.caliyor=false;$("#calOyna").textContent="▶"}
   if(EZ.caliyor){EZ.caliyor=false;EZ.devam=true;$("#ezOyna").textContent="▶"}oynaDurumu(false)});
+// Kilit ekranı: ayet ayet yönteminde bir bölüm (pekiştirmede bir pekiştirme grubu) tek bir parça gibi görünür;
+// ileri/geri sarma bölümün adımları arasında gezer, ⏭/⏮ sonraki/önceki bölüme geçer
+function ezParcaAdimlari(){return EZ.ayar.yontem==="ayet"?ezBolumAdimlari():[EZ.i]}
+function ezAyetSn(a){const x=(D.sureVeri?.ayetler||[]).find(y=>y.a===a);return (1.5+arUzun(x?.arapca)*0.11)/(ezHiz()||1)}
+function ezAdimSn(y){const tur=y.ayetler.reduce((t,a)=>t+ezAyetSn(a),0)+(+EZ.ayar.ara||0);return {tur,top:tur*y.n}}
+function ezKonum(){const l=ezParcaAdimlari();let pos=0,dur=0;
+  l.forEach(i=>{const y=EZ.adimlar[i],d=ezAdimSn(y);
+    if(i<EZ.i)pos+=d.top;else if(i===EZ.i){pos+=EZ.tekrar*d.tur;for(let j=0;j<EZ.j;j++)pos+=ezAyetSn(y.ayetler[j]);pos+=Math.min((SES.currentTime||0)/(ezHiz()||1),ezAyetSn(y.ayetler[EZ.j]||0))}
+    dur+=d.top});
+  return {pos:Math.min(pos,dur),dur}}
+function ezKonumBildir(){if(!("mediaSession" in navigator)||!navigator.mediaSession.setPositionState)return;
+  try{const k=ezKonum();if(k.dur>0)navigator.mediaSession.setPositionState({duration:k.dur,position:Math.max(0,Math.min(k.pos,k.dur)),playbackRate:1})}catch(e){}}
+function ezSar(t){const l=ezParcaAdimlari();if(!l.length)return;t=Math.max(0,t);const cal=EZ.caliyor||EZ.devam;
+  let hi=l[l.length-1],ht=0,hj=0;
+  for(const i of l){const y=EZ.adimlar[i],d=ezAdimSn(y);if(t<d.top){hi=i;ht=Math.min(y.n-1,Math.floor(t/d.tur));let r=t-ht*d.tur;hj=0;
+      while(hj<y.ayetler.length-1&&r>=ezAyetSn(y.ayetler[hj])){r-=ezAyetSn(y.ayetler[hj]);hj++}break}t-=d.top}
+  ezberDur();EZ.i=hi;EZ.tekrar=ht;EZ.j=hj;EZ.devam=false;EZ.sessiz=false;ezKayit();ezGoster();if(cal)ezberOynaDur();else ezKonumBildir()}
+function ezParca(d){if(EZ.ayar.yontem!=="ayet")return ezberAdim(d);
+  const x=EZ.adimlar[Math.min(EZ.i,EZ.adimlar.length-1)];if(!x)return;const l=ezBolumAdimlari();
+  let hedef;if(d<0&&ezKonum().pos>4)hedef=l[0];   // önce bölümün başına, ikinci basışta önceki bölüme
+  else{const g=x.gi+d;hedef=EZ.adimlar.findIndex(y=>y.gi===g)}
+  if(hedef<0){if(d>0&&EZ.s<114){ezberDur();sureAc(EZ.s+1)}return}
+  const cal=EZ.caliyor||EZ.devam;ezberDur();EZ.i=hedef;EZ.tekrar=0;EZ.j=0;EZ.devam=false;EZ.sessiz=false;ezKayit();ezGoster();if(cal)ezberOynaDur()}
 function ezMedya(a){if(!("mediaSession" in navigator))return;const x=EZ.adimlar[EZ.i],k=DN.kariler.find(z=>z.id===DN.kari);
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:`Ezber · ${sureAdKisa(EZ.s)} ${EZ.s}:${a}`,artist:`${x.tur==="sayfa"?"Pekiştirme":x.tur==="tum"?"Tüm sure":x.tur==="birlesik"?"Birlikte":"Grup "+(x.gi+1)} · tekrar ${EZ.tekrar+1}/${x.n}`,album:k?k.ad:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
+  const ay=EZ.ayar.yontem==="ayet",r=x.tur==="pek"?x.ayetler:ay?x.blok:x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;
+  const baslik=ay?`${sureAdKisa(EZ.s)} · Ayet ${ar}`:`Ezber · ${sureAdKisa(EZ.s)} ${EZ.s}:${a}`;
+  const alt=x.tur==="pek"?`Pekiştirme · ayet ${a} · tekrar ${EZ.tekrar+1}/${x.n}`:ay?`${x.tur==="yeni"?"ayet "+a:"birlikte "+x.ayetler[0]+"–"+x.ayetler.at(-1)} · tekrar ${EZ.tekrar+1}/${x.n}`:`${x.tur==="sayfa"?"Pekiştirme":x.tur==="tum"?"Tüm sure":x.tur==="birlesik"?"Birlikte":"Grup "+(x.gi+1)} · tekrar ${EZ.tekrar+1}/${x.n}`;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:baslik,artist:alt,album:k?k.ad:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}
+  ezKonumBildir()}
 // Dinlerken bir ayete dokununca okuma oradan sürer
 // Dinleme açıkken bir ayete dokununca dinleme o ayetten başlar ya da oraya atlar (duraklatılmışsa da), sonra sırayla devam eder
 function ayetTik(s,a){if(DN.acik&&!EZ.acik&&a>0&&(s!==DN.s||a!==DN.a||!DN.caliyor))dinleOynat(s,a);return ayetSec(s,a)}
