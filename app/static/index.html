@@ -408,6 +408,10 @@ main .ayet .yalin.osm,.panel-meal .osm,.osm-b{line-height:var(--osm-satir,2.15)!
 @media (max-width:760px){.g-kay{grid-template-columns:96px 1fr 62px;gap:8px}}
 input[type=search]{-webkit-appearance:none;appearance:none}
 input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+#aramaDon{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:30;display:flex;align-items:center;background:var(--vurgu);color:#fff;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw}
+#aramaDon button{background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:9px 6px 9px 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aramaDon button span{opacity:.85;font-weight:normal}
+#aramaDon button.x{padding:9px 14px 9px 8px;font-size:18px;line-height:1;border-left:1px solid rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -472,6 +476,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
   </div>
 </div>
 <div class="modal-arka" id="modalArka" onclick="if(event.target===this)modalKapat()"><div class="modal"><button class="kapat" onclick="modalKapat()">×</button><div id="modalIcerik"></div></div></div>
+<div id="aramaDon" style="display:none"><button onclick="aramayaDon()">‹ <b></b> <span></span></button><button class="x" onclick="this.parentNode.style.display='none'" aria-label="Kapat">×</button></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -1050,16 +1055,22 @@ function aramaBaslat(){const q=$("#ara").value.trim();if(!q)return;
   aramaGoster(q)}
 $("#ara").onkeydown=e=>{if(e.key==="Enter"||e.keyCode===13){e.preventDefault();aramaBaslat()}};
 $("#ara").addEventListener("search",aramaBaslat);
-async function aramaGoster(q){
+async function aramaGoster(q){$("#aramaDon").style.display="none";
   modalAc(`<div class="yukleniyor">${t("Aranıyor…")}</div>`);let r;try{r=await api(`/api/ara?q=${encodeURIComponent(q)}&meal=${D.meal||""}&ana=${anaMeal()}`)}catch(e){modalAc(`<p>${esc(e.message)}</p>`);return}
+  _arama={q,r,y:0};
   const gr={};r.forEach(x=>(gr[x.s]=gr[x.s]||[]).push(x));const sureler=Object.keys(gr).map(Number).sort((a,b)=>a-b);
   const par=x=>x.parcalar.map(([t,m])=>m?`<mark>${esc(t)}</mark>`:esc(t)).join("");
   modalAc(`<h2 style="margin-top:0">“${esc(q)}”</h2><p class="kucuk">${r.length} ${t("ayet")} · ${sureler.length} ${t("sure")}${r.length>=1000?" (ilk 1000 sonuç)":""}</p>
    ${r.length?`<div class="cipler">${sureler.map(s=>`<a href="#ara-${s}" class="cip" onclick="document.getElementById('ara-${s}').scrollIntoView();return false">${esc(sureAdKisa(s))} (${gr[s].length})</a>`).join("")}</div>`:`<p>${t("Sonuç bulunamadı.")}</p>`}
    ${sureler.map(s=>`<div class="ara-sure" id="ara-${s}"><div class="ara-baslik"><b>${s}. ${esc(sureAd(s))}${UI==="Turkish"?" Sûresi":""}</b> <span class="kucuk">${gr[s].length} ${t("ayet")}</span>
-     <a href="#" onclick="modalKapat();sureAc(${s});return false">${t("Surenin tamamı ›")}</a></div>
-     ${gr[s].map(x=>`<div class="oge ara-ayet" onclick="modalKapat();sureAc(${x.s},${x.a})"><span class="kucuk">${x.s}:${x.a}${x.kaynak!=="ana"?" · "+esc(x.kaynak):""}</span>
-       <div class="${AR.test(x.metin)?"rtl ara-ar":""}">${par(x)}</div></div>`).join("")}</div>`).join("")}`)}
+     <a href="#" onclick="aramadanGit(${s});return false">${t("Surenin tamamı ›")}</a></div>
+     ${gr[s].map(x=>`<div class="oge ara-ayet" onclick="aramadanGit(${x.s},${x.a})"><span class="kucuk">${x.s}:${x.a}${x.kaynak!=="ana"?" · "+esc(x.kaynak):""}</span>
+       <div class="${AR.test(x.metin)?"rtl ara-ar":""}">${par(x)}</div></div>`).join("")}</div>`).join("")}`);_arama.html=$("#modalIcerik").innerHTML}
+// Arama sonucundan ayete gidince "‹ Arama sonuçları" düğmesi çıkar; sonuçlara aynı kaydırma yerinde dönülür
+let _arama=null;
+function aramadanGit(s,a){if(_arama)_arama.y=$(".modal").scrollTop;modalKapat();sureAc(s,a);
+  const b=$("#aramaDon");b.querySelector("b").textContent=t("Arama sonuçları");b.querySelector("span").textContent="“"+_arama.q+"”";b.style.display="flex"}
+function aramayaDon(){if(!_arama)return;$("#aramaDon").style.display="none";modalAc(_arama.html);$(".modal").scrollTop=_arama.y}
 document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
   if(e.key==="Escape")modalKapat(); if(D.a&&e.key==="ArrowDown"){e.preventDefault();ayetSec(D.s,Math.min(D.sureler[D.s-1].ayet,D.a+1));document.getElementById("ay"+D.a)?.scrollIntoView({block:"center"})}
   if(D.a&&e.key==="ArrowUp"){e.preventDefault();ayetSec(D.s,Math.max(1,D.a-1));document.getElementById("ay"+D.a)?.scrollIntoView({block:"center"})}});
