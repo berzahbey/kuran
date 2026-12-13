@@ -1,6 +1,6 @@
 """Dedplay Kur'an Çalışma — API sunucusu."""
 import concurrent.futures as cf, json, os, re, subprocess, sys, threading, urllib.request, urllib.parse
-from fastapi import FastAPI, HTTPException, Body
+from fastapi import FastAPI, HTTPException, Body, Request
 from fastapi.responses import FileResponse, Response, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 sys.path.insert(0, os.path.dirname(__file__))
@@ -667,6 +667,37 @@ def toplu_baslat(d: dict = Body(default={})):
     if not yz.hazir(): raise HTTPException(400, "Yapay zekâ tanımlı değil (YZ_ANAHTAR).")
     if not _toplu["calisiyor"]: threading.Thread(target=_toplu_dongu, daemon=True).start()
     return toplu_durum()
+
+# --- dış görüş işçisi (araclar/gorus): kaynak paketi alır, kendi yapay zekâsıyla analiz eder, sonucu kaydeder ---
+_ISCI_YOL = os.path.join(os.path.dirname(os.path.abspath(V.DB_YOL)), ".isci-anahtar")   # işçi bu dosyayı /veri'den okur
+try: _ISCI = open(_ISCI_YOL).read().strip()
+except OSError:
+    import secrets; _ISCI = secrets.token_hex(24)
+    try: open(_ISCI_YOL, "w").write(_ISCI)
+    except OSError: pass
+def _yerel(istek: Request):
+    if istek.headers.get("x-isci") == _ISCI or (istek.client.host if istek.client else "") in ("127.0.0.1", "::1"): return
+    raise HTTPException(403, "yalnız sunucudaki işçiler için")
+
+@app.get("/api/analiz/eksik")
+def analiz_eksik(istek: Request):
+    _yerel(istek)
+    var = {(r["s"], r["a"]) for r in satirlar("SELECT s, a FROM analiz WHERE tur='gorus_json'")}
+    return [f"{s}:{a}" for s in range(1, 115) for a in range(1, V.AYET_SAYILARI[s - 1] + 1) if (s, a) not in var]
+
+@app.get("/api/ayet/{s}/{a}/kaynak")
+def analiz_kaynak(s: int, a: int, istek: Request):
+    _yerel(istek)
+    return {"sistem": GORUS_SISTEM, "mesaj": kaynak_paketi(s, a) + GORUS_GOREV}
+
+@app.post("/api/ayet/{s}/{a}/analiz-kaydet")
+def analiz_kaydet(s: int, a: int, istek: Request, d: dict = Body(...)):
+    _yerel(istek)
+    if not isinstance(d.get("onem"), (int, float, str)) or not isinstance(d.get("kelimeler", []), list) or not isinstance(d.get("ayet", []), list):
+        raise HTTPException(422, "beklenen JSON biçimi değil")
+    with V._kilit:
+        c.execute("INSERT OR REPLACE INTO analiz(s,a,tur,metin) VALUES(?,?,?,?)", (s, a, "gorus_json", json.dumps(d, ensure_ascii=False))); c.commit()
+    return {"ok": True}
 
 @app.post("/api/ayet/{s}/{a}/yalin-oneri")
 def yalin_oneri(s: int, a: int):
