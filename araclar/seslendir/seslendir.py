@@ -121,12 +121,21 @@ def bol(pcm, metinler):
         sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, iyi_mi(metinler[i], oran, fark))
     return sonuc
 
+def onemli(fark):
+    """Yalnız yazım farkı olanları at: Whisper "Allah'ın"ı "Allah ın" diye ayırıyor (boşluklar atılınca aynı)."""
+    k = []
+    for f in fark:
+        g = re.findall(r"«([^»]*)»", f)
+        if len(g) == 2 and g[0].replace(" ", "") == g[1].replace(" ", ""): continue
+        k.append(f)
+    return k
+
 def iyi_mi(metin, oran, fark):
     """Kabul: benzerlik eşiğin üstünde ya da kısa ayette en çok bir kelime farkı (Whisper özel adları farklı yazabiliyor)."""
-    if oran >= ESIK: return True
+    if oran >= ESIK or not onemli(fark): return True
     n = len(sade(metin))
     yanlis = 0
-    for f in fark:   # "replace: «beklenen» → «duyulan»": farklı kelime sayısı (iki taraftan büyüğü)
+    for f in onemli(fark):   # "replace: «beklenen» → «duyulan»": farklı kelime sayısı (iki taraftan büyüğü)
         g = re.findall(r"«([^»]*)»", f)
         yanlis += max([len(x.split()) for x in g] + [1])
     return yanlis <= max(1, round(n * 0.08))
@@ -182,6 +191,10 @@ def sure_isle(s):
     log(f"   {s}. sure: {t.count('tamam')} tamam, {t.count('şüpheli')} şüpheli, {len(metin) - t.count('tamam') - t.count('şüpheli')} eksik")
 
 if __name__ == "__main__":
+    # önceki sürümde yalnız yazım farkı yüzünden "şüpheli" sayılanları düzelt
+    for k, v in durum.items():
+        if v.get("durum") == "şüpheli" and v.get("fark") is not None and not onemli(v["fark"]): v["durum"] = "tamam"
+    kaydet()
     sureler = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if x.strip()] or list(range(1, 115))
     log(f"Başladı: {len(sureler)} sure, model {MODEL}, ses {SES}, {'okuma notlu' if NOTLU else 'notsuz (temel üslup)'}")
     for tur in (1, 2):   # ikinci tur: ilk turda okunamayan ayetler
