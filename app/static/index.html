@@ -478,6 +478,7 @@ main .ayet .yalin.osm .sade-no{display:block}
     <button onclick="ezberAyarAc()" title="Grup uzunluğu, tekrar sayıları, başlangıç ayeti">⚙</button>
     <button onclick="ezberAcKapa()" title="Ezberden çık">✕</button>
     <select id="ezKari" title="Kâri" onchange="DN.kari=this.value;dinleKaydet();$('#calKari').value=this.value"></select>
+    <button id="ezPek" onclick="ezPekDegis()" title="Ezber ⇄ Pekiştirme (pekiştirmede yalnız pekiştirmeler okunur)" style="display:none">🔁 Pekiştirme</button>
     <button id="ezListe" onclick="ezberListe()" title="Adım listesi: istediğin gruptan başla">☰ Liste</button>
     <button id="ezGizle" onclick="ezberGizle()" title="Okunan grubun Arapçasını bulanıklaştır (kendini dene). Ayete dokununca görünür.">👁 Metni gizle</button>
   </div>
@@ -1248,7 +1249,7 @@ function ayetTik(s,a){if(DN.acik&&!EZ.acik&&a>0&&(s!==DN.s||a!==DN.a||!DN.caliyo
 document.addEventListener("keydown",e=>{if(!DN.acik||e.code!=="Space"||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();dinleOynaDur()});
 
 // ---------------- Ezber: ayet gruplarını tekrar ederek Arapça ezber ----------------
-const EZ_VARS={yontem:"sayfa",gruplama:"uzunluk",uzunluk:"orta",enCok:5,yeni:10,birlesik:10,kapsam:"hepsi",sonTum:0,ara:0.6};
+const EZ_VARS={yontem:"sayfa",gruplama:"uzunluk",uzunluk:"orta",enCok:5,yeni:10,birlesik:10,kapsam:"hepsi",sonTum:0,ara:0.6,bolum:"ezber",pekBlok:2,pekTekrar:10};
 let SAYFALAR=null;fetch("/static/sayfalar.json").then(r=>r.json()).then(d=>SAYFALAR=d).catch(()=>{});
 function sureSayfalari(s,son){if(!SAYFALAR)return [];return SAYFALAR.filter(x=>x[1]<=s&&x[3]>=s).map(x=>({sayfa:x[0],bas:x[1]<s?1:x[2],son:x[3]>s?son:x[4]}))}
 const EZ=(()=>{let a={};try{a=JSON.parse(localStorage.getItem("ezber_ayar")||"{}")}catch(e){}
@@ -1258,8 +1259,8 @@ function arUzun(t){return (t||"").replace(/[ً-ٰٟۖ-ۭـ\s]/g,"").length}
 function ezberGruplar(ayetler,bas){
   // sayfa yönteminde gruplar Mushaf sayfa sınırını aşmaz: her sayfa kendi içinde gruplanır
   const l=ayetler.filter(x=>x.a>=bas);if(!l.length)return [];
-  if(EZ.ayar.yontem==="ayet")return l.map(x=>[x.a]);   // ayet ayet: her ayet kendi başına
   let parcalar=[l];
+  if(EZ.ayar.yontem==="ayet")return grupUzunluk(l);   // ayet ayet: önce bölümlere ayrılır (kısa ayetlerde 5–6, uzunlarda daha az ayet)
   if(EZ.ayar.yontem==="sayfa"){const sy=sureSayfalari(D.s,ayetler[ayetler.length-1].a);
     if(sy.length)parcalar=sy.map(x=>l.filter(y=>y.a>=x.bas&&y.a<=x.son)).filter(x=>x.length)}
   return parcalar.flatMap(p=>EZ.ayar.gruplama==="sabit"?grupSabit(p):grupUzunluk(p))}
@@ -1267,7 +1268,7 @@ function grupSabit(p){const n=+EZ.ayar.enCok,l=p.map(x=>x.a),g=[];for(let i=0;i<
   if(g.length>1&&g[g.length-1].length<=Math.floor(n/2))g[g.length-2].push(...g.pop());return g}
 function grupUzunluk(p){
   // toplam uzunluğu hedefe yakın, eşit büyüklükte gruplar: grup sayısı = toplam/hedef, sonra ayetler sırayla paylaştırılır
-  const hedef=EZ_HEDEF[EZ.ayar.uzunluk]||140,enCok=+EZ.ayar.enCok,uz=p.map(x=>arUzun(x.arapca)),top=uz.reduce((a,b)=>a+b,0);
+  const hedef=EZ_HEDEF[EZ.ayar.uzunluk]||140,enCok=EZ.ayar.yontem==="ayet"?6:+EZ.ayar.enCok,uz=p.map(x=>arUzun(x.arapca)),top=uz.reduce((a,b)=>a+b,0);
   let n=Math.min(p.length,Math.max(1,Math.round(top/hedef),Math.ceil(p.length/enCok)));
   for(;;){const g=[];let k=[],u=0,kalan=top,kalanG=n;
     p.forEach((x,i)=>{const pay=kalan/kalanG;k.push(x.a);u+=uz[i];
@@ -1275,8 +1276,18 @@ function grupUzunluk(p){
       if(kalanG>1&&kalanAyet>=kalanG-1&&(u>=pay*0.85||k.length>=enCok||kalanAyet===kalanG-1)){g.push(k);kalan-=u;kalanG--;k=[];u=0}});
     if(k.length)g.push(k);
     if(n>=p.length||g.every(x=>x.length<=enCok))return g;n++}}
+function ezPekGruplar(n,k){   // bölümleri 2'şer ya da 3'er birleştirir; tek bölüm artmasın
+  const r=[];for(let i=0;i<n;i+=k)r.push([...Array(Math.min(k,n-i)).keys()].map(j=>i+j));
+  if(r.length>1&&r[r.length-1].length===1){if(k===2)r[r.length-2].push(...r.pop());else{const a=r.pop(),b=r.pop();r.push(b.slice(0,2),[b[2],...a])}}
+  return r}
 function ezberPlan(ayetler,bas){
   const g=ezberGruplar(ayetler,bas),A=EZ.ayar,adim=[];
+  if(A.yontem==="ayet"){   // bölüm içinde: 1, 2, 1–2, 3, 1–3 … ; pekiştirme ayrı: 2–3 bölüm baştan sona, tekrarsız, n kez
+    if(A.bolum==="pekistirme"){const pg=ezPekGruplar(g.length,+A.pekBlok||2);
+      pg.forEach((bl,i)=>adim.push({tur:"pek",gi:i,np:pg.length,bloklar:bl,ayetler:bl.flatMap(b=>g[b]),n:+A.pekTekrar||10}));return {g,adim}}
+    g.forEach((k,bi)=>k.forEach((a,j)=>{adim.push({tur:"yeni",gi:bi,blok:k,ayetler:[a],n:+A.yeni});
+      if(j>0&&+A.birlesik>0)adim.push({tur:"birlesik",gi:bi,blok:k,ayetler:k.slice(0,j+1),n:+A.birlesik})}));
+    return {g,adim}}
   if(A.yontem==="sayfa"){
     const son=ayetler[ayetler.length-1].a,sy=sureSayfalari(D.s,son).map(x=>({...x,bas:Math.max(x.bas,bas)})).filter(x=>x.son>=bas);let pi=0;
     g.forEach((k,i)=>{adim.push({tur:"yeni",gi:i,ayetler:k,n:+A.yeni});
@@ -1290,7 +1301,8 @@ function ezberPlan(ayetler,bas){
       adim.push({tur:"birlesik",gi:i,ilk,ayetler:g.slice(ilk,i+1).flat(),n:+A.birlesik})}});
   if(A.kapsam!=="hepsi"&&g.length>+A.kapsam&&+A.birlesik>0)adim.push({tur:"tum",gi:g.length-1,ayetler:g.flat(),n:Math.min(3,+A.birlesik)});
   return {g,adim}}
-function ezKayit(){try{localStorage.setItem("ezber_son",EZ.s)}catch(e){}try{localStorage.setItem("ezber_"+EZ.s,JSON.stringify({bas:EZ.bas,i:EZ.i,ayar:EZ.ayar}))}catch(e){}}
+function ezAnahtar(s){return "ezber_"+s+(EZ.ayar.yontem==="ayet"&&EZ.ayar.bolum==="pekistirme"?"_pek":"")}
+function ezKayit(){try{localStorage.setItem("ezber_son",EZ.s)}catch(e){}try{localStorage.setItem(ezAnahtar(EZ.s),JSON.stringify({bas:EZ.bas,i:EZ.i,ayar:EZ.ayar}))}catch(e){}}
 async function ezberAcKapa(){
   if(EZ.acik){ezberDur();EZ.acik=false;document.body.classList.remove("ezber","ezber-gizli");ezTemizle();$("#ezberDugme").classList.remove("acik");$("#odakEzber")?.classList.remove("acik");return}
   if(DN.acik)dinleAcKapa();
@@ -1300,7 +1312,8 @@ async function ezberAcKapa(){
   let son=null;try{son=+localStorage.getItem("ezber_son")||null}catch(e){}
   if(!D.s)await sureAc(son||1);else ezberHazirla(D.s,null)}
 function ezberHazirla(s,bas){
-  let k=null;try{k=JSON.parse(localStorage.getItem("ezber_"+s)||"null")}catch(e){}
+  let k=null;try{k=JSON.parse(localStorage.getItem(ezAnahtar(s))||"null")}catch(e){}
+  const pb=$("#ezPek");if(pb){pb.style.display=EZ.ayar.yontem==="ayet"?"":"none";pb.classList.toggle("acik",EZ.ayar.bolum==="pekistirme")}
   EZ.s=s;EZ.bas=bas||(k&&k.bas)||1;
   const plan=ezberPlan(D.sureVeri.ayetler,EZ.bas);EZ.g=plan.g;EZ.adimlar=plan.adim;
   EZ.i=(!bas&&k&&k.bas===EZ.bas&&JSON.stringify(k.ayar)===JSON.stringify(EZ.ayar))?Math.min(k.i,EZ.adimlar.length-1):0;
@@ -1314,7 +1327,8 @@ function ezGoster(){
   if(el){el.classList.add("okunuyor");gorunurYap(el)}
   const ar=x.ayetler,aralik=ar.length>1?`${ar[0]}–${ar[ar.length-1]}`:ar[0];
   const ay=EZ.ayar.yontem==="ayet";
-  const tur=x.tur==="yeni"?(ay?`Yeni ayet ${x.gi+1}/${EZ.g.length}`:`Yeni grup ${x.gi+1}/${EZ.g.length}`):x.tur==="tum"?"Tüm sure":x.tur==="sayfa"?`Pekiştirme: sayfa ${x.sayfa}`:(ay?"Birlikte":`Birlikte: grup ${x.ilk+1}–${x.gi+1}`);
+  const bad=b=>b.length>1?`${b[0]}–${b[b.length-1]}`:b[0];
+  const tur=x.tur==="pek"?`Pekiştirme ${x.gi+1}/${x.np}`:ay?`Bölüm ${bad(x.blok)} (${x.gi+1}/${EZ.g.length}) · ${x.tur==="yeni"?"yeni ayet":"birlikte"}`:x.tur==="yeni"?`Yeni grup ${x.gi+1}/${EZ.g.length}`:x.tur==="tum"?"Tüm sure":x.tur==="sayfa"?`Pekiştirme: sayfa ${x.sayfa}`:(ay?"Birlikte":`Birlikte: grup ${x.ilk+1}–${x.gi+1}`);
   $("#ezDurum").innerHTML=`<b>${esc(sureAdKisa(EZ.s))}</b> · ${tur} · ayet <b>${aralik}</b> · tekrar <b>${EZ.tekrar+1}/${x.n}</b>`;
   $("#ezIlerleme").style.width=Math.round(EZ.i/EZ.adimlar.length*100)+"%"}
 async function ezCal(){EZ.devam=true;
@@ -1352,7 +1366,8 @@ function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
   modalAc(`<h3 style="margin-top:0">Ezber ayarları · ${esc(sureAdKisa(D.s))}</h3><div class="ez-form">
   <label>Okuma hızı <select id="ezHiz" onchange="ezHizAyarla(+this.value)"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
   <label>Başlangıç ayeti <input id="ezBas" type="number" min="1" max="${ays}" value="${EZ.s===D.s?EZ.bas:1}" style="width:70px"></label>
-  <label>Yöntem <select id="ezYon"><option value="sayfa">Gruplar + Mushaf sayfası pekiştirme</option><option value="birikimli">Gruplar + önceki gruplarla birlikte</option><option value="ayet">Ayet ayet (1, 2, 1–2, 3, 1–3 …)</option></select></label>
+  <label>Yöntem <select id="ezYon"><option value="sayfa">Gruplar + Mushaf sayfası pekiştirme</option><option value="birikimli">Gruplar + önceki gruplarla birlikte</option><option value="ayet">Ayet ayet, bölüm bölüm (1, 2, 1–2, 3, 1–3 … 1–5)</option></select></label>
+  <label id="ezBolE">Çalışma <select id="ezBol"><option value="ezber">Ezber (bölüm bölüm)</option><option value="pekistirme">Pekiştirme (yalnız pekiştirmeler)</option></select></label>
   <label>Gruplama <select id="ezGrp"><option value="sabit">Sabit sayıda ayet</option><option value="uzunluk">Ayet uzunluğuna göre</option></select></label>
   <label>Grup uzunluğu <select id="ezUz"><option value="kisa">Kısa (az ayet)</option><option value="orta">Orta</option><option value="uzun">Uzun (çok ayet)</option></select></label>
   <label id="ezCokE">Bir grupta en çok ayet <select id="ezCok">${ezSec([2,3,4,5,6,7],A.enCok)}</select></label>
@@ -1360,24 +1375,31 @@ function ezberAyarAc(){const A=EZ.ayar,ays=D.sureVeri?.ayetler.length||1;
   <label><span id="ezBirE">Sonra birlikte kaç kez</span> <select id="ezBir">${ezSec([0,3,5,7,10],A.birlesik,n=>n||"yok")}</select></label>
   <label id="ezKapE">Birlikte tekrarda <select id="ezKap"><option value="hepsi">o ana kadarki tüm gruplar</option><option value="2">son 2 grup</option><option value="3">son 3 grup</option><option value="5">son 5 grup</option></select></label>
   <label id="ezSonE">Sonunda tüm sure kaç kez <select id="ezSon">${ezSec([0,1,2,3,5],A.sonTum,n=>n||"yok")}</select></label>
+  <label id="ezPbE">Pekiştirme kaç bölümü kapsasın <select id="ezPb"><option value="2">2 bölüm</option><option value="3">3 bölüm</option></select></label>
+  <label id="ezPtE">Pekiştirme kaç kez <select id="ezPt">${ezSec([3,5,7,10,15,20],A.pekTekrar||10)}</select></label>
   <label>Tekrarlar arası bekleme <select id="ezAra">${ezSec([0.3,0.6,1,2,3],A.ara,n=>n+" sn")}</select></label>
   </div><p class="kucuk" id="ezOnizle"></p><button class="btn" onclick="ezberAyarKaydet()">Uygula ve baştan başla</button>`);
-  $("#ezHiz").value=String(ezHiz());$("#ezYon").value=A.yontem;$("#ezGrp").value=A.gruplama;$("#ezUz").value=A.uzunluk;$("#ezCok").value=A.enCok;$("#ezYeni").value=A.yeni;$("#ezBir").value=A.birlesik;$("#ezKap").value=A.kapsam;$("#ezAra").value=A.ara;
+  $("#ezHiz").value=String(ezHiz());$("#ezYon").value=A.yontem;$("#ezGrp").value=A.gruplama;$("#ezUz").value=A.uzunluk;$("#ezCok").value=A.enCok;$("#ezYeni").value=A.yeni;$("#ezBir").value=A.birlesik;$("#ezKap").value=A.kapsam;$("#ezAra").value=A.ara;$("#ezBol").value=A.bolum||"ezber";$("#ezPb").value=String(A.pekBlok||2);
   const on=()=>{const sy=$("#ezYon").value==="sayfa",ay=$("#ezYon").value==="ayet",sb=$("#ezGrp").value==="sabit";
-    $("#ezGrp").closest("label").style.display=ay?"none":"";$("#ezCokE").style.display=ay?"none":"";
-    $("#ezUz").closest("label").style.display=sb||ay?"none":"";$("#ezCokE").firstChild.textContent=sb?"Her grupta ayet ":"Bir grupta en çok ayet ";
-    $("#ezBirE").textContent=sy?"Sayfa pekiştirmesi kaç kez":"Sonra birlikte kaç kez";$("#ezKapE").style.display=sy?"none":"";$("#ezSonE").style.display=sy?"":"none";
+    const pek=ay&&$("#ezBol").value==="pekistirme";
+    $("#ezGrp").closest("label").style.display=ay?"none":"";$("#ezBolE").style.display=ay?"":"none";$("#ezCokE").style.display=ay?"none":"";$("#ezPbE").style.display=ay?"":"none";$("#ezPtE").style.display=ay?"":"none";
+    $("#ezUz").closest("label").style.display=sb&&!ay?"none":"";$("#ezCokE").firstChild.textContent=ay?"Bir bölümde en çok ayet ":sb?"Her grupta ayet ":"Bir grupta en çok ayet ";
+    $("#ezUz").closest("label").firstChild.textContent=ay?"Bölüm uzunluğu ":"Grup uzunluğu ";
+    $("#ezYeni").closest("label").style.display=pek?"none":"";$("#ezBir").closest("label").style.display=pek?"none":"";
+    $("#ezBirE").textContent=sy?"Sayfa pekiştirmesi kaç kez":"Sonra birlikte kaç kez";$("#ezKapE").style.display=sy||ay?"none":"";$("#ezSonE").style.display=sy?"":"none";
     $("#ezYeni").closest("label").firstChild.textContent=ay?"Yeni ayeti kaç kez tekrarla ":"Yeni grubu kaç kez tekrarla ";
     [...$("#ezKap").options].forEach(o=>o.textContent=o.value==="hepsi"?(ay?"baştan o ayete kadar hepsi":"o ana kadarki tüm gruplar"):(ay?`son ${o.value} ayet`:`son ${o.value} grup`));
-    const eski=EZ.ayar;EZ.ayar=ezFormOku();const p=ezberPlan(D.sureVeri.ayetler,+$("#ezBas").value||1);EZ.ayar=eski;const pk=p.adim.filter(x=>x.tur==="sayfa").map(x=>x.ayetler[0]+"–"+x.ayetler.at(-1));
+    const eski=EZ.ayar;EZ.ayar=ezFormOku();const p=ezberPlan(D.sureVeri.ayetler,+$("#ezBas").value||1);EZ.ayar=eski;const pk=p.adim.filter(x=>x.tur==="sayfa"||x.tur==="pek").map(x=>x.ayetler[0]+"–"+x.ayetler.at(-1));
     const uz={};D.sureVeri.ayetler.forEach(x=>uz[x.a]=arUzun(x.arapca));let say=0,sure=0;
     p.adim.forEach(x=>x.ayetler.forEach(a=>{say+=x.n;sure+=x.n*(1.5+uz[a]*0.11)}));   // kabaca: harf başına ~0,11 sn
     const dk=Math.round(sure/60),sa=dk>=60?`${Math.floor(dk/60)} sa ${dk%60} dk`:`${dk} dk`;
     const gl=p.g.map(k=>k.length>1?k[0]+"–"+k[k.length-1]:k[0]);
-    $("#ezOnizle").innerHTML=`<b>${p.g.length} ${$("#ezYon").value==="ayet"?"ayet":"grup"}:</b> ${gl.length>40?gl.slice(0,40).join(" · ")+" …":gl.join(" · ")}<br>${pk.length?`<b>Pekiştirme:</b> ${pk.join(" · ")}<br>`:""}${p.adim.length} adım · ${say} ayet okunuşu · yaklaşık <b>${sa}</b>${dk>300?' <span style="color:var(--uyari)">— uzun sure: "son 3 grup" seçmek ya da başlangıç ayetini ilerletip parça parça çalışmak iyi olur</span>':""}`};
+    $("#ezOnizle").innerHTML=`<b>${p.g.length} ${$("#ezYon").value==="ayet"?"bölüm":"grup"}:</b> ${gl.length>40?gl.slice(0,40).join(" · ")+" …":gl.join(" · ")}<br>${pk.length?`<b>Pekiştirme:</b> ${pk.join(" · ")}<br>`:""}${p.adim.length} adım · ${say} ayet okunuşu · yaklaşık <b>${sa}</b>${dk>300?' <span style="color:var(--uyari)">— uzun sure: "son 3 grup" seçmek ya da başlangıç ayetini ilerletip parça parça çalışmak iyi olur</span>':""}`};
   document.querySelectorAll(".ez-form select:not(#ezHiz),.ez-form input").forEach(e=>e.onchange=on);on()}
 function ezSec(l,v,f=n=>n){if(!l.includes(+v))l=[...l,+v].sort((a,b)=>a-b);return l.map(n=>`<option value="${n}" ${+v===n?"selected":""}>${f(n)}</option>`).join("")}
-function ezFormOku(){return {yontem:$("#ezYon").value,gruplama:$("#ezGrp").value,sonTum:+$("#ezSon").value,uzunluk:$("#ezUz").value,enCok:+$("#ezCok").value,yeni:+$("#ezYeni").value,birlesik:+$("#ezBir").value,kapsam:$("#ezKap").value,ara:+$("#ezAra").value}}
+function ezFormOku(){return {yontem:$("#ezYon").value,gruplama:$("#ezGrp").value,sonTum:+$("#ezSon").value,uzunluk:$("#ezUz").value,enCok:+$("#ezCok").value,yeni:+$("#ezYeni").value,birlesik:+$("#ezBir").value,kapsam:$("#ezKap").value,ara:+$("#ezAra").value,bolum:$("#ezBol").value,pekBlok:+$("#ezPb").value,pekTekrar:+$("#ezPt").value}}
+function ezPekDegis(){ezberDur();EZ.ayar.bolum=EZ.ayar.bolum==="pekistirme"?"ezber":"pekistirme";try{localStorage.setItem("ezber_ayar",JSON.stringify(EZ.ayar))}catch(e){}
+  ezberHazirla(D.s,null);bildir(EZ.ayar.bolum==="pekistirme"?"Pekiştirme: yalnız pekiştirmeler":"Ezber: bölüm bölüm")}
 function ezberAyarKaydet(){ezberDur();EZ.ayar=ezFormOku();try{localStorage.setItem("ezber_ayar",JSON.stringify(EZ.ayar))}catch(e){}
   const bas=Math.max(1,+$("#ezBas").value||1);modalKapat();ezberHazirla(D.s,bas);EZ.i=0;ezKayit();ezGoster()}
 // Ezberde ayete dokununca: gizliyse göster; sure değişince plan yenilenir
@@ -1505,7 +1527,9 @@ SES.addEventListener("timeupdate",()=>{if(DN.faz!=="ad"||!DN.caliyor)return;
 
 // Ezber adım listesi: istenen adımdan başla
 function ezAdimAdi(x){const ay=EZ.ayar.yontem==="ayet",r=x.ayetler,ar=r.length>1?`${r[0]}–${r[r.length-1]}`:`${r[0]}`;
-  if(x.tur==="yeni")return [ay?`Ayet ${ar}`:`Grup ${x.gi+1}`,ay?"yeni ayet":`ayet ${ar}`];
+  if(x.tur==="pek")return [`Pekiştirme ${x.gi+1}`,`ayet ${ar} · baştan sona`];
+  if(ay){const b=x.blok,bn=b.length>1?`${b[0]}–${b[b.length-1]}`:`${b[0]}`;return [x.tur==="yeni"?`Ayet ${ar}`:`Birlikte ${ar}`,`bölüm ${bn}`]}
+  if(x.tur==="yeni")return [`Grup ${x.gi+1}`,`ayet ${ar}`];
   if(x.tur==="sayfa")return ["Pekiştirme",`Mushaf sayfası ${x.sayfa} · ayet ${ar}`];
   if(x.tur==="tum")return ["Tüm sure",`ayet ${ar}`];
   return ["Birlikte",`ayet ${ar}`]}
