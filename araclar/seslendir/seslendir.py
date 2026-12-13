@@ -24,7 +24,7 @@ CIKTI = os.path.join(VERI, "ses", "meal")
 IS = os.path.join(VERI, "ses", "meal-yz")
 MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 SES = os.environ.get("TTS_SES", "Charon")
-PASAJ_HARF = int(os.environ.get("PASAJ_HARF", "1400"))
+PASAJ_HARF = int(os.environ.get("PASAJ_HARF", "3000"))   # ücretsiz katmanda günde ~10 istek: pasaj ne kadar uzunsa o kadar çabuk biter
 ESIK = float(os.environ.get("DOGRULA_ESIK", "0.92"))
 DENEME = int(os.environ.get("TEKRAR", "3"))
 ARA = float(os.environ.get("TTS_ARA", "21"))           # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
@@ -121,12 +121,15 @@ def bol(pcm, metinler):
         sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, iyi_mi(metinler[i], oran, fark))
     return sonuc
 
+def _yazim(x):   # "de/da" bağlacı ve boşluk farkı (Whisper "de"yi "da", "Allah'ın"ı "Allah ın" yazabiliyor)
+    return "".join({"da": "de", "ta": "de", "te": "de"}.get(w, w) for w in x.split())
+
 def onemli(fark):
     """Yalnız yazım farkı olanları at: Whisper "Allah'ın"ı "Allah ın" diye ayırıyor (boşluklar atılınca aynı)."""
     k = []
     for f in fark:
         g = re.findall(r"«([^»]*)»", f)
-        if len(g) == 2 and g[0].replace(" ", "") == g[1].replace(" ", ""): continue
+        if len(g) == 2 and _yazim(g[0]) == _yazim(g[1]): continue
         k.append(f)
     return k
 
