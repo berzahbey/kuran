@@ -80,8 +80,26 @@ def yumusat(pcm, gir=0.012, cik=0.03):
     for i in range(c): x[len(x) - 1 - i] = int(x[len(x) - 1 - i] * i / c)
     return x.tobytes()
 
+def kuyruk_temizle(pcm):
+    """Gemini bazen sesin sonuna ~150 ms'lik yüksek, hışırtılı bir gürültü patlaması ekliyor (geçişteki cızırtı).
+    Son 1,2 sn içinde gürültü imzası (yüksek güç + yüksek sıfır geçiş oranı) varsa, ondan önceki son sessiz yerden keser."""
+    import array
+    x = array.array("h"); x.frombytes(pcm[:len(pcm) // 2 * 2])
+    fr = int(SR * 0.02); bas = max(0, len(x) - int(SR * 1.2)); tepe = None
+    for i in range(bas, len(x) - fr, fr):
+        p = x[i:i + fr]
+        if (sum(v * v for v in p) / fr) ** 0.5 > 9000 and sum(1 for k in range(1, fr) if (p[k] >= 0) != (p[k - 1] >= 0)) / fr > 0.16:
+            tepe = i; break
+    if tepe is None: return pcm
+    f10 = fr // 2; i = tepe - f10
+    while i > bas:   # patlamadan geriye: 30 ms'lik sessizlik ara
+        if all(max(abs(v) for v in x[j:j + f10]) < 1500 for j in (i, i - f10, i - 2 * f10)):
+            return x[:i + f10].tobytes()
+        i -= f10
+    return x[:max(0, tepe - f10)].tobytes()
+
 def mp3(pcm, yol):
-    pcm = yumusat(pcm)
+    pcm = yumusat(kuyruk_temizle(pcm))
     pad = b"\x00\x00" * int(SR * 0.12)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-b:a", "64k", yol + ".part.mp3"], input=pad + pcm + pad, check=True)
@@ -146,7 +164,7 @@ def bol(pcm, metinler):
         bas, son = zaman[bk][0], zaman[sk][1]
         # sınırlar: önceki ayetin son kelimesi ile bu ayetin ilk kelimesi arasındaki en sessiz yer
         bas = _sessiz_nokta(pcm, zaman[konum[bulunan[n - 1]][1]][1], bas) if n else _sessiz_nokta(pcm, bas - 0.3, bas)
-        son = _sessiz_nokta(pcm, son, zaman[konum[bulunan[n + 1]][0]][0]) if n < len(bulunan) - 1 else son + 0.4
+        son = _sessiz_nokta(pcm, son, zaman[konum[bulunan[n + 1]][0]][0]) if n < len(bulunan) - 1 else son + 0.25
         oran, fark = karsilastir(metinler[i], " ".join(duyulan[bk:sk + 1]))
         sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, iyi_mi(metinler[i], oran, fark))
     return sonuc
@@ -217,7 +235,7 @@ def sure_isle(s):
                 log(f"   ✗ {s}:{a} okunamadı, sonra yeniden denenecek"); continue
             mp3(en_iyi[0], os.path.join(CIKTI, f"{s:03d}{a:03d}.mp3"))
             durum[f"{s}:{a}"] = {"imza": imza(m), "oran": round(en_iyi[1], 3), "durum": "tamam" if en_iyi[3] else "şüpheli",
-                                 "fark": en_iyi[2][:6], "not": notu, "tarih": time.strftime("%Y-%m-%d %H:%M"), "yumusak": 1}
+                                 "fark": en_iyi[2][:6], "not": notu, "tarih": time.strftime("%Y-%m-%d %H:%M"), "yumusak": 2}
             if not en_iyi[3]: log(f"   ? {s}:{a} şüpheli kaldı (%{en_iyi[1]*100:.0f}) — dinleyip kontrol edin. Duyulan fark: " + " | ".join(en_iyi[2])[:300])
         kaydet()
     t = [durum.get(f"{s}:{a}", {}).get("durum") for a in metin]
@@ -229,7 +247,7 @@ def eskileri_yumusat():
     for f in sorted(os.listdir(CIKTI)):
         if not f.endswith(".mp3"): continue
         k = f"{int(f[:3])}:{int(f[3:6])}"; d = durum.get(k)
-        if not d or d.get("yumusak"): continue
+        if not d or d.get("yumusak") == 2: continue
         y = os.path.join(CIKTI, f)
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", y, "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout
         import array
@@ -240,10 +258,10 @@ def eskileri_yumusat():
         if j - i < SR * 0.2: continue
         i = max(0, i - int(SR * 0.01)); j = min(len(x), j + int(SR * 0.01))
         mp3(x[i:j].tobytes(), y)
-        d["yumusak"] = 1; n += 1
+        d["yumusak"] = 2; n += 1
     taze = json.load(open(DURUM_YOL)) if os.path.exists(DURUM_YOL) else {}   # arada yazılmış kayıtları ezme
     for k, v in durum.items():
-        if v.get("yumusak") and k in taze: taze[k]["yumusak"] = 1
+        if v.get("yumusak") and k in taze: taze[k]["yumusak"] = v["yumusak"]
     durum.clear(); durum.update(taze); kaydet(); print(f"{n} ayet sesi yumuşatıldı")
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "yumusat":
