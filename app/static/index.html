@@ -699,7 +699,7 @@ async function topluCiz(){const k=$("#topluKutu");if(!k)return;const u=await api
    ${u.hata?`<p class="not">${esc(u.hata)}</p>`:""}
    ${u.yapay_zeka?(u.calisiyor?`<button class="btn ikincil" onclick="api('/api/analiz/toplu',{method:'POST',body:JSON.stringify({dur:true})}).then(topluCiz)">Durdur</button>`:`<button class="btn" onclick="api('/api/analiz/toplu',{method:'POST'}).then(topluCiz)">Tüm ayetleri analiz et</button>`):"<p>Yapay zekâ anahtarı tanımlı değil.</p>"}`;
   if(u.calisiyor)setTimeout(()=>{if($("#topluKutu"))topluCiz()},15000)}
-function gorusHtml(g){if(!g)return"";const ea=x=>arIzole(ea(x));   // Türkçe metin içindeki Arapça ibareler sağdan sola doğru görünsün
+function gorusHtml(g){if(!g)return"";const ea=x=>arIzole(esc(x));   // Türkçe metin içindeki Arapça ibareler sağdan sola doğru görünsün
   const gl=x=>`<ul class="gorus-l">${(x.gorusler||[]).map(o=>`<li>${ea(o.gorus)}${o.kimler?` <span class="kimler">— ${ea(o.kimler)}</span>`:""}</li>`).join("")}</ul>`;
   const onem=["Ayrışma yok","Küçük ayrışma","Belirgin ayrışma","Çok önemli ayrışma"][g.onem||0];
   return `<div class="ar-kart"><div class="bas"><b>⚖ ${onem}</b><span class="kucuk">yapay zekâ özeti · kaynaklara dayalı</span></div><div class="ar-metin">${ea(g.ozet||"")}</div></div>
