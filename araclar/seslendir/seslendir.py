@@ -52,7 +52,36 @@ def meal(s):
 
 def imza(t): return hashlib.sha1(f"{MODEL}|{SES}|{t}".encode()).hexdigest()[:12]
 
+def _sessiz_nokta(pcm, a, b):
+    """a–b saniye aralığında en sessiz 10 ms'nin ortası (ayet sınırı kelimenin ortasına ya da nefese denk gelmesin)."""
+    import array
+    a = max(0.0, a); b = max(a, b)
+    if b - a < 0.02: return (a + b) / 2
+    x = array.array("h"); x.frombytes(pcm[int(a * SR) * 2:int(b * SR) * 2])
+    n = int(SR * 0.01); adim = n // 2
+    e = [sum(v * v for v in x[i:i + n:4]) for i in range(0, max(1, len(x) - n), adim)]
+    if not e: return (a + b) / 2
+    esik = min(e) * 2 + 2000 * n // 4
+    en_uzun, bas_i, i = (0, 0), None, 0
+    for i, v in enumerate(e + [esik + 1]):   # en sessiz uzun aralığın ortası
+        if v <= esik and bas_i is None: bas_i = i
+        elif v > esik and bas_i is not None:
+            if i - bas_i > en_uzun[1] - en_uzun[0]: en_uzun = (bas_i, i)
+            bas_i = None
+    o = (en_uzun[0] + en_uzun[1]) / 2 if en_uzun[1] > en_uzun[0] else e.index(min(e))
+    return a + (o * adim + n / 2) / SR
+
+def yumusat(pcm, gir=0.012, cik=0.03):
+    """Başa ve sona kısa ses açılışı/kapanışı: kesilen yerde çıt/cızırtı olmasın."""
+    import array
+    x = array.array("h"); x.frombytes(pcm[:len(pcm) // 2 * 2])
+    g, c = min(len(x), int(SR * gir)), min(len(x), int(SR * cik))
+    for i in range(g): x[i] = int(x[i] * i / g)
+    for i in range(c): x[len(x) - 1 - i] = int(x[len(x) - 1 - i] * i / c)
+    return x.tobytes()
+
 def mp3(pcm, yol):
+    pcm = yumusat(pcm)
     pad = b"\x00\x00" * int(SR * 0.12)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-b:a", "64k", yol + ".part.mp3"], input=pad + pcm + pad, check=True)
@@ -115,8 +144,9 @@ def bol(pcm, metinler):
     for n, i in enumerate(bulunan):
         bk, sk, _ = konum[i]
         bas, son = zaman[bk][0], zaman[sk][1]
-        bas = (zaman[konum[bulunan[n - 1]][1]][1] + bas) / 2 if n else max(0.0, bas - 0.15)
-        son = (son + zaman[konum[bulunan[n + 1]][0]][0]) / 2 if n < len(bulunan) - 1 else son + 0.4
+        # sınırlar: önceki ayetin son kelimesi ile bu ayetin ilk kelimesi arasındaki en sessiz yer
+        bas = _sessiz_nokta(pcm, zaman[konum[bulunan[n - 1]][1]][1], bas) if n else _sessiz_nokta(pcm, bas - 0.3, bas)
+        son = _sessiz_nokta(pcm, son, zaman[konum[bulunan[n + 1]][0]][0]) if n < len(bulunan) - 1 else son + 0.4
         oran, fark = karsilastir(metinler[i], " ".join(duyulan[bk:sk + 1]))
         sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, iyi_mi(metinler[i], oran, fark))
     return sonuc
@@ -187,11 +217,37 @@ def sure_isle(s):
                 log(f"   ✗ {s}:{a} okunamadı, sonra yeniden denenecek"); continue
             mp3(en_iyi[0], os.path.join(CIKTI, f"{s:03d}{a:03d}.mp3"))
             durum[f"{s}:{a}"] = {"imza": imza(m), "oran": round(en_iyi[1], 3), "durum": "tamam" if en_iyi[3] else "şüpheli",
-                                 "fark": en_iyi[2][:6], "not": notu, "tarih": time.strftime("%Y-%m-%d %H:%M")}
+                                 "fark": en_iyi[2][:6], "not": notu, "tarih": time.strftime("%Y-%m-%d %H:%M"), "yumusak": 1}
             if not en_iyi[3]: log(f"   ? {s}:{a} şüpheli kaldı (%{en_iyi[1]*100:.0f}) — dinleyip kontrol edin. Duyulan fark: " + " | ".join(en_iyi[2])[:300])
         kaydet()
     t = [durum.get(f"{s}:{a}", {}).get("durum") for a in metin]
     log(f"   {s}. sure: {t.count('tamam')} tamam, {t.count('şüpheli')} şüpheli, {len(metin) - t.count('tamam') - t.count('şüpheli')} eksik")
+
+def eskileri_yumusat():
+    """Önceden yazılmış ayet seslerinin başına/sonuna ses açılışı/kapanışı ekler (yeniden okutmadan, kota harcamadan)."""
+    n = 0
+    for f in sorted(os.listdir(CIKTI)):
+        if not f.endswith(".mp3"): continue
+        k = f"{int(f[:3])}:{int(f[3:6])}"; d = durum.get(k)
+        if not d or d.get("yumusak"): continue
+        y = os.path.join(CIKTI, f)
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", y, "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout
+        import array
+        x = array.array("h"); x.frombytes(pcm[:len(pcm) // 2 * 2])
+        esik = 300; i = 0; j = len(x)
+        while i < len(x) and abs(x[i]) < esik: i += 1
+        while j > i and abs(x[j - 1]) < esik: j -= 1
+        if j - i < SR * 0.2: continue
+        i = max(0, i - int(SR * 0.01)); j = min(len(x), j + int(SR * 0.01))
+        mp3(x[i:j].tobytes(), y)
+        d["yumusak"] = 1; n += 1
+    taze = json.load(open(DURUM_YOL)) if os.path.exists(DURUM_YOL) else {}   # arada yazılmış kayıtları ezme
+    for k, v in durum.items():
+        if v.get("yumusak") and k in taze: taze[k]["yumusak"] = 1
+    durum.clear(); durum.update(taze); kaydet(); print(f"{n} ayet sesi yumuşatıldı")
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "yumusat":
+    eskileri_yumusat(); sys.exit(0)
 
 if __name__ == "__main__":
     # önceki sürümde yalnız yazım farkı yüzünden "şüpheli" sayılanları düzelt

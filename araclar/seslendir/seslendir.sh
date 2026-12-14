@@ -6,6 +6,7 @@
 #   bash seslendir.sh gunluk        son 40 satır günlük
 #   bash seslendir.sh durdur
 #   bash seslendir.sh yeniden 81:19,2:61   bu ayetleri sil ve yeniden okut (beğenmediğiniz okuma için)
+#   bash seslendir.sh yumusat       önceden okunmuş ayet seslerindeki geçiş çıtırtısını giderir (kota harcamaz)
 #   bash seslendir.sh zamanla [2,36]  geçici (Kitap Okuma) kaydında ayet başlangıçlarını Whisper ile bulur (kesin); boşsa tüm sureler
 # Ses: Charon, model gemini-3.8-flash-lite-tts (TTS_SES / TTS_MODEL ile değişir). Anahtarlar sunucudaki uygulamaların ayarlarından bulunur.
 cd "$(dirname "$0")"
@@ -28,6 +29,10 @@ case "$1" in
   baslat) SURELER="${2:-}"; indir; anahtar; docker rm -f kuran-seslendir >/dev/null 2>&1
           calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 && echo "Arka planda başladı. İzlemek: bash seslendir.sh gunluk" ;;
   durdur) docker rm -f kuran-seslendir && echo "durduruldu (kaldığı yer saklı; baslat ile sürer)" ;;
+  yumusat) indir; anahtar; calisiyordu=$(docker ps -q --filter name=^kuran-seslendir$)
+          [ -n "$calisiyordu" ] && docker rm -f kuran-seslendir >/dev/null
+          docker run --rm -v "$VERI":/veri kuran-seslendir yumusat
+          [ -n "$calisiyordu" ] && { SURELER=""; calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 >/dev/null && echo "seslendirme yeniden başladı"; } ;;
   zamanla) indir; docker run --rm -v "$VERI":/veri -e WHISPER_MODEL -e WHISPER_IS --entrypoint python kuran-seslendir /is/zamanla_w.py zahir "${2:-}" ;;
   yeniden) [ -n "$2" ] || { echo "ayet verin: bash seslendir.sh yeniden 81:19"; exit 1; }
           docker exec -i -e A="$2" kuran-calisma python3 - <<'PY'
