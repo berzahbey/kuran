@@ -610,7 +610,12 @@ def analiz_getir(s: int, a: int):
     return r
 
 GORUS_SISTEM = ("Sen klasik Arap dili, tefsir usulü ve Kur'an ilimlerinde uzman, tarafsız bir araştırmacısın. Yalnız sana verilen kaynaklara dayan; "
-                "kaynakta olmayanı uydurma, her görüşün sahibini kaynaklardaki adla yaz. Türkçe yaz. Sadece geçerli JSON döndür.")
+                "kaynakta olmayanı uydurma, her görüşün sahibini kaynaklardaki adla yaz. Türkçe yaz. "
+                "ARAPÇA YAZIM: Metin içinde geçen her Arapça kelime, ibare ve kıraat farkını harekeli Arap harfleriyle yaz "
+                "(ör. أَيْدِيكُمْ, ذَائِقَةُ الْمَوْتِ); Latin harfli çeviri yazı (eydikum, haqiqî, ẓ, q, ḥ gibi) KULLANMA. "
+                "Arapça terimin Türkçede yerleşik bir karşılığı varsa (hakikat, mecaz, nesih, kıraat) onu Türkçe yaz. "
+                "Sadece geçerli JSON döndür.")
+GORUS_SURUM = 2   # yönerge değişince artar; eski sürümle yazılmış analizler sonra yeniden yapılır
 GORUS_GOREV = """
 
 GÖREV: Bu ayette müfessirlerin ve meallerin AYRIŞTIĞI noktaları eksiksiz çıkar. Hem KELİME düzeyinde (bir kelimenin farklı anlaşılması,
@@ -619,7 +624,7 @@ mecaz/hakikat, kıraat farkı) ayrışmaları yaz. Az da olsa farklı bir görü
 JSON biçimi:
 {"onem": 0-3 (0 ayrışma yok, 1 küçük, 2 belirgin, 3 çok önemli),
  "ozet": "1-2 cümlelik genel özet",
- "kelimeler": [{"kelime": "Arapça kelime", "okunus": "Latin harfle", "mesele": "ne üzerinde ayrışılıyor",
+ "kelimeler": [{"kelime": "harekeli Arapça kelime", "okunus": "Türk alfabesiyle okunuşu (ör. eydîküm)", "mesele": "ne üzerinde ayrışılıyor",
                 "gorusler": [{"gorus": "anlam/yorum", "kimler": "müfessirler/mealler"}], "lugat": "kök ve klasik lügat anlamı (kısa)"}],
  "ayet": [{"mesele": "...", "gorusler": [{"gorus": "...", "kimler": "..."}]}],
  "ortak": ["müfessirlerin ittifak ettiği nokta (kimler)"],
@@ -683,8 +688,14 @@ def _yerel(istek: Request):
 @app.get("/api/analiz/eksik")
 def analiz_eksik(istek: Request):
     _yerel(istek)
-    var = {(r["s"], r["a"]) for r in satirlar("SELECT s, a FROM analiz WHERE tur='gorus_json'")}
-    return [f"{s}:{a}" for s in range(1, 115) for a in range(1, V.AYET_SAYILARI[s - 1] + 1) if (s, a) not in var]
+    var, eski = set(), []
+    for r in satirlar("SELECT s, a, metin FROM analiz WHERE tur='gorus_json'"):
+        var.add((r["s"], r["a"]))
+        try: sr = json.loads(r["metin"]).get("_surum", 1)
+        except Exception: sr = 1
+        if sr < GORUS_SURUM: eski.append((r["s"], r["a"]))
+    # önce hiç yapılmamışlar, sonra eski yönergeyle yapılmışlar (yenisi kaydedilene kadar eskisi görünür)
+    return [f"{s}:{a}" for s in range(1, 115) for a in range(1, V.AYET_SAYILARI[s - 1] + 1) if (s, a) not in var] + [f"{s}:{a}" for s, a in sorted(eski)]
 
 @app.get("/api/ayet/{s}/{a}/kaynak")
 def analiz_kaynak(s: int, a: int, istek: Request):
@@ -696,6 +707,7 @@ def analiz_kaydet(s: int, a: int, istek: Request, d: dict = Body(...)):
     _yerel(istek)
     if not isinstance(d.get("onem"), (int, float, str)) or not isinstance(d.get("kelimeler", []), list) or not isinstance(d.get("ayet", []), list):
         raise HTTPException(422, "beklenen JSON biçimi değil")
+    d["_surum"] = GORUS_SURUM
     with V._kilit:
         c.execute("INSERT OR REPLACE INTO analiz(s,a,tur,metin) VALUES(?,?,?,?)", (s, a, "gorus_json", json.dumps(d, ensure_ascii=False))); c.commit()
     return {"ok": True}

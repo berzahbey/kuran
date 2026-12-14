@@ -699,13 +699,14 @@ async function topluCiz(){const k=$("#topluKutu");if(!k)return;const u=await api
    ${u.hata?`<p class="not">${esc(u.hata)}</p>`:""}
    ${u.yapay_zeka?(u.calisiyor?`<button class="btn ikincil" onclick="api('/api/analiz/toplu',{method:'POST',body:JSON.stringify({dur:true})}).then(topluCiz)">Durdur</button>`:`<button class="btn" onclick="api('/api/analiz/toplu',{method:'POST'}).then(topluCiz)">Tüm ayetleri analiz et</button>`):"<p>Yapay zekâ anahtarı tanımlı değil.</p>"}`;
   if(u.calisiyor)setTimeout(()=>{if($("#topluKutu"))topluCiz()},15000)}
-function gorusHtml(g){if(!g)return"";const gl=x=>`<ul class="gorus-l">${(x.gorusler||[]).map(o=>`<li>${esc(o.gorus)}${o.kimler?` <span class="kimler">— ${esc(o.kimler)}</span>`:""}</li>`).join("")}</ul>`;
+function gorusHtml(g){if(!g)return"";const ea=x=>arIzole(ea(x));   // Türkçe metin içindeki Arapça ibareler sağdan sola doğru görünsün
+  const gl=x=>`<ul class="gorus-l">${(x.gorusler||[]).map(o=>`<li>${ea(o.gorus)}${o.kimler?` <span class="kimler">— ${ea(o.kimler)}</span>`:""}</li>`).join("")}</ul>`;
   const onem=["Ayrışma yok","Küçük ayrışma","Belirgin ayrışma","Çok önemli ayrışma"][g.onem||0];
-  return `<div class="ar-kart"><div class="bas"><b>⚖ ${onem}</b><span class="kucuk">yapay zekâ özeti · kaynaklara dayalı</span></div><div class="ar-metin">${esc(g.ozet||"")}</div></div>
-   ${(g.kelimeler||[]).length?`<h4 class="gorus-bas">Kelimelerde farklı görüşler</h4>`+g.kelimeler.map(k=>`<div class="ar-kart gorus-k"><div class="bas"><b><span class="ar-kelime">${esc(k.kelime)}</span> ${k.okunus?`<i>${esc(k.okunus)}</i>`:""}</b><span class="kucuk">${esc(k.mesele||"")}</span></div>${gl(k)}${k.lugat?`<div class="kucuk"><b>Lügat:</b> ${esc(k.lugat)}</div>`:""}</div>`).join(""):""}
-   ${(g.ayet||[]).length?`<h4 class="gorus-bas">Ayetin anlamında farklı görüşler</h4>`+g.ayet.map(k=>`<div class="ar-kart gorus-k"><div class="bas"><b>${esc(k.mesele)}</b></div>${gl(k)}</div>`).join(""):""}
-   ${(g.ortak||[]).length?`<h4 class="gorus-bas">Ortak görüşler</h4><div class="ar-kart"><ul class="gorus-l">${g.ortak.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
-   ${(g.mealler||[]).length?`<h4 class="gorus-bas">Mealler arasındaki farklar</h4><div class="ar-kart"><ul class="gorus-l">${g.mealler.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`}
+  return `<div class="ar-kart"><div class="bas"><b>⚖ ${onem}</b><span class="kucuk">yapay zekâ özeti · kaynaklara dayalı</span></div><div class="ar-metin">${ea(g.ozet||"")}</div></div>
+   ${(g.kelimeler||[]).length?`<h4 class="gorus-bas">Kelimelerde farklı görüşler</h4>`+g.kelimeler.map(k=>`<div class="ar-kart gorus-k"><div class="bas"><b><span class="ar-kelime">${esc(k.kelime)}</span> ${k.okunus?`<i>${esc(k.okunus)}</i>`:""}</b><span class="kucuk">${ea(k.mesele||"")}</span></div>${gl(k)}${k.lugat?`<div class="kucuk"><b>Lügat:</b> ${ea(k.lugat)}</div>`:""}</div>`).join(""):""}
+   ${(g.ayet||[]).length?`<h4 class="gorus-bas">Ayetin anlamında farklı görüşler</h4>`+g.ayet.map(k=>`<div class="ar-kart gorus-k"><div class="bas"><b>${ea(k.mesele)}</b></div>${gl(k)}</div>`).join(""):""}
+   ${(g.ortak||[]).length?`<h4 class="gorus-bas">Ortak görüşler</h4><div class="ar-kart"><ul class="gorus-l">${g.ortak.map(x=>`<li>${ea(x)}</li>`).join("")}</ul></div>`:""}
+   ${(g.mealler||[]).length?`<h4 class="gorus-bas">Mealler arasındaki farklar</h4><div class="ar-kart"><ul class="gorus-l">${g.mealler.map(x=>`<li>${ea(x)}</li>`).join("")}</ul></div>`:""}`}
 function gorusDuzMetin(g){const L=[];L.push(g.ozet||"");(g.kelimeler||[]).forEach(k=>{L.push(`\n${k.kelime} (${k.okunus||""}): ${k.mesele||""}`);(k.gorusler||[]).forEach(o=>L.push(`- ${o.gorus} — ${o.kimler||""}`));if(k.lugat)L.push("Lügat: "+k.lugat)});
   (g.ayet||[]).forEach(k=>{L.push(`\n${k.mesele}`);(k.gorusler||[]).forEach(o=>L.push(`- ${o.gorus} — ${o.kimler||""}`))});if((g.ortak||[]).length)L.push("\nOrtak: "+g.ortak.join("; "));return L.join("\n")}
 
