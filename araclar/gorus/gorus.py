@@ -38,8 +38,18 @@ def nv_modeller():
 class Kota(Exception): pass
 class Yogun(Exception): pass
 
-# model sağlığı: üst üste yoğun cevap veren model bir süre dinlendirilir
-_dinlen = {}; _hata = {}
+# model sağlığı: üst üste yoğun cevap veren model bir süre dinlendirilir; kaldırılan model bir daha denenmez
+_dinlen = {}; _hata = {}; _olu = set(); _tazelendi = [time.time()]
+def tazele(modeller):
+    """Saatte bir NVIDIA model listesini yeniler (yeni çıkan iyi modeller eklensin, kalkanlar düşsün)."""
+    if time.time() - _tazelendi[0] < 3600: return
+    _tazelendi[0] = time.time()
+    try:
+        yeni = [m for m in nv_modeller() if m not in _olu]
+        if yeni and yeni != modeller:
+            with _k: modeller[:] = yeni
+            log("Model listesi yenilendi:", ", ".join(yeni))
+    except Exception as e: log("model listesi yenilenemedi:", str(e)[:120])
 def _siradaki(modeller):
     simdi = time.time()
     hazir = [m for m in modeller if _dinlen.get(m, 0) <= simdi]
@@ -69,6 +79,13 @@ def yaz(sistem, mesaj, modeller):
         except urllib.error.HTTPError as e:
             g = e.read().decode(errors="ignore")[:300]; son = f"{model}: {e.code} {g}"
             if e.code == 429 and ("day" in g.lower() or not NV): raise Kota(g)
+            if NV and e.code in (404, 410):   # model kaldırılmış (ömrü dolmuş): listeden çıkar, yenisini ara
+                with _k:
+                    _olu.add(model)
+                    if model in modeller: modeller.remove(model)
+                    if not modeller: modeller[:] = [m for m in nv_modeller() if m not in _olu]
+                log(f"{model} artık yok ({e.code}); listeden çıkarıldı. Kalan: {', '.join(modeller)}")
+                continue
             if NV and e.code in (429, 500, 502, 503, 504):   # yoğun: bu modeli dinlendir, hemen sıradakini dene
                 _hata[model] = _hata.get(model, 0) + 1
                 if _hata[model] >= 2: _dinlen[model] = time.time() + 900 * min(4, _hata[model] - 1)
@@ -106,6 +123,7 @@ if __name__ == "__main__":
                 with _k:
                     if not sira: return
                     k = sira.pop(0)
+                if NV: tazele(modeller)
                 try:
                     d = isle(k, modeller); log(f"{k} önem {d.get('onem')} [{d.get('_model', '').split('/')[-1]}]  {str(d.get('ozet', ''))[:80]}")
                 except Kota as e:
