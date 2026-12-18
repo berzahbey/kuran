@@ -771,7 +771,8 @@ def ara(q: str, meal: str = "", ana: str = "", limit: int = 1000):
         tam = len(q) > 2 and q[0] in "\"“”" and q[-1] in "\"“”"   # "tırnak içinde" = yalnız tam kelime
         if tam: q = q[1:-1].strip()
         qn = _tr_norm(q) if not ana or ana == TEMEL_MEAL else q.lower()
-        kat = {"i": "[iı]", "ı": "[iı]", "o": "[oö]", "ö": "[oö]", "u": "[uü]", "ü": "[uü]", "c": "[cç]", "ç": "[cç]", "s": "[sş]", "ş": "[sş]", "g": "[gğ]", "ğ": "[gğ]"}
+        # Düz harf yazılırsa Türkçe karşılığını da bulur (kor → kor/kör); Türkçe harf yazılırsa yalnız o harf (kör → kör, korku değil)
+        kat = {"i": "[iı]", "o": "[oö]", "u": "[uü]", "c": "[cç]", "s": "[sş]", "g": "[gğ]"}
         qn = re.compile(r"(?<!\w)" + "'?".join(kat.get(ch, re.escape(ch)) for ch in qn.replace("'", "")) + (r"(?!\w)" if tam else ""))   # Türkçe klavyesiz ve kesme işaretsiz de bulur; kelime başından eşleşir (sabır → sabırlı, ama "el" gelen'i bulmaz)
         kaynaklar = [(ana or TEMEL_MEAL, "ana")] + ([(meal, "Karşılaştırma")] if meal and meal not in (TEMEL_MEAL, ana) else [])
         for mid, _ in kaynaklar:
