@@ -616,6 +616,8 @@ GORUS_SISTEM = ("Sen klasik Arap dili, tefsir usulü ve Kur'an ilimlerinde uzman
                 "Arapça terimin Türkçede yerleşik bir karşılığı varsa (hakikat, mecaz, nesih, kıraat) onu Türkçe yaz. "
                 "TÜRKÇE YAZIM: Yalnız TDK Güncel Türkçe Sözlük'te bulunan kelime ve biçimleri kullan; kelime uydurma, yanlış ek getirme "
                 "(ör. 'daralık' değil 'darlık', 'genişlik' doğru). Emin olmadığın kelimede bilinen yaygın karşılığı seç. "
+                "Peygamber ve kişi adlarını Türkçedeki yerleşik biçimiyle yaz: Âdem (asla 'Adam'), Havvâ, Nûh, İbrâhîm, Mûsâ, Îsâ, Yûsuf, Dâvûd, Süleymân; "
+                "İngilizce meallerdeki biçimleri (Adam, Eve, Noah, Abraham, Moses, Jesus) Türkçe metne taşıma. "
                 "Sadece geçerli JSON döndür.")
 GORUS_SURUM = 2   # yönerge değişince artar; eski sürümle yazılmış analizler sonra yeniden yapılır
 GORUS_GOREV = """
@@ -633,7 +635,14 @@ JSON biçimi:
  "mealler": ["Türkçe meallerin ayrıştığı yer: hangi mealler nasıl çevirmiş"]}"""
 
 # Yapay zekânın sık yaptığı Türkçe yazım hataları: (desen, doğrusu). Yeni hata görülünce buraya eklenir.
-_YAZIM = [(re.compile(r"(?<!\w)([Dd])aralı([kğ])"), r"\1arlı\2")]   # daralık/daralığı → darlık/darlığı
+_INCE = str.maketrans("aıuo", "eiüö")
+_YAZIM = [(re.compile(r"(?<!\w)([Dd])aralı([kğ])"), r"\1arlı\2"),   # daralık/daralığı → darlık/darlığı
+          # Âdem'e 'Adam' demesi (İngilizce meallerden): Adam'ın → Âdem'in, Adamoğulları → Âdemoğulları, Hz. Adam → Hz. Âdem,
+          # cümle ortasında büyük harfli Adam → Âdem (küçük harfli 'adam' = kişi, dokunulmaz)
+          (re.compile(r"(?<!\w)Adam(['’])(\w+)"), lambda m: "Âdem" + m[1] + m[2].translate(_INCE)),
+          (re.compile(r"(?<!\w)Adamoğul"), "Âdemoğul"),
+          (re.compile(r"(?<=Hz\. )Adam(?!\w)"), "Âdem"),
+          (re.compile(r"(?<=[a-zçğıöşüâîû,;] )Adam(?!\w)"), "Âdem")]
 def _yazim_duzelt(metin):
     for desen, dogru in _YAZIM: metin = desen.sub(dogru, metin)
     return metin
