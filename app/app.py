@@ -614,6 +614,8 @@ GORUS_SISTEM = ("Sen klasik Arap dili, tefsir usulü ve Kur'an ilimlerinde uzman
                 "ARAPÇA YAZIM: Metin içinde geçen her Arapça kelime, ibare ve kıraat farkını harekeli Arap harfleriyle yaz "
                 "(ör. أَيْدِيكُمْ, ذَائِقَةُ الْمَوْتِ); Latin harfli çeviri yazı (eydikum, haqiqî, ẓ, q, ḥ gibi) KULLANMA. "
                 "Arapça terimin Türkçede yerleşik bir karşılığı varsa (hakikat, mecaz, nesih, kıraat) onu Türkçe yaz. "
+                "TÜRKÇE YAZIM: Yalnız TDK Güncel Türkçe Sözlük'te bulunan kelime ve biçimleri kullan; kelime uydurma, yanlış ek getirme "
+                "(ör. 'daralık' değil 'darlık', 'genişlik' doğru). Emin olmadığın kelimede bilinen yaygın karşılığı seç. "
                 "Sadece geçerli JSON döndür.")
 GORUS_SURUM = 2   # yönerge değişince artar; eski sürümle yazılmış analizler sonra yeniden yapılır
 GORUS_GOREV = """
@@ -630,14 +632,34 @@ JSON biçimi:
  "ortak": ["müfessirlerin ittifak ettiği nokta (kimler)"],
  "mealler": ["Türkçe meallerin ayrıştığı yer: hangi mealler nasıl çevirmiş"]}"""
 
+# Yapay zekânın sık yaptığı Türkçe yazım hataları: (desen, doğrusu). Yeni hata görülünce buraya eklenir.
+_YAZIM = [(re.compile(r"(?<!\w)([Dd])aralı([kğ])"), r"\1arlı\2")]   # daralık/daralığı → darlık/darlığı
+def _yazim_duzelt(metin):
+    for desen, dogru in _YAZIM: metin = desen.sub(dogru, metin)
+    return metin
+def _gorus_kaydet(s, a, d):
+    j = _yazim_duzelt(json.dumps(d, ensure_ascii=False))
+    with V._kilit:
+        c.execute("INSERT OR REPLACE INTO analiz(s,a,tur,metin) VALUES(?,?,?,?)", (s, a, "gorus_json", j)); c.commit()
+    return json.loads(j)
+def _eski_yazimlari_duzelt():
+    """Daha önce kaydedilmiş analizlerdeki yazım hatalarını bir kez düzeltir (her açılışta çalışır, düzgünse bir şey yapmaz)."""
+    n = 0
+    with V._kilit:
+        for r in c.execute("SELECT s, a, tur, metin FROM analiz").fetchall():
+            yeni = _yazim_duzelt(r[3] or "")
+            if yeni != r[3]: c.execute("UPDATE analiz SET metin=? WHERE s=? AND a=? AND tur=?", (yeni, r[0], r[1], r[2])); n += 1
+        if n: c.commit()
+    if n: print(f"[yazım] {n} analiz kaydı düzeltildi", flush=True)
+try: _eski_yazimlari_duzelt()
+except Exception as e: print(f"[yazım] düzeltme yapılamadı: {e}", flush=True)
+
 def gorus_analiz(s, a):
     t = claude(GORUS_SISTEM, kaynak_paketi(s, a) + GORUS_GOREV, 6000)
     m = re.search(r"\{.*\}", t, re.S)
     try: d = json.loads(m[0])
     except Exception: raise HTTPException(502, "Model geçerli JSON döndürmedi.")
-    with V._kilit:
-        c.execute("INSERT OR REPLACE INTO analiz(s,a,tur,metin) VALUES(?,?,?,?)", (s, a, "gorus_json", json.dumps(d, ensure_ascii=False))); c.commit()
-    return d
+    return _gorus_kaydet(s, a, d)
 
 @app.post("/api/ayet/{s}/{a}/analiz")
 def analiz_yap(s: int, a: int):
@@ -708,8 +730,7 @@ def analiz_kaydet(s: int, a: int, istek: Request, d: dict = Body(...)):
     if not isinstance(d.get("onem"), (int, float, str)) or not isinstance(d.get("kelimeler", []), list) or not isinstance(d.get("ayet", []), list):
         raise HTTPException(422, "beklenen JSON biçimi değil")
     d["_surum"] = GORUS_SURUM
-    with V._kilit:
-        c.execute("INSERT OR REPLACE INTO analiz(s,a,tur,metin) VALUES(?,?,?,?)", (s, a, "gorus_json", json.dumps(d, ensure_ascii=False))); c.commit()
+    _gorus_kaydet(s, a, d)
     return {"ok": True}
 
 @app.post("/api/ayet/{s}/{a}/yalin-oneri")
