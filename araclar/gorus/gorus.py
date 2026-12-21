@@ -58,6 +58,9 @@ def _siradaki(modeller):
 def yaz(sistem, mesaj, modeller):
     son = ""
     for i in range(10):
+        if NV:   # bütün modeller dinleniyorsa boşuna denemeyip ilki uyanana kadar bekle
+            bekle = min(_dinlen.get(m, 0) for m in modeller) - time.time()
+            if bekle > 0: time.sleep(min(bekle, 900))
         model = _siradaki(modeller)[0] if NV else modeller[0]
         try:
             if NV:
@@ -86,6 +89,10 @@ def yaz(sistem, mesaj, modeller):
                     if not modeller: modeller[:] = [m for m in nv_modeller() if m not in _olu]
                 log(f"{model} artık yok ({e.code}); listeden çıkarıldı. Kalan: {', '.join(modeller)}")
                 continue
+            if NV and e.code == 400 and re.search(r"DEGRADED|cannot be invoked|unavailable|not available", g, re.I):
+                # model NVIDIA tarafında arızalı: 1 saat dinlendir, hemen sıradakine geç
+                if _dinlen.get(model, 0) <= time.time(): log(f"{model.split('/')[-1]} şu an arızalı (NVIDIA); 1 saat dinlendiriliyor")
+                _dinlen[model] = time.time() + 3600; time.sleep(2); continue
             if NV and e.code in (429, 500, 502, 503, 504):   # yoğun: bu modeli dinlendir, hemen sıradakini dene
                 _hata[model] = _hata.get(model, 0) + 1
                 if _hata[model] >= 2: _dinlen[model] = time.time() + 900 * min(4, _hata[model] - 1)
