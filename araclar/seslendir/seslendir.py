@@ -272,7 +272,7 @@ if __name__ == "__main__":
     for k, v in durum.items():
         if v.get("durum") == "şüpheli" and v.get("fark") is not None and not onemli(v["fark"]): v["durum"] = "tamam"
     kaydet()
-    sureler = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if x.strip()] or list(range(1, 115))
+    sureler = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if x.strip()] or list(range(114, 0, -1))   # sondan başa: kısa sureler önce biter
     log(f"Başladı: {len(sureler)} sure, model {MODEL}, ses {SES}, {'okuma notlu' if NOTLU else 'notsuz (temel üslup)'}")
     for tur in (1, 2):   # ikinci tur: ilk turda okunamayan ayetler
       i = 0
