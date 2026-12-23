@@ -55,6 +55,12 @@ ROLLER = {
     "rajul": "ar-EG-ShakirNeural|-5Hz|-6%",
     "musa": "ar-SA-HamedNeural|+0Hz|-4%",
     "hizir": "ar-EG-ShakirNeural|-20Hz|-12%",
+    "salih": "ar-SA-HamedNeural|-6Hz|-8%",
+    "hud": "ar-EG-ShakirNeural|-12Hz|-8%",
+    "yunus": "ar-SA-HamedNeural|+8Hz|-10%",
+    "eyyub": "ar-EG-ShakirNeural|-18Hz|-14%",
+    "zevce": "ar-EG-SalmaNeural|-8Hz|-6%",
+    "zekeriya": "ar-SA-HamedNeural|-28Hz|-16%",
 }
 
 _kilit = threading.Lock()
