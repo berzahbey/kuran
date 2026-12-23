@@ -61,6 +61,21 @@ ROLLER = {
     "eyyub": "ar-EG-ShakirNeural|-18Hz|-14%",
     "zevce": "ar-EG-SalmaNeural|-8Hz|-6%",
     "zekeriya": "ar-SA-HamedNeural|-28Hz|-16%",
+    "suayb": "ar-SA-HamedNeural|-14Hz|-10%",
+    "davud": "ar-EG-ShakirNeural|-4Hz|-6%",
+    "isa": "ar-SA-ZariyahNeural|+45Hz|-8%",
+    "misafir": "ar-EG-ShakirNeural|+0Hz|-10%",
+    "sare": "ar-EG-SalmaNeural|-18Hz|-10%",
+    "ismail": "ar-EG-ShakirNeural|+18Hz|+0%",
+    "firavun": "ar-EG-ShakirNeural|-25Hz|-4%",
+    "talut": "ar-SA-HamedNeural|-10Hz|-4%",
+    "mumin": "ar-EG-ShakirNeural|+6Hz|-4%",
+    "hatice": "ar-SA-ZariyahNeural|-10Hz|-8%",
+    "ebubekir": "ar-EG-ShakirNeural|-10Hz|-8%",
+    "sahip1": "ar-SA-HamedNeural|+5Hz|-6%",
+    "sahip2": "ar-EG-ShakirNeural|+5Hz|-6%",
+    # Peygamberimizin sözleri bir karakter sesiyle değil, anlatıcı (rivayet) sesiyle okunur.
+    "nebi": "ar-SA-HamedNeural|-10Hz|-15%",
 }
 
 _kilit = threading.Lock()
