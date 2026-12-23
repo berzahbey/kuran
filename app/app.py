@@ -4,11 +4,13 @@ from fastapi import FastAPI, HTTPException, Body, Request
 from fastapi.responses import FileResponse, Response, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 sys.path.insert(0, os.path.dirname(__file__))
-import veri as V, kitap, yz, hashlib, ses, ezber_ses
+import veri as V, kitap, yz, hashlib, ses, ezber_ses, ogren
 
 app = FastAPI(title="Dedplay Kur'ân-ı Kerîm Çalışma")
 app.include_router(ses.router)
 app.include_router(ezber_ses.router)
+app.include_router(ogren.router)
+ogren.on_hazirla()
 BURASI = os.path.dirname(os.path.abspath(__file__))
 c = V.baglan(); V.sema_kur(c)
 c.executescript("""

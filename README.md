@@ -54,6 +54,15 @@ Sureleri Arapça tilavetle, tekrar ederek ezberlemek için. Yalnız Arapça meti
 - **👁 Metni gizle**: okunan grubun Arapçası bulanıklaşır, ayete dokununca görünür (kendini sınama).
 - İlerleme her sure için cihazda saklanır; kapatıp açınca kaldığın adımdan sürer. ⏮ ⏭ adımlar arası, Boşluk oynat/duraklat.
 
+## Öğren (🎓 Kuran Arapçası, dinleyerek)
+Kuran'ı Arapçasından anlamak için, bebeklikten başlayan sırayla dinleyerek öğrenme. Her ders:
+sesli açıklama, Kuran'da sık geçen 10-15 kelime (Arapça → Türkçe → Arapça), her cümle üç zamanda (geçmiş, şimdi, gelecek) ve sorularıyla,
+kalıplar, bir Kuran kıssası sahnesi (karakterler ayrı seslerle) ve dersin sonunda gerçek ayetler: kelime kelime, kâri tilaveti, meal.
+- Ders siz **✓ Öğrendim** diyene kadar sonsuz döner, her tur farklı karışır; sonraki turlarda önceki derslerden aralıklı tekrar gelir.
+- Her tur sunucuda tek MP3 olur: kilit ekranında ve kulaklıkla kesintisiz çalar, kaldığı yerden sürer.
+- **ع Yazıyı göster**: o an okunan kısmın harekeli Arapçası ve Türkçesi (isteğe bağlı; varsayılan kapalı).
+- Dersler: `app/ogren/dersler.json`. Sesler: edge-tts (Arapça/Türkçe), ayet kelimeleri quran.com kelime sesleri, tilavet `OGREN_KARI` (varsayılan husari).
+
 ## iPhone'da kullanım
 - Safari'de açıp **Paylaş → Ana Ekrana Ekle** ile uygulama gibi kullanılır.
 - Telefonda alt çubuk: **Sureler · Dinle · Ezber · Arapça · Daha**. Sure listesi bir düğmeyle açılır, seçince kapanır (masaüstünde de).

@@ -169,7 +169,7 @@ aside#panel{overflow:auto;border-left:1px solid var(--cizgi);background:var(--ka
 .ar-eylem button:hover{background:var(--vurgu2);color:var(--yazi)}
 .bildirim{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--vurgu);color:#fff;padding:8px 16px;border-radius:8px;z-index:90;font-size:14px}
 @media (max-width:800px){.ar-ic{grid-template-columns:1fr}.ar-nav{display:none}}
-#okuyucu{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--yazi);display:none;flex-direction:column}
+#okuyucu{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--yazi);display:none;flex-direction:column}
 .ok-ust{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--cizgi);background:var(--kart);flex-wrap:wrap}
 .ok-govde{flex:1;overflow:auto;padding:24px var(--kenar,28px) 60px}
 .ok-sutun{max-width:var(--okuma-gen,720px);margin:0 auto}
@@ -425,6 +425,27 @@ main .ayet .yalin.osm .sade-no{display:block}
 .ez-kaydir span{white-space:nowrap;min-width:34px;text-align:center}
 .gorus-yerinde{margin:10px 0 4px;padding:10px 12px;border-left:3px solid var(--uyari);background:var(--kart,rgba(127,127,127,.06));border-radius:8px;font-size:15px;line-height:1.55;text-align:left;direction:ltr;cursor:auto}
 .gorus-yerinde .gy-alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+/* ---- Öğren: Kuran Arapçasını dinleyerek öğrenme ---- */
+#ogren{display:none;position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--yazi);overflow:auto}
+body.ogreniyor #ogren{display:flex;flex-direction:column;align-items:center}
+.og-ust{width:100%;max-width:640px;display:flex;align-items:center;gap:8px;padding:12px 14px;box-sizing:border-box}
+.og-ust h2{flex:1;margin:0;font-size:18px}
+.og-ust button{background:none;border:0;color:var(--yazi);font-size:22px;cursor:pointer}
+.og-govde{width:100%;max-width:640px;padding:6px 18px 40px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px}
+.og-baslik{text-align:center}.og-baslik b{display:block;font-size:26px;margin-bottom:2px}.og-baslik span{color:var(--soluk);font-size:14px}
+.og-oyna{width:110px;height:110px;border-radius:50%;border:0;background:var(--vurgu);color:#fff;font-size:44px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.og-durum{min-height:20px;color:var(--soluk);font-size:14px;text-align:center}
+.og-ilerleme{width:100%;height:6px;background:var(--zemin2);border-radius:3px;overflow:hidden}.og-ilerleme i{display:block;height:100%;background:var(--vurgu);width:0}
+.og-satir{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.og-satir button{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+.og-satir button.og-tamam{background:var(--vurgu);color:#fff;border-color:var(--vurgu);font-weight:600}
+.og-satir button.acik{background:var(--vurgu2);border-color:var(--vurgu)}
+.og-yazi{width:100%;min-height:90px;text-align:center;border-radius:12px;background:var(--kart);border:1px solid var(--cizgi);padding:14px;box-sizing:border-box;display:none}
+body.og-yazili .og-yazi{display:block}
+.og-yazi .ar{font-family:Amiri,serif;font-size:32px;line-height:1.9;direction:rtl}.og-yazi .ar.kuran{font-family:AmiriQuran,Amiri,serif}
+.og-yazi .tr{color:var(--soluk);font-size:16px;margin-top:6px}
+.og-not{font-size:13px;color:var(--soluk);text-align:center;max-width:460px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -442,6 +463,7 @@ main .ayet .yalin.osm .sade-no{display:block}
   <button id="dilDugme" class="eski-gizli" onclick="dilDegistir()"></button><button id="arDugme" class="eski-gizli" onclick="arapcaDegistir()"></button>
   <button id="dinleDugme" onclick="dinleAcKapa()" title="Dinle: Arapça tilavet ve Türkçe meal (Boşluk: oynat/duraklat)">▶ Dinle</button>
   <button id="ezberDugme" onclick="ezberAcKapa()" title="Ezber: ayet gruplarını tekrar ederek Arapçasını ezberle">🧠 Ezber</button>
+  <button id="ogrenDugme" onclick="ogrenAc()" title="Öğren: Kuran Arapçasını dinleyerek, adım adım öğren">🎓 Öğren</button>
   <button onclick="notlarAc()">Notlarım</button>
   <button onclick="kitapAc()">E-Kitap</button>
   <button onclick="ayarlarAc()" title="Görünüm ve kaynaklar">⚙ Ayarlar</button>
@@ -457,6 +479,7 @@ main .ayet .yalin.osm .sade-no{display:block}
   <button onclick="mSureler(true)"><b>☰</b>Sureler</button>
   <button id="mDinle" onclick="dinleAcKapa()"><b>▶</b>Dinle</button>
   <button id="mEzber" onclick="ezberAcKapa()"><b>🧠</b>Ezber</button>
+  <button id="mOgren" onclick="ogrenAc()"><b>🎓</b>Öğren</button>
   <button id="mAr" onclick="arapcaDegistir()"><b>ع</b>Arapça</button>
   <button onclick="mMenu()"><b>⋯</b>Daha</button>
 </nav>
@@ -488,6 +511,26 @@ main .ayet .yalin.osm .sade-no{display:block}
     <button id="ezPek" onclick="ezPekDegis()" title="Ezber ⇄ Pekiştirme (pekiştirmede yalnız pekiştirmeler okunur)" style="display:none;white-space:nowrap">🔁 Pekiştirme</button>
     <button id="ezListe" onclick="ezberListe()" title="Adım listesi: istediğin gruptan başla">☰ Liste</button>
     <button id="ezGizle" onclick="ezberGizle()" title="Okunan grubun Arapçasını bulanıklaştır (kendini dene). Ayete dokununca görünür.">👁 Metni gizle</button>
+  </div>
+</div>
+<div id="ogren">
+  <div class="og-ust"><h2>🎓 Kuran Arapçası</h2><button onclick="ogrenKapat()" title="Kapat" aria-label="Kapat">✕</button></div>
+  <div class="og-govde">
+    <div class="og-baslik"><b id="ogBaslik">–</b><span id="ogTur"></span></div>
+    <button class="og-oyna" id="ogOyna" onclick="ogrenOynaDur()" aria-label="Oynat / duraklat">▶</button>
+    <div class="og-durum" id="ogDurum"></div>
+    <div class="og-ilerleme"><i id="ogIlerleme"></i></div>
+    <div class="og-yazi" id="ogYazi"><div class="ar" id="ogAr"></div><div class="tr" id="ogTr"></div></div>
+    <div class="og-satir">
+      <button onclick="ogrenGit('geri')" title="Önceki ders">⏮ Önceki ders</button>
+      <button class="og-tamam" onclick="ogrenGit('ileri')" title="Bu dersi öğrendim, sıradaki derse geç">✓ Öğrendim</button>
+    </div>
+    <div class="og-satir">
+      <button id="ogYaziD" onclick="ogrenYazi()" title="Harekeli Arapça yazıyı ve Türkçesini göster">ع Yazıyı göster</button>
+      <select id="ogAra" onchange="ogrenAraDegis()" title="Konuşmalar arası bekleme" style="border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;padding:9px"><option value="0.7">Kısa ara</option><option value="1" selected>Normal ara</option><option value="1.5">Uzun ara</option></select>
+      <button onclick="ogrenListe()" title="Ders listesi">☰ Dersler</button>
+    </div>
+    <div class="og-not">Ders siz "Öğrendim" diyene kadar döner; her tur biraz farklıdır. Ekran kilitliyken ve kulaklıkla da çalar. Kaldığınız yerden devam eder.</div>
   </div>
 </div>
 <div class="modal-arka" id="modalArka" onclick="if(event.target===this)modalKapat()"><div class="modal"><button class="kapat" onclick="modalKapat()">×</button><div id="modalIcerik"></div></div></div>
@@ -1249,10 +1292,10 @@ function medyaBilgi(){if(!("mediaSession" in navigator))return;const k=DN.karile
   try{navigator.mediaSession.metadata=new MediaMetadata({title:`${sureAdKisa(DN.s)} ${DN.s}:${DN.a}`,artist:DN.faz==="tr"?"Türkçe meal":(k?k.ad:""),album:"Kur'ân-ı Kerîm",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
 if("mediaSession" in navigator){try{   // kilit ekranı ve kulaklık düğmeleri: ezber açıksa ezberi, değilse dinlemeyi yönetir
   const ms=navigator.mediaSession;
-  ms.setActionHandler("play",()=>{if(EZ.acik){if(!EZ.caliyor)ezberOynaDur()}else if(DN.acik){if(!DN.caliyor)dinleOynaDur()}else dinleAcKapa()});
-  ms.setActionHandler("pause",()=>{if(EZ.acik){EZ.devam=true;ezberDur()}else dinleDur()});
-  ms.setActionHandler("nexttrack",()=>{EZ.acik?ezParca(1):dinleAdim(1)});
-  ms.setActionHandler("previoustrack",()=>{EZ.acik?ezParca(-1):dinleAdim(-1)});
+  ms.setActionHandler("play",()=>{if(OG.acik){if(OGS.paused)ogrenOynaDur()}else if(EZ.acik){if(!EZ.caliyor)ezberOynaDur()}else if(DN.acik){if(!DN.caliyor)dinleOynaDur()}else dinleAcKapa()});
+  ms.setActionHandler("pause",()=>{if(OG.acik){if(!OGS.paused)ogrenOynaDur()}else if(EZ.acik){EZ.devam=true;ezberDur()}else dinleDur()});
+  ms.setActionHandler("nexttrack",()=>{OG.acik?ogrenSar(1):EZ.acik?ezParca(1):dinleAdim(1)});
+  ms.setActionHandler("previoustrack",()=>{OG.acik?ogrenSar(-1):EZ.acik?ezParca(-1):dinleAdim(-1)});
   try{ms.setActionHandler("seekto",x=>{if(ezParcaAktif()||!EZ.acik){if(SES.duration)SES.currentTime=x.seekTime}else ezSar(x.seekTime)})}catch(e){}
   try{ms.setActionHandler("stop",()=>{EZ.acik?ezberDur():dinleDur()})}catch(e){}
   try{ms.setActionHandler("seekbackward",x=>{if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos-(x.seekOffset||15));SES.currentTime=Math.max(0,SES.currentTime-(x.seekOffset||15))});ms.setActionHandler("seekforward",x=>{if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos+(x.seekOffset||15));SES.currentTime=Math.min(SES.duration||1e9,SES.currentTime+(x.seekOffset||15))})}catch(e){}
@@ -1673,6 +1716,68 @@ async function ekraniAcikTut(){
 document.addEventListener("visibilitychange",ekraniAcikTut);
 ["click","touchend"].forEach(t=>document.addEventListener(t,ekraniAcikTut,{passive:true}));
 ekraniAcikTut();
+
+// ---------------------------------------------------------------- Öğren (Kuran Arapçası, dinleyerek)
+const OG={acik:false,ders:1,tur:0,toplam:1,bas:[],ekran:[],dersler:[],istek:0,ara:1};
+const OGS=new Audio(); OGS.preload="auto"; OGS.setAttribute("playsinline","");
+try{const k=JSON.parse(localStorage.getItem("ogren")||"{}");if(k.ara)OG.ara=k.ara;if(k.yazi)document.body.classList.add("og-yazili")}catch(e){}
+function ogrenKaydet(ek){try{localStorage.setItem("ogren",JSON.stringify({ara:OG.ara,yazi:document.body.classList.contains("og-yazili"),ders:OG.ders,tur:OG.tur,zaman:OGS.currentTime||0,...(ek||{})}))}catch(e){}}
+async function ogrenAc(){
+  if(DN.acik)dinleAcKapa(); if(EZ.acik)ezberAcKapa();
+  OG.acik=true;document.body.classList.add("ogreniyor");
+  $("#ogYaziD").classList.toggle("acik",document.body.classList.contains("og-yazili"));$("#ogAra").value=String(OG.ara);
+  const d=await (await fetch("/api/ogren/durum")).json();
+  OG.ders=d.ders;OG.tur=d.tur;OG.toplam=d.toplam;OG.dersler=d.dersler;
+  let k={};try{k=JSON.parse(localStorage.getItem("ogren")||"{}")}catch(e){}
+  ogrenBaslik(d.baslik);
+  if(OGS.src&&OGS._ders===OG.ders&&OGS._tur===OG.tur)return;   // zaten yüklü: kaldığı yerden
+  await ogrenYukle(k.ders===OG.ders&&k.tur===OG.tur?k.zaman:0,false);
+}
+function ogrenKapat(){OGS.pause();ogrenKaydet();OG.acik=false;document.body.classList.remove("ogreniyor");$("#ogOyna").textContent="▶"}
+function ogrenBaslik(b){if(b)OG.baslik=b;$("#ogBaslik").textContent=`Ders ${OG.ders}. ${OG.baslik||""}`;$("#ogTur").textContent=`${OG.tur+1}. tur · ${OG.toplam} dersin ${OG.ders}.'si`;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`Ders ${OG.ders}. ${OG.baslik||""}`,artist:`${OG.tur+1}. tur`,album:"Kuran Arapçası",artwork:[{src:"/static/ikon-192.png",sizes:"192x192",type:"image/png"}]})}catch(e){}}
+async function ogrenYukle(zaman,cal){
+  const no=++OG.istek;$("#ogDurum").textContent="Ses hazırlanıyor…";
+  let r;
+  for(;;){
+    try{r=await (await fetch(`/api/ogren/tur?ders=${OG.ders}&tur=${OG.tur}&aralik=${OG.ara}`)).json()}catch(e){r={hata:1}}
+    if(no!==OG.istek)return;
+    if(r.url)break;
+    if(r.hazirlaniyor){$("#ogDurum").textContent=`Ses hazırlanıyor ${r.hazir} / ${r.toplam||"…"}`;continue}
+    $("#ogDurum").textContent="Ses hazırlanamadı. İnternet bağlantısını kontrol edip ▶'e tekrar basın.";return;
+  }
+  OG.bas=r.bas;OG.ekran=r.ekran;ogrenBaslik(r.baslik);
+  OGS.src=r.url;OGS._ders=OG.ders;OGS._tur=OG.tur;
+  if(zaman)OGS.addEventListener("loadedmetadata",()=>{OGS.currentTime=Math.min(zaman,(OGS.duration||zaman)-1)},{once:true});
+  $("#ogDurum").textContent="";ogrenEkran();
+  if(cal)ogrenCal();
+}
+function ogrenCal(){OGS.play().then(()=>{$("#ogOyna").textContent="⏸";oynaDurumu(true)}).catch(()=>{$("#ogOyna").textContent="▶"})}
+function ogrenOynaDur(){if(!OGS.src)return ogrenYukle(0,true);
+  if(OGS.paused)ogrenCal();else{OGS.pause();$("#ogOyna").textContent="▶";oynaDurumu(false);ogrenKaydet()}}
+function ogrenSira(){const t=OGS.currentTime;let i=0;while(i+1<OG.bas.length&&OG.bas[i+1]<=t+0.05)i++;return i}
+function ogrenSar(y){if(!OG.bas.length)return;const i=Math.max(0,Math.min(OG.bas.length-1,ogrenSira()+y));OGS.currentTime=OG.bas[i]+0.01}
+function ogrenEkran(){const e=OG.ekran[ogrenSira()]||{};
+  $("#ogAr").textContent=e.ar||"";$("#ogAr").classList.toggle("kuran",!!e.kuran);$("#ogTr").textContent=e.tr||"";
+  if(OGS.duration)$("#ogIlerleme").style.width=(100*OGS.currentTime/OGS.duration)+"%"}
+OGS.addEventListener("timeupdate",()=>{if(OG.acik)ogrenEkran();if(Math.floor(OGS.currentTime)%10===0)ogrenKaydet()});
+OGS.addEventListener("ended",async()=>{   // ders sonsuz döner: bir sonraki tur
+  OG.tur++;fetch("/api/ogren/tur",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tur:OG.tur})});
+  ogrenBaslik();await ogrenYukle(0,true)});
+OGS.addEventListener("pause",()=>{if(!OGS.ended){$("#ogOyna").textContent="▶"}});
+async function ogrenGit(yon,ders){
+  if(yon==="ileri"&&!confirm(`Ders ${OG.ders} öğrenildi mi? Sıradaki derse geçilecek.`))return;
+  const cal=!OGS.paused;OGS.pause();
+  const d=await (await fetch("/api/ogren/git",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({yon,ders})})).json();
+  OG.ders=d.ders;OG.tur=0;OG.toplam=d.toplam;OGS.removeAttribute("src");OGS._ders=0;ogrenBaslik(d.baslik);ogrenKaydet({zaman:0});
+  await ogrenYukle(0,cal||yon==="ileri");
+}
+function ogrenYazi(){document.body.classList.toggle("og-yazili");$("#ogYaziD").classList.toggle("acik",document.body.classList.contains("og-yazili"));ogrenKaydet()}
+function ogrenAraDegis(){OG.ara=parseFloat($("#ogAra").value)||1;ogrenKaydet();const cal=!OGS.paused;OGS.pause();OGS._ders=0;ogrenYukle(0,cal)}
+function ogrenListe(){
+  $("#modalIcerik").innerHTML=`<h3>Dersler</h3>`+OG.dersler.map(x=>`<div class="ara-ayet" onclick="modalKapat();ogrenGit('ders',${x.ders})">${x.ders===OG.ders?"▶ ":""}Ders ${x.ders}. ${esc(x.baslik)}</div>`).join("")+
+    `<p style="margin-top:14px"><button class="btn ikincil" onclick="if(confirm('Bütün dersler en baştan başlasın mı?')){modalKapat();ogrenGit('bas')}">Dersleri en baştan başlat</button></p>`;
+  $("#modalArka").style.display="flex"}
 </script>
 </body>
 </html>
