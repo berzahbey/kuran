@@ -94,6 +94,20 @@ ROLLER = {
     "abdulmuttalib": "ar-SA-HamedNeural|-16Hz|-12%",
     "asker": "ar-EG-ShakirNeural|+6Hz|+8%",
     "abd": "ar-SA-HamedNeural|+0Hz|-8%",
+    # 41-50
+    "lut": "ar-SA-HamedNeural|-6Hz|-8%",
+    "sahir": "ar-EG-ShakirNeural|-4Hz|+4%",
+    "ghulam": "ar-SA-HamedNeural|+18Hz|+2%",
+    "ghulam2": "ar-SA-ZariyahNeural|+30Hz|+0%",
+    "annas": "ar-EG-ShakirNeural|+0Hz|+6%",
+    "ghani": "ar-EG-ShakirNeural|-8Hz|+6%",
+    "sadik": "ar-SA-HamedNeural|+2Hz|-6%",
+    "umeyye": "ar-EG-ShakirNeural|-12Hz|+4%",
+    "bilal": "ar-SA-HamedNeural|-6Hz|-10%",
+    "abulahab": "ar-EG-ShakirNeural|-6Hz|+8%",
+    "qawm": "ar-EG-ShakirNeural|+4Hz|+0%",
+    "zulkarneyn": "ar-SA-HamedNeural|-14Hz|-8%",
+    "mushrik": "ar-EG-ShakirNeural|+6Hz|+6%",
 }
 
 _kilit = threading.Lock()
