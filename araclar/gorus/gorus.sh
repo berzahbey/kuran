@@ -3,6 +3,7 @@
 #   bash gorus.sh baslat     başlat (NVIDIA'nın ücretsiz modeli; anahtar sunucudaki uygulamalardan bulunur, yoksa Gemini)
 #   bash gorus.sh durum      kaç ayet bitti
 #   bash gorus.sh gunluk     son 30 satır
+#   bash gorus.sh dene       ücretsiz modelleri eksik bir ayette sınar (kaydetmez)
 #   bash gorus.sh durdur
 cd "$(dirname "$0")"
 VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"
@@ -23,6 +24,7 @@ case "$1" in
 import sqlite3; c=sqlite3.connect('/veri/kuran.db'); n=c.execute(\"SELECT count(*) FROM analiz WHERE tur='gorus_json'\").fetchone()[0]
 print(f'Analiz edilen: {n}/6236 ayet (%{n*100//6236})')"; docker ps --filter name=kuran-gorus --format 'işçi: {{.Status}}' ;;
   gunluk) tail -n 30 "$VERI/gorus/gunluk.txt" ;;
+  dene)   curl -fsL -H "Accept: application/vnd.github.raw" "$API/dene.py" -o dene.py && docker exec -i kuran-gorus python - < dene.py ;;
   durdur) docker rm -f kuran-gorus && echo durduruldu ;;
-  *) sed -n 2,6p "$0" ;;
+  *) sed -n 2,7p "$0" ;;
 esac

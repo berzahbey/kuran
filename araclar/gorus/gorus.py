@@ -25,11 +25,25 @@ def istek(url, veri=None, baslik=None, zaman=900):
     r = urllib.request.Request(url, data=None if veri is None else json.dumps(veri).encode(), headers=b, method="GET" if veri is None else "POST")
     with urllib.request.urlopen(r, timeout=zaman) as y: return json.loads(y.read())
 
+def akis(govde, sinir=1500):
+    """NVIDIA cevabını parça parça alır: uzun cevaplarda ağ geçidi zaman aşımına (504) düşülmesin."""
+    r = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions", data=json.dumps({**govde, "stream": True}).encode(),
+                               headers={"Content-Type": "application/json", "Accept": "text/event-stream", "Authorization": "Bearer " + NV})
+    bas, t = time.time(), []
+    with urllib.request.urlopen(r, timeout=300) as y:
+        for s in y:
+            if time.time() - bas > sinir: raise TimeoutError("cevap çok uzun sürdü")
+            s = s.decode("utf-8", "ignore").strip()
+            if not s.startswith("data:") or s[5:].strip() == "[DONE]": continue
+            c = json.loads(s[5:]).get("choices") or []
+            if c: t.append((c[0].get("delta") or {}).get("content") or "")
+    return "".join(t)
+
 def nv_modeller():
     """Tercih sırasıyla birkaç model: biri yoğunsa (503/504) sıradakine geçilir."""
     ids = [m["id"] for m in istek("https://integrate.api.nvidia.com/v1/models", baslik={"Authorization": "Bearer " + NV})["data"]]
     uygun = [i for i in ids if not any(x in i.lower() for x in ("embed", "safety", "guard", "reward", "vl", "coder", "vision", "parse", "rerank"))]
-    l = [] if not os.environ.get("NVIDIA_MODEL") else [os.environ["NVIDIA_MODEL"]]
+    l = [] if not os.environ.get("NVIDIA_MODEL") else [m.strip() for m in os.environ["NVIDIA_MODEL"].split(",") if m.strip()]   # seçilen modeller önce
     for k in TERCIH:
         for i in uygun:
             if k in i.lower() and i not in l: l.append(i); break
@@ -64,11 +78,8 @@ def yaz(sistem, mesaj, modeller):
         model = _siradaki(modeller)[0] if NV else modeller[0]
         try:
             if NV:
-                y = istek("https://integrate.api.nvidia.com/v1/chat/completions",
-                          {"model": model, "temperature": 0.2, "max_tokens": 8000,
-                           "messages": [{"role": "system", "content": sistem}, {"role": "user", "content": mesaj}]},
-                          {"Authorization": "Bearer " + NV})
-                m = y["choices"][0]["message"]; t = m.get("content") or m.get("reasoning_content") or ""
+                t = akis({"model": model, "temperature": 0.2, "max_tokens": 16000,
+                          "messages": [{"role": "system", "content": sistem}, {"role": "user", "content": mesaj}]})
             else:
                 y = istek(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                           {"systemInstruction": {"parts": [{"text": sistem}]}, "contents": [{"role": "user", "parts": [{"text": mesaj}]}],
@@ -109,7 +120,7 @@ def yaz(sistem, mesaj, modeller):
 def isle(k, modeller):
     s, a = k.split(":")
     p = istek(f"{UYG}/api/ayet/{s}/{a}/kaynak")
-    d = yaz(p["sistem"], p["mesaj"], modeller); m = d.pop("_model", "")
+    d = yaz(p["sistem"], p["mesaj"], modeller); m = d.get("_model", "")   # hangi modelin yazdığı kayıtta kalsın
     d.setdefault("kelimeler", []); d.setdefault("ayet", [])
     istek(f"{UYG}/api/ayet/{s}/{a}/analiz-kaydet", d)
     d["_model"] = m
