@@ -11,7 +11,7 @@ Akış (her sure, sırayla):
 Ücretsiz kota dolunca ertesi gün kaldığı yerden sürer. Durum: /veri/ses/meal-yz/durum.json, günlük: gunluk.txt
 Kullanım: python seslendir.py [sure listesi, ör. 93,81]   (boşsa 1..114)
 """
-import hashlib, io, json, os, re, sqlite3, subprocess, sys, time, wave, datetime
+import base64, hashlib, io, json, os, re, sqlite3, subprocess, sys, time, wave, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ton                      # Gemini TTS ve okuma notu istekleri (ses-deneme/ton.py)
 from ton import post, KotaBitti, SesYok
@@ -25,9 +25,11 @@ IS = os.path.join(VERI, "ses", "meal-yz")
 MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 SES = os.environ.get("TTS_SES", "Charon")
 PASAJ_HARF = int(os.environ.get("PASAJ_HARF", "3000"))   # ücretsiz katmanda günde ~10 istek: pasaj ne kadar uzunsa o kadar çabuk biter
+CHIRP = MODEL.startswith("chirp")   # Google Cloud TTS (Chirp 3 HD): ayda 1 milyon harf ücretsiz; ayet ayet okunur
+AYLIK_SINIR = int(os.environ.get("AYLIK_SINIR", "950000"))   # ücretsiz 1 milyonun altında kesin durma sınırı (tekrarlar dahil)
 ESIK = float(os.environ.get("DOGRULA_ESIK", "0.92"))
-DENEME = int(os.environ.get("TEKRAR", "3"))
-ARA = float(os.environ.get("TTS_ARA", "21"))           # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
+DENEME = int(os.environ.get("TEKRAR", "1" if CHIRP else "3"))
+ARA = float(os.environ.get("TTS_ARA", "0.5" if CHIRP else "21"))           # istekler arası saniye (ücretsiz katman dakikada ~3 istek)
 TEMEL = ton.TEMEL
 NOTLU = os.environ.get("OKUMA_NOTU", "0") == "1"   # pasaja özel okuma notu; Fâtiha denemesinde notsuz okuma daha iyi bulundu
 SR = 24000
@@ -99,7 +101,7 @@ def kuyruk_temizle(pcm):
     return x[:max(0, tepe - f10)].tobytes()
 
 def mp3(pcm, yol):
-    pcm = yumusat(kuyruk_temizle(pcm))
+    pcm = yumusat(pcm if CHIRP else kuyruk_temizle(pcm))
     pad = b"\x00\x00" * int(SR * 0.12)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-b:a", "64k", yol + ".part.mp3"], input=pad + pcm + pad, check=True)
@@ -130,12 +132,42 @@ def okuma_notu(s, metinler):
     except Exception as e:
         log("   okuma notu alınamadı, yalnız temel üslup:", e); return ""
 
+class AylikBitti(Exception): pass
+
+def harf_say(n):
+    """Aylık harf sayacı: istekten ÖNCE yazılır; sınır aşılacaksa istek hiç gönderilmez (ücret çıkmasın)."""
+    import fcntl
+    ay = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).strftime("%Y-%m")
+    with open(os.path.join(IS, "chirp-harf.json"), "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX); f.seek(0); d = json.loads(f.read() or "{}")
+        if d.get(ay, 0) + n > AYLIK_SINIR: raise AylikBitti(f"{ay}: {d.get(ay, 0)} harf kullanıldı, sınır {AYLIK_SINIR}")
+        d[ay] = d.get(ay, 0) + n
+        f.seek(0); f.truncate(); f.write(json.dumps(d)); f.flush(); os.fsync(f.fileno())
+
+def chirp(metin):
+    veri = json.dumps({"input": {"text": metin}, "voice": {"languageCode": "tr-TR", "name": f"tr-TR-Chirp3-HD-{SES}"},
+                       "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": float(os.environ.get("TTS_HIZ") or "1.0")}}).encode()
+    anahtar = open(os.path.join(VERI, ".google-tts-anahtar")).read().strip()
+    for i in range(4):
+        harf_say(len(metin))
+        try:
+            r = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", data=veri,
+                                       headers={"Content-Type": "application/json", "x-goog-api-key": anahtar})
+            with urllib.request.urlopen(r, timeout=120) as y: ham = base64.b64decode(json.loads(y.read())["audioContent"])
+            with wave.open(io.BytesIO(ham)) as w: return w.readframes(w.getnframes())
+        except urllib.error.HTTPError as e:
+            g = e.read().decode(errors="ignore")[:400]
+            if e.code in (429, 500, 503) and i < 3: time.sleep(20 * (i + 1)); continue
+            raise RuntimeError(f"Google TTS {e.code}: {g}")
+
 _son = [0.0]
 def oku(metinler, notu):
     bekle = ARA - (time.time() - _son[0])
     if bekle > 0: time.sleep(bekle)
     uslup = f"{TEMEL}; {notu.rstrip('.')}" if notu else TEMEL
-    try: return ton.tts(ton.pasaj_metni(metinler, [""] * len(metinler)), SES, uslup, MODEL)
+    try:
+        if CHIRP: return chirp(" ".join(metinler))
+        return ton.tts(ton.pasaj_metni(metinler, [""] * len(metinler)), SES, uslup, MODEL)
     finally: _son[0] = time.time()
 
 WM = []
@@ -156,6 +188,9 @@ def yazıya(pcm):
 def bol(pcm, metinler):
     """Pasaj sesi -> her ayet için (pcm parçası, benzerlik) ya da None (okunmamış)."""
     kel = yazıya(pcm)
+    if CHIRP:   # tek ayet: bölme yok, sesin tamamı kullanılır
+        oran, fark = karsilastir(metinler[0], " ".join(k[0] for k in kel))
+        return [(pcm, oran, fark, iyi_mi(metinler[0], oran, fark))]
     konum, duyulan, zaman = hizala(kel, metinler)
     bulunan = [i for i, k in enumerate(konum) if k]
     sonuc = [None] * len(metinler)
@@ -194,7 +229,7 @@ def iyi_mi(metin, oran, fark):
 def pasajlar(bekleyen, metin):
     grup, harf = [], 0
     for a in bekleyen:
-        if grup and (harf + len(metin[a]) > PASAJ_HARF or a != grup[-1] + 1):
+        if grup and (CHIRP or harf + len(metin[a]) > PASAJ_HARF or a != grup[-1] + 1):
             yield grup; grup, harf = [], 0
         grup.append(a); harf += len(metin[a])
     if grup: yield grup
@@ -204,6 +239,13 @@ def yarina_kadar_bekle(neden):
     simdi = datetime.datetime.utcnow(); hedef = simdi.replace(hour=8, minute=10, second=0, microsecond=0)
     if hedef <= simdi: hedef += datetime.timedelta(days=1)
     log(f"Günlük ücretsiz kota doldu ({neden[:120]}). {hedef:%Y-%m-%d %H:%M} UTC'de sürecek.")
+    time.sleep((hedef - simdi).total_seconds())
+
+def gelecek_ayi_bekle(neden):
+    simdi = datetime.datetime.utcnow()
+    hedef = (simdi - datetime.timedelta(hours=8)).replace(day=1, hour=12, minute=0, second=0) + datetime.timedelta(days=32)
+    hedef = hedef.replace(day=1)
+    log(f"Aylık ücretsiz harf sınırına gelindi ({neden}). {hedef:%Y-%m-%d} günü sürecek; ücret çıkmaz.")
     time.sleep((hedef - simdi).total_seconds())
 
 def sure_isle(s):
@@ -267,6 +309,13 @@ def eskileri_yumusat():
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "yumusat":
     eskileri_yumusat(); sys.exit(0)
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "ornek":   # uygulamadaki seslere dokunmadan dinleme örneği
+    kl = os.path.join(VERI, "ses", "ornek"); os.makedirs(kl, exist_ok=True)
+    for ad, s, ay in (("fatiha", 1, range(1, 8)), ("duha", 93, range(1, 12)), ("tekvir", 81, range(1, 30)), ("bakara", 2, range(1, 8))):
+        m = meal(s); bos = b"\x00\x00" * int(SR * 0.6)
+        mp3(bos.join(oku([m[a]], "") for a in ay if a in m), os.path.join(kl, f"chirp-{ad}.mp3")); print("hazır:", f"chirp-{ad}.mp3", flush=True)
+    sys.exit(0)
+
 if __name__ == "__main__":
     # önceki sürümde yalnız yazım farkı yüzünden "şüpheli" sayılanları düzelt
     for k, v in durum.items():
@@ -279,6 +328,8 @@ if __name__ == "__main__":
       while i < len(sureler):
         try:
             sure_isle(sureler[i]); i += 1
+        except AylikBitti as k:
+            kaydet(); gelecek_ayi_bekle(str(k))
         except KotaBitti as k:
             kaydet(); yarina_kadar_bekle(str(k))
         except Exception as e:

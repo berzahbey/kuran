@@ -8,14 +8,20 @@
 #   bash seslendir.sh yeniden 81:19,2:61   bu ayetleri sil ve yeniden okut (beğenmediğiniz okuma için)
 #   bash seslendir.sh yumusat       önceden okunmuş ayet seslerindeki geçiş çıtırtısını giderir (kota harcamaz)
 #   bash seslendir.sh zamanla [2,36]  geçici (Kitap Okuma) kaydında ayet başlangıçlarını Whisper ile bulur (kesin); boşsa tüm sureler
+#   bash seslendir.sh anahtar       Google Cloud TTS anahtarını gizlice kaydeder (Chirp 3 HD, ayda 1 milyon harf ücretsiz)
+#   bash seslendir.sh ornek         Chirp örneği: veri/ses/ornek/chirp-*.mp3 (uygulamadaki seslere dokunmaz)
+#   bash seslendir.sh motor chirp   seslendirme motorunu seçer (chirp | gemini); sonra baslat
 # Ses: Charon, model gemini-3.8-flash-lite-tts (TTS_SES / TTS_MODEL ile değişir). Anahtarlar sunucudaki uygulamaların ayarlarından bulunur.
 cd "$(dirname "$0")"
 VERI="${VERI:-/DATA/AppData/kuran-calisma/veri}"
 API=https://api.github.com/repos/berzahbey/kuran/contents/araclar
+MOTOR_YOL="$VERI/ses/meal-yz/motor"
+[ -z "$TTS_MODEL" ] && [ "$(cat "$MOTOR_YOL" 2>/dev/null)" = chirp ] && export TTS_MODEL=chirp3-hd
 indir() { for f in seslendir/seslendir.py seslendir/zamanla_w.py seslendir/Dockerfile ses-deneme/ton.py ses-deneme/hizala.py ses-deneme/dogrula.py; do
     curl -fsL -H "Accept: application/vnd.github.raw" "$API/$f" -o "$(basename $f)" || { echo "indirilemedi: $f"; exit 1; }; done
   docker build -q -t kuran-seslendir . >/dev/null && echo "seslendirme imajı hazır"; }
 anahtar() {
+  case "$TTS_MODEL" in chirp*) [ -s "$VERI/.google-tts-anahtar" ] || { echo "Google anahtarı yok: bash seslendir.sh anahtar"; exit 1; }; echo "Motor: Google Chirp 3 HD"; return;; esac
   ortamlar() { for c in $(docker ps -q); do docker inspect "$c" --format '{{range .Config.Env}}{{println .}}{{end}}'; done 2>/dev/null; }
   [ -n "$GEMINI_KEY" ] || GEMINI_KEY=$(docker inspect kuran-calisma --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^YZ_ANAHTAR=//p')
   [ -n "$GEMINI_KEY" ] || GEMINI_KEY=$(ortamlar | grep -o 'AIza[0-9A-Za-z_-]\{30,\}' | head -1)
@@ -23,11 +29,15 @@ anahtar() {
   echo "Gemini anahtarı: $([ -n "$GEMINI_KEY" ] && echo bulundu || echo YOK)   NVIDIA (okuma notları): $([ -n "$NVIDIA_KEY" ] && echo bulundu || echo 'yok, notları Gemini yazar')"
   [ -n "$GEMINI_KEY" ] || { echo "GEMINI_KEY yok"; exit 1; }; }
 calistir() { docker run "$@" -v "$VERI":/veri -e GEMINI_KEY="$GEMINI_KEY" -e NVIDIA_KEY="$NVIDIA_KEY" \
-  -e TTS_MODEL -e TTS_SES -e OKUMA_NOTU -e PASAJ_HARF -e DOGRULA_ESIK -e WHISPER_MODEL -e WHISPER_IS kuran-seslendir "$SURELER"; }
+  -e TTS_MODEL -e TTS_SES -e OKUMA_NOTU -e PASAJ_HARF -e DOGRULA_ESIK -e WHISPER_MODEL -e WHISPER_IS -e TTS_HIZ -e AYLIK_SINIR kuran-seslendir "$SURELER"; }
 case "$1" in
   dene)   SURELER="${2:-93,81}"; indir; anahtar; calistir --rm ;;
   baslat) SURELER="${2:-}"; indir; anahtar; docker rm -f kuran-seslendir >/dev/null 2>&1
           calistir -d --name kuran-seslendir --restart unless-stopped --cpus 4 && echo "Arka planda başladı. İzlemek: bash seslendir.sh gunluk" ;;
+  anahtar) read -rsp "Google anahtarını yapıştırıp Enter'a basın (ekranda görünmez): " K; echo; [ -n "$K" ] || exit 1
+          (umask 077; printf %s "$K" > "$VERI/.google-tts-anahtar") && echo "kaydedildi" ;;
+  ornek)  export TTS_MODEL=chirp3-hd; SURELER=ornek; indir; anahtar; calistir --rm ;;
+  motor)  case "$2" in chirp|gemini) mkdir -p "$(dirname "$MOTOR_YOL")"; echo "$2" > "$MOTOR_YOL"; echo "motor: $2 (geçerli olması için: bash seslendir.sh baslat)";; *) echo "chirp ya da gemini yazın";; esac ;;
   durdur) docker rm -f kuran-seslendir && echo "durduruldu (kaldığı yer saklı; baslat ile sürer)" ;;
   yumusat) indir; anahtar; calisiyordu=$(docker ps -q --filter name=^kuran-seslendir$)
           [ -n "$calisiyordu" ] && docker rm -f kuran-seslendir >/dev/null
@@ -45,7 +55,7 @@ for k in os.environ["A"].split(","):
 json.dump(d, open(y, "w"), ensure_ascii=False); print("silindi:", os.environ["A"])
 PY
           SURELER=$(echo "$2" | tr , '\n' | cut -d: -f1 | sort -un | paste -sd,); indir; anahtar; calistir --rm ;;
-  gunluk) tail -n 40 "$VERI/ses/meal-yz/gunluk.txt" ;;
+  gunluk) tail -n 40 "$VERI/ses/meal-yz/gunluk.txt"; [ -f "$VERI/ses/meal-yz/chirp-harf.json" ] && echo "Chirp harf kullanımı: $(cat "$VERI/ses/meal-yz/chirp-harf.json")" ;;
   durum)  docker exec -i kuran-calisma python3 - <<'PY'
 import json, os, collections
 d = json.load(open("/veri/ses/meal-yz/durum.json")) if os.path.exists("/veri/ses/meal-yz/durum.json") else {}
