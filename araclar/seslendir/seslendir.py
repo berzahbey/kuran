@@ -2,11 +2,11 @@
 
 Akış (her sure, sırayla):
   1. Metin sistemdeki son mealden alınır (yalın meal, dipnotsuz). Sesi bitmiş ve metni değişmemiş ayet atlanır.
-  2. Bekleyen ayetler pasajlara toplanır (en çok PASAJ_HARF harf); her pasaja bir dil modeli tek bir okuma notu yazar
+  2. Bekleyen ayetler, sure sınırına bakılmadan pasajlara toplanır (en çok PASAJ_HARF harf: günde ~10 istek boşa gitmesin); her pasaja bir dil modeli tek bir okuma notu yazar
      (manaya uygun ton: kıyamet ağır ve ciddi, teselli yumuşak; asla neşeli ya da teatral değil).
   3. Gemini TTS pasajı tek istekte okur (ses: Charon, model: gemini-3.8-flash-lite-tts — Duhâ denemesinde seçilen).
   4. Whisper sesi yazıya döker; kelime zamanlarıyla ayetlere bölünür, her ayet mealle kelime kelime karşılaştırılır.
-  5. Eksik ya da yanlış okunan ayet tek başına yeniden okutulur (en çok DENEME kez); yine olmazsa en iyisi kalır, "şüpheli" işaretlenir.
+  5. Eksik ya da yanlış okunan ayetler biriktirilip toplu hâlde yeniden okutulur (en çok DENEME kez); yine olmazsa en iyisi kalır, "şüpheli" işaretlenir.
   6. Her ayet /veri/ses/meal/SSSAAA.mp3 olarak yazılır: uygulama hemen çalar ("Yalnız Türkçe" / "Arapça + Türkçe").
 Ücretsiz kota dolunca ertesi gün kaldığı yerden sürer. Durum: /veri/ses/meal-yz/durum.json, günlük: gunluk.txt
 Kullanım: python seslendir.py [sure listesi, ör. 93,81]   (boşsa 1..114)
@@ -23,6 +23,8 @@ DB = os.path.join(VERI, "kuran.db")
 CIKTI = os.path.join(VERI, "ses", "meal")
 IS = os.path.join(VERI, "ses", "meal-yz")
 MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
+IKINCI = os.environ.get("TTS_MODEL2", "")   # kotası ayrı ikinci Gemini modeli (aynı ses); boşsa kullanılmaz
+BILINEN = [MODEL, "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]   # bunlarla okunmuş ayet yeniden okunmaz
 SES = os.environ.get("TTS_SES", "Charon")
 PASAJ_HARF = int(os.environ.get("PASAJ_HARF", "3000"))   # ücretsiz katmanda günde ~10 istek: pasaj ne kadar uzunsa o kadar çabuk biter
 CHIRP = MODEL.startswith("chirp")   # Google Cloud TTS (Chirp 3 HD): ayda 1 milyon harf ücretsiz; ayet ayet okunur
@@ -52,7 +54,7 @@ def meal(s):
     ay = sorted(set(yl) | set(tm))
     return {a: re.sub(r"\s+", " ", re.sub(r"\[\d+\]", "", yl.get(a) or tm.get(a))).replace("’", "'").replace("‘", "'").strip() for a in ay}
 
-def imza(t): return hashlib.sha1(f"{MODEL}|{SES}|{t}".encode()).hexdigest()[:12]
+def imza(t, model=None): return hashlib.sha1(f"{model or MODEL}|{SES}|{t}".encode()).hexdigest()[:12]
 
 def _sessiz_nokta(pcm, a, b):
     """a–b saniye aralığında en sessiz 10 ms'nin ortası (ayet sınırı kelimenin ortasına ya da nefese denk gelmesin)."""
@@ -161,13 +163,13 @@ def chirp(metin):
             raise RuntimeError(f"Google TTS {e.code}: {g}")
 
 _son = [0.0]
-def oku(metinler, notu):
+def oku(metinler, notu, model=None):
     bekle = ARA - (time.time() - _son[0])
     if bekle > 0: time.sleep(bekle)
     uslup = f"{TEMEL}; {notu.rstrip('.')}" if notu else TEMEL
     try:
         if CHIRP: return chirp(" ".join(metinler))
-        return ton.tts(ton.pasaj_metni(metinler, [""] * len(metinler)), SES, uslup, MODEL)
+        return ton.tts(ton.pasaj_metni(metinler, [""] * len(metinler)), SES, uslup, model or MODEL)
     finally: _son[0] = time.time()
 
 WM = []
@@ -283,6 +285,75 @@ def sure_isle(s):
     t = [durum.get(f"{s}:{a}", {}).get("durum") for a in metin]
     log(f"   {s}. sure: {t.count('tamam')} tamam, {t.count('şüpheli')} şüpheli, {len(metin) - t.count('tamam') - t.count('şüpheli')} eksik")
 
+def toplu(sureler):
+    """Gemini: bütün surelerin bekleyen ayetleri tek kuyrukta; her istek PASAJ_HARF'e kadar doldurulur."""
+    metin, sira = {}, []
+    for s in sureler:
+        for a, t in meal(s).items(): metin[(s, a)] = t; sira.append((s, a))
+    ad = lambda k: f"{k[0]}:{k[1]}"
+    yol = lambda k: os.path.join(CIKTI, f"{k[0]:03d}{k[1]:03d}.mp3")
+    dy = os.path.join(IS, "deneme.json"); say = json.load(open(dy)) if os.path.exists(dy) else {}
+    for k in [k for k in say if k not in durum]: del say[k]   # hiç okunamamışlara her başlatmada yeni hak
+    kabul = lambda k: {imza(metin[k], m) for m in ([MODEL] if CHIRP else BILINEN)}
+    im = {k: kabul(k) for k in sira}
+    def hal(k):
+        """yeni | tekrar | tamam"""
+        d = durum.get(ad(k), {}); n = say.get(ad(k), 0)
+        gecerli = d.get("imza") in im[k] and bool(d.get("not")) == NOTLU and os.path.exists(yol(k))
+        if gecerli: return "tekrar" if d.get("durum") == "şüpheli" and 0 < n < DENEME else "tamam"   # sayacı olmayan şüpheliler eskiden denenmiş
+        if d and d.get("imza") not in im[k]: say.pop(ad(k), None); n = 0   # meal metni değişmiş
+        return "yeni" if n == 0 else "tekrar" if n < DENEME + 2 else "tamam"
+    def doldur(l):
+        g, h = [], 0
+        for k in l:
+            if g and h + len(metin[k]) > PASAJ_HARF: break
+            g.append(k); h += len(metin[k])
+        return g
+    modeller = [m for m in (MODEL, IKINCI) if m]; bosta = {m: 0 for m in modeller}
+    ozel = []   # ses gelmeyen pasajın yarıları
+    basla = sum(hal(k) != "tamam" for k in sira)
+    log(f"{basla} ayet okunacak, {sum(len(metin[k]) for k in sira if hal(k) != 'tamam')} harf")
+    while True:
+        yeni = [k for k in sira if hal(k) == "yeni"]; tek = [k for k in sira if hal(k) == "tekrar"]
+        if ozel: grup = ozel.pop(0)
+        elif tek and (not yeni or sum(len(metin[k]) for k in tek) >= PASAJ_HARF): grup = doldur(tek)
+        elif yeni:
+            grup = doldur(yeni)
+            if len(grup) == len(yeni): grup = doldur(yeni + tek)   # son pasajda boş kalan yer tekrarlarla dolsun
+        else: return
+        hazir = [m for m in modeller if bosta[m] <= time.time()]
+        if not hazir:
+            if grup: ozel.insert(0, grup)
+            for m in modeller: bosta[m] = 0
+            yarina_kadar_bekle("bütün modeller"); continue
+        model = hazir[0]; metinler = [metin[k] for k in grup]
+        notu = okuma_notu(grup[0][0], metinler) if NOTLU else ""
+        log(f"   {ad(grup[0])} … {ad(grup[-1])}: {len(grup)} ayet, {sum(map(len, metinler))} harf [{model}]" + (f"  not: {notu}" if notu else ""))
+        try: pcm = oku(metinler, notu, model)
+        except KotaBitti as e:
+            log(f"   {model}: günlük kota doldu ({str(e)[:100]})"); bosta[model] = time.time() + 1e9; ozel.insert(0, grup); continue
+        except SesYok as e:
+            log(f"   ses gelmedi ({str(e)[:150]})" + (" → ikiye bölünüyor" if len(grup) > 1 else ""))
+            if len(grup) > 1: ozel[:0] = [grup[:len(grup) // 2], grup[len(grup) // 2:]]
+            else: say[ad(grup[0])] = say.get(ad(grup[0]), 0) + 1
+            json.dump(say, open(dy, "w")); continue
+        except Exception:
+            ozel.insert(0, grup); log("   istek hatası, 5 dk sonra yeniden:", repr(sys.exc_info()[1])[:300]); time.sleep(300); continue
+        iyi = 0
+        for k, m, p in zip(grup, metinler, bol(pcm, metinler)):
+            say[ad(k)] = say.get(ad(k), 0) + 1; d = durum.get(ad(k), {})
+            if p is None:
+                log(f"   {ad(k)} okunmamış" + ("" if say[ad(k)] < DENEME + 2 else " ✗ bırakıldı; 'yeniden' ile okutabilirsiniz")); continue
+            eski = d.get("oran", 0) if d.get("imza") in im[k] and os.path.exists(yol(k)) else -1
+            if p[3]: iyi += 1
+            else: log(f"   {ad(k)} %{p[1] * 100:.0f}" + (" → tekrar listesinde" if say[ad(k)] < DENEME else " ? şüpheli kaldı, dinleyin") + "  " + " | ".join(p[2])[:200])
+            if p[3] or p[1] > eski:
+                mp3(p[0], yol(k))
+                durum[ad(k)] = {"imza": imza(m, model), "oran": round(p[1], 3), "durum": "tamam" if p[3] else "şüpheli", "fark": p[2][:6],
+                                "not": notu, "tarih": time.strftime("%Y-%m-%d %H:%M"), "yumusak": 2, "model": model}
+        json.dump(say, open(dy, "w")); kaydet()
+        log(f"   → {iyi}/{len(grup)} tamam; kalan {sum(hal(k) != 'tamam' for k in sira)} ayet")
+
 def eskileri_yumusat():
     """Önceden yazılmış ayet seslerinin başına/sonuna ses açılışı/kapanışı ekler (yeniden okutmadan, kota harcamadan)."""
     n = 0
@@ -309,6 +380,12 @@ def eskileri_yumusat():
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "yumusat":
     eskileri_yumusat(); sys.exit(0)
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "ornek2":   # ikinci Gemini modeliyle dinleme örneği
+    kl = os.path.join(VERI, "ses", "ornek"); os.makedirs(kl, exist_ok=True)
+    for ad, s, ay in (("duha", 93, range(1, 12)), ("tekvir", 81, range(1, 30))):
+        m = meal(s); mp3(oku([m[a] for a in ay], "", "gemini-3.8-flash-tts"), os.path.join(kl, f"ikinci-{ad}.mp3")); print("hazır:", f"ikinci-{ad}.mp3", flush=True)
+    sys.exit(0)
+
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "ornek":   # uygulamadaki seslere dokunmadan dinleme örneği
     kl = os.path.join(VERI, "ses", "ornek"); os.makedirs(kl, exist_ok=True)
     for ad, s, ay in (("fatiha", 1, range(1, 8)), ("duha", 93, range(1, 12)), ("tekvir", 81, range(1, 30)), ("bakara", 2, range(1, 8))):
@@ -323,6 +400,10 @@ if __name__ == "__main__":
     kaydet()
     sureler = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "").split(",") if x.strip()] or list(range(114, 0, -1))   # sondan başa: kısa sureler önce biter
     log(f"Başladı: {len(sureler)} sure, model {MODEL}, ses {SES}, {'okuma notlu' if NOTLU else 'notsuz (temel üslup)'}")
+    if not CHIRP:
+        toplu(sureler); log("Bitti.")
+        if len(sys.argv) < 2 or not sys.argv[1]: time.sleep(86400)   # arka planda: günde bir, meal değişmiş mi bakılır
+        sys.exit(0)
     for tur in (1, 2):   # ikinci tur: ilk turda okunamayan ayetler
       i = 0
       while i < len(sureler):
