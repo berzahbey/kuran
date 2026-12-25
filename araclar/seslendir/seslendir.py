@@ -207,7 +207,12 @@ def bol(pcm, metinler):
     return sonuc
 
 def _yazim(x):   # "de/da" bağlacı ve boşluk farkı (Whisper "de"yi "da", "Allah'ın"ı "Allah ın" yazabiliyor)
-    return "".join({"da": "de", "ta": "de", "te": "de"}.get(w, w) for w in x.split())
+    # okunuşu aynı, yazılışı farklı olanlar: "Allah ın", tesbih/tespih, fetihden/fetihten, "halkı ile"/halkıyla, -lar ise/-larsa
+    x = re.sub(r"\s+i([ls])e\b", r"\1e", x)
+    x = re.sub(r"(?<=\w)y?([ls])[ae]\b", r"\1e", x)
+    x = re.sub(r"\brasul", "resul", x)
+    x = "".join({"da": "de", "ta": "de", "te": "de"}.get(w, w[:1] + w[1:].translate(str.maketrans("bcdg", "pçtk"))) for w in x.split())
+    return x.translate(str.maketrans("ç", "c"))
 
 def onemli(fark):
     """Yalnız yazım farkı olanları at: Whisper "Allah'ın"ı "Allah ın" diye ayırıyor (boşluklar atılınca aynı)."""

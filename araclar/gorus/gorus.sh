@@ -24,7 +24,12 @@ case "$1" in
       python:3.11-slim python -u /gorus.py >/dev/null && echo "Arka planda başladı." && sleep 20 && tail -n 5 "$VERI/gorus/gunluk.txt" ;;
   durum)  docker exec -i kuran-calisma python3 -c "
 import sqlite3; c=sqlite3.connect('/veri/kuran.db'); n=c.execute(\"SELECT count(*) FROM analiz WHERE tur='gorus_json'\").fetchone()[0]
-print(f'Analiz edilen: {n}/6236 ayet (%{n*100//6236})')"; docker ps --filter name=kuran-gorus --format 'işçi: {{.Status}}' ;;
+print(f'Analiz edilen: {n}/6236 ayet (%{n*100//6236})')
+import json, collections
+m=collections.Counter(); y=0
+for (t,) in c.execute(\"SELECT metin FROM analiz WHERE tur='gorus_json'\"):
+    d=json.loads(t); y+=d.get('_surum',1)>=2; m[d.get('_model','eski kayıt').split('/')[-1]]+=1
+print(f'Yeni yönergeyle: {y} · ' + ', '.join(f'{k} {v}' for k,v in m.most_common()))"; docker ps --filter name=kuran-gorus --format 'işçi: {{.Status}}' ;;
   gunluk) tail -n 30 "$VERI/gorus/gunluk.txt" ;;
   dene)   curl -fsL -H "Accept: application/vnd.github.raw" "$API/dene.py" -o dene.py && docker exec -i kuran-gorus python - < dene.py ;;
   model)  M="$VERI/gorus/modeller.txt"; touch "$M"; case "$2" in

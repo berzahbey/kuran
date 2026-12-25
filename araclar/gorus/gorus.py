@@ -7,7 +7,7 @@ import json, os, re, sys, time, threading, urllib.request, urllib.error
 
 UYG = os.environ.get("UYG", "http://127.0.0.1:8120")
 NV = os.environ.get("NVIDIA_KEY", ""); GM = os.environ.get("GEMINI_KEY", "")
-ISCI = int(os.environ.get("ISCI", "2"))
+ISCI = int(os.environ.get("ISCI", "3"))
 TERCIH = ["kimi-k3", "nemotron-3-ultra", "deepseek-v3", "deepseek", "mistral-large", "qwen3", "llama-3.3-70b"]
 os.makedirs("/veri/gorus", exist_ok=True)
 try: EK = [x.strip() for x in open("/veri/gorus/modeller.txt") if x.strip()]
@@ -29,12 +29,12 @@ def istek(url, veri=None, baslik=None, zaman=900):
     r = urllib.request.Request(url, data=None if veri is None else json.dumps(veri).encode(), headers=b, method="GET" if veri is None else "POST")
     with urllib.request.urlopen(r, timeout=zaman) as y: return json.loads(y.read())
 
-def akis(govde, sinir=1500):
+def akis(govde, sinir=1800):
     """NVIDIA cevabını parça parça alır: uzun cevaplarda ağ geçidi zaman aşımına (504) düşülmesin."""
     r = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions", data=json.dumps({**govde, "stream": True}).encode(),
                                headers={"Content-Type": "application/json", "Accept": "text/event-stream", "Authorization": "Bearer " + NV})
     bas, t = time.time(), []
-    with urllib.request.urlopen(r, timeout=300) as y:
+    with urllib.request.urlopen(r, timeout=600) as y:
         for s in y:
             if time.time() - bas > sinir: raise TimeoutError("cevap çok uzun sürdü")
             s = s.decode("utf-8", "ignore").strip()
@@ -57,7 +57,7 @@ class Kota(Exception): pass
 class Yogun(Exception): pass
 
 # model sağlığı: üst üste yoğun cevap veren model bir süre dinlendirilir; kaldırılan model bir daha denenmez
-_dinlen = {}; _hata = {}; _olu = set(); _tazelendi = [time.time()]
+_dinlen = {}; _basari = {}; _hata = {}; _olu = set(); _tazelendi = [time.time()]
 def tazele(modeller):
     """Saatte bir NVIDIA model listesini yeniler (yeni çıkan iyi modeller eklensin, kalkanlar düşsün)."""
     if time.time() - _tazelendi[0] < 3600: return
@@ -124,7 +124,7 @@ def yaz(sistem, mesaj, modeller):
         try:
             d = coz(akis({"model": model, "temperature": 0.2, "max_tokens": 16000, **ayar(model),
                           "messages": [{"role": "system", "content": sistem}, {"role": "user", "content": mesaj}]}))
-            _hata[model] = 0; d["_model"] = model
+            _hata[model] = 0; _basari[model] = time.time(); d["_model"] = model
             return d
         except urllib.error.HTTPError as e:
             g = e.read().decode(errors="ignore")[:300]; son = f"{model}: {e.code} {g}"
@@ -146,7 +146,9 @@ def yaz(sistem, mesaj, modeller):
             time.sleep(min(300, 30 * (i + 1)))
         except (TimeoutError, OSError) as e:   # zaman aşımı da yoğunluk sayılır
             son = f"{model}: {repr(e)[:200]}"
-            _hata[model] = _hata.get(model, 0) + 1; _dinlen[model] = time.time() + 900
+            _hata[model] = _hata.get(model, 0) + 1
+            # son 3 saatte çalışmış model hemen yine denenir; hiç cevap vermeyen gitgide daha seyrek (en çok 12 saat)
+            _dinlen[model] = time.time() + (60 if time.time() - _basari.get(model, 0) < 10800 else min(43200, 900 * 2 ** min(_hata[model], 6)))
             time.sleep(5)
         except Exception as e:
             son = f"{model}: {repr(e)[:250]}"; time.sleep(15)
