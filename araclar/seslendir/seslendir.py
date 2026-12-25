@@ -75,6 +75,20 @@ def _sessiz_nokta(pcm, a, b):
     o = (en_uzun[0] + en_uzun[1]) / 2 if en_uzun[1] > en_uzun[0] else e.index(min(e))
     return a + (o * adim + n / 2) / SR
 
+def sessizler(pcm, a=0.0, b=None, enaz=0.15, esik=330):
+    """a–b saniye aralığındaki sessiz bölümler [(başlangıç, bitiş)]."""
+    import array
+    a = max(0.0, a); b = min(len(pcm) / 2 / SR, b if b is not None else 1e9)
+    x = array.array("h"); x.frombytes(pcm[int(a * SR) * 2:int(max(a, b) * SR) * 2])
+    n, l, bas = SR // 100, [], None
+    s = [sum(v * v for v in x[i:i + n:2]) / (n / 2) < esik * esik for i in range(0, len(x) - n + 1, n)]
+    for i, q in enumerate(s + [False]):
+        if q and bas is None: bas = i
+        elif not q and bas is not None:
+            if (i - bas) * 0.01 >= enaz: l.append((a + bas * 0.01, a + i * 0.01))
+            bas = None
+    return l
+
 def yumusat(pcm, gir=0.012, cik=0.03):
     """Başa ve sona kısa ses açılışı/kapanışı: kesilen yerde çıt/cızırtı olmasın."""
     import array
@@ -196,14 +210,31 @@ def bol(pcm, metinler):
     konum, duyulan, zaman = hizala(kel, metinler)
     bulunan = [i for i, k in enumerate(konum) if k]
     sonuc = [None] * len(metinler)
+    # Ayet sınırı: Whisper kelime zamanlarını kaydırabildiği için (son hece sonraki ayete kalıyordu) önceki ayetin son kelimesinin
+    # başından sonraki ayetin ilk kelimesinin sonuna kadar olan aralıktaki en uzun sessizlik aranır.
+    sinir, saglam = {}, {}
+    for i, j in zip(bulunan, bulunan[1:]):
+        a, b = zaman[konum[i][1]], zaman[konum[j][0]]
+        l = sessizler(pcm, a[0], b[1] + 0.3)
+        if not l:
+            m = _sessiz_nokta(pcm, a[1], b[0]); sinir[i, j] = (m, m); saglam[i, j] = False
+        elif j == i + 1:
+            u = max(l, key=lambda t: t[1] - t[0]); sinir[i, j] = ((u[0] + u[1]) / 2,) * 2; saglam[i, j] = True
+        else:   # arada okunmamış sayılan ayet var: onun sesi iki komşuya da karışmasın
+            sinir[i, j] = (sum(l[0]) / 2, sum(l[-1]) / 2); saglam[i, j] = True
+    sure_ = len(pcm) / 2 / SR
     for n, i in enumerate(bulunan):
         bk, sk, _ = konum[i]
-        bas, son = zaman[bk][0], zaman[sk][1]
-        # sınırlar: önceki ayetin son kelimesi ile bu ayetin ilk kelimesi arasındaki en sessiz yer
-        bas = _sessiz_nokta(pcm, zaman[konum[bulunan[n - 1]][1]][1], bas) if n else _sessiz_nokta(pcm, bas - 0.3, bas)
-        son = _sessiz_nokta(pcm, son, zaman[konum[bulunan[n + 1]][0]][0]) if n < len(bulunan) - 1 else son + 0.25
+        if n: bas = sinir[bulunan[n - 1], i][1]
+        else:
+            l = [t for t in sessizler(pcm, 0, zaman[bk][1], 0.05)]; bas = max(0.0, l[-1][1] - 0.25) if l and i == 0 and l[-1][1] <= zaman[bk][0] + 0.5 else max(0.0, zaman[bk][0] - 0.3)
+        if n < len(bulunan) - 1: son = sinir[i, bulunan[n + 1]][0]
+        elif i == len(metinler) - 1: son = sure_   # pasajın sonu: son hece kesilmesin
+        else: l = sessizler(pcm, zaman[sk][0]); son = sum(l[0]) / 2 if l else sure_
         oran, fark = karsilastir(metinler[i], " ".join(duyulan[bk:sk + 1]))
-        sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, iyi_mi(metinler[i], oran, fark))
+        temiz = all(saglam.get(k, True) for k in ((bulunan[n - 1], i) if n else None, (i, bulunan[n + 1]) if n < len(bulunan) - 1 else None))
+        if not temiz: fark = fark + ["kesim: ayetler arasında sessizlik yok"]
+        sonuc[i] = (pcm[int(bas * SR) * 2:int(son * SR) * 2], oran, fark, temiz and iyi_mi(metinler[i], oran, fark))
     return sonuc
 
 def _yazim(x):   # "de/da" bağlacı ve boşluk farkı (Whisper "de"yi "da", "Allah'ın"ı "Allah ın" yazabiliyor)
@@ -359,6 +390,24 @@ def toplu(sureler):
         json.dump(say, open(dy, "w")); kaydet()
         log(f"   → {iyi}/{len(grup)} tamam; kalan {sum(hal(k) != 'tamam' for k in sira)} ayet")
 
+def tara():
+    """Hazır seslerde konuşmanın ortasından kesilmiş ayet sınırlarını bulur; iki yandaki ayetleri yeniden okunacaklar listesine alır
+    (yenisi gelene kadar eski ses çalar)."""
+    uc = {}
+    for f in sorted(os.listdir(CIKTI)):
+        if not re.fullmatch(r"\d{6}\.mp3", f): continue
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(CIKTI, f), "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True).stdout
+        t = len(pcm) / 2 / SR; l = sessizler(pcm, 0, None, 0.02)
+        uc[int(f[:3]), int(f[3:6])] = (l[0][1] if l and l[0][0] < 0.03 else 0, t - l[-1][0] if l and l[-1][1] > t - 0.05 else 0)
+    bozuk = set()
+    for (s, a), (b, e) in uc.items():
+        if e <= 0.155: bozuk.add((s, a))
+        if (s, a + 1) in uc and e <= 0.175 and uc[s, a + 1][0] <= 0.175: bozuk |= {(s, a), (s, a + 1)}
+    dy = os.path.join(IS, "deneme.json"); say = json.load(open(dy)) if os.path.exists(dy) else {}
+    for s, a in bozuk: durum.pop(f"{s}:{a}", None); say.pop(f"{s}:{a}", None)
+    json.dump(say, open(dy, "w")); kaydet()
+    print(f"{len(uc)} ayet tarandı, {len(bozuk)} ayet yeniden okunacak:", ", ".join(f"{s}:{a}" for s, a in sorted(bozuk)))
+
 def eskileri_yumusat():
     """Önceden yazılmış ayet seslerinin başına/sonuna ses açılışı/kapanışı ekler (yeniden okutmadan, kota harcamadan)."""
     n = 0
@@ -381,6 +430,9 @@ def eskileri_yumusat():
     for k, v in durum.items():
         if v.get("yumusak") and k in taze: taze[k]["yumusak"] = v["yumusak"]
     durum.clear(); durum.update(taze); kaydet(); print(f"{n} ayet sesi yumuşatıldı")
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "tara":
+    tara(); sys.exit(0)
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "yumusat":
     eskileri_yumusat(); sys.exit(0)
