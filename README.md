@@ -62,7 +62,9 @@ Ardından dersin kelimelerinin geçtiği başka kısa ayetler gelir (ders başı
 Ezberdeki sureler (Fetih, Yasin 1-35 ve 69-83, Fecr-Nas; Yasin'in ezberlenmekte olan ortası da öncelikli; `araclar/ornekler.py` içinde `ezber`) öne alınır ve ilk turda çalar.
 Ders sırası çocuğun dil edinme sırasını izler: 1) zamirler, "bu", temel isimler, 2) fiillerin her kişiyle üç zamanı, olumsuz, emir, ekler,
 3) cümle bağlama (fe, ellezî, şart, lemmâ...), 4) ikil, çoğul, tamlama, sayılar, 5) kökler, fiil kalıpları, edilgen. Üretici betikler proje dışında
-(araclar/ cekim_ekle.py, sirala.py, ornekler.py); `ornekler` alanı mustafa0x/quran-morphology'den seçilir.
+(araclar/ cekim_ekle.py, sirala.py, ornekler.py, pekistir.py); `ornekler` alanı mustafa0x/quran-morphology'den seçilir.
+Her 10 dersin arkasında yeni kelimesiz bir **tekrar dersi** (`pekistirme`) var: o derslerin en sık kelimeleri, her dersten bir cümle ve kalıp, ilk kıssası ve ezberdeki örnek ayetleri.
+Ders eklenip sıra kayınca kaldığın yer kaymaz: `durum.json` ders başlığını da tutar.
 - Ders siz **✓ Öğrendim** diyene kadar sonsuz döner, her tur farklı karışır; sonraki turlarda önceki derslerden aralıklı tekrar gelir.
 - Her tur sunucuda tek MP3 olur: kilit ekranında ve kulaklıkla kesintisiz çalar, kaldığı yerden sürer.
 - **ع Yazıyı göster**: o an okunan kısmın harekeli Arapçası ve Türkçesi (isteğe bağlı; varsayılan kapalı).

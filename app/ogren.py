@@ -148,10 +148,30 @@ def durum() -> dict:
     except Exception:
         d = {}
     d.setdefault("ders", 1); d.setdefault("tur", 0); d.setdefault("ogrenilen", [])
+    if _yerlestir(d): durum_yaz(d)
     d["ders"] = min(max(1, d["ders"]), len(DERSLER))
     return d
 
+def _yerlestir(d) -> bool:
+    """Ders eklenip sıra kayınca kaldığı yer kaymasın: durum ders başlıklarını da tutar, numara başlıktan bulunur.
+    Başlıksız eski durum, pekiştirme dersleri gelmeden önceki numaralardır (her 10 dersin arkasına bir tekrar eklendi)."""
+    no = {x["baslik"]: x["ders"] for x in DERSLER}
+    if "baslik" in d:
+        if d["baslik"] not in no or no[d["baslik"]] == d["ders"]: return False
+        d["ders"] = no[d["baslik"]]
+        d["ogrenilen"] = [no[b] for b in d.get("ogrenilen_baslik", []) if b in no]
+        return True
+    asil = [x["ders"] for x in DERSLER if not x.get("pekistirme")]
+    cevir = lambda n: asil[n - 1] if 1 <= n <= len(asil) else n
+    d["ders"] = cevir(d["ders"])
+    og = {cevir(n) for n in d["ogrenilen"]}
+    og |= {x["ders"] for x in DERSLER if x.get("pekistirme") and x["ders"] - 1 in og and x["ders"] < d["ders"]}
+    d["ogrenilen"] = sorted(og)
+    return True
+
 def durum_yaz(d):
+    d = {**d, "baslik": DERSLER[min(max(1, d["ders"]), len(DERSLER)) - 1]["baslik"],
+         "ogrenilen_baslik": [DERSLER[n - 1]["baslik"] for n in d.get("ogrenilen", []) if 1 <= n <= len(DERSLER)]}
     os.makedirs(OG, exist_ok=True)
     tmp = DURUM + ".tmp"
     json.dump(d, open(tmp, "w")); os.replace(tmp, DURUM)
