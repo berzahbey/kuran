@@ -10,7 +10,7 @@ Dersler: app/ogren/dersler.json.  Sesler:
   Ayetteki tek tek kelimeler: quran.com kelime sesleri (audio.qurancdn.com/wbw), önbellek /veri/ses/kelime
   Ayet tilaveti: Dinle'deki kâri kayıtları (ses.py, everyayah)
 """
-import hashlib, json, os, random, re, subprocess, threading, time, urllib.request
+import array, hashlib, json, os, random, re, subprocess, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from fastapi import APIRouter, HTTPException, Body
 from fastapi.responses import FileResponse
@@ -429,6 +429,70 @@ def _edge(metin, ad, yavas, yol):
             if os.path.exists(gecici): os.unlink(gecici)
     raise son
 
+# Arapça sesler durakta kelimenin son harekesini düşürür (vakıf): كُنْتُ، كُنْتَ، كُنْتِ üçü de "künt" duyulur.
+# Tek kelimelerde ve çekim listelerinde farkı taşıyan tam da o harekedir. Bu yüzden her kelime, arkasına bir
+# taşıyıcı kelime eklenerek geçiş hâlinde okutulur ve ses taşıyıcının başladığı yerden kesilir.
+TASIYICI = "قَالَ"          # kaf öncesinde ses tam kapanır, kesim temiz kalır
+TASIYICI_TENVIN = "أَنَا"   # tenvinden sonra kaf gelirse nun genizden okunur (ihfâ); hemzede açık kalır (izhâr)
+_TENVINLI_SON = re.compile("[\u064b-\u064d]\u0651?$|\u064b[\u0627\u0649]$")
+_HAREKELI_SON = re.compile("[\u064e-\u0650]\u0651?$|" + _TENVINLI_SON.pattern)   # son harf harekeli ya da tenvinli
+LISTE_ARA = 0.45            # listede kelimeler arası sessizlik (saniye)
+
+def _gecisli(metin):
+    """Kelime ya da kelime listesiyse parçaları, cümleyse None (cümle sonunda durmak zaten doğru okuyuştur)."""
+    if re.search(r"[.؟?!:؛]", metin): return None
+    parcalar = [x.strip() for x in re.split(r"[،,]", metin) if x.strip()]
+    if not parcalar or any(len(x.split()) > 3 for x in parcalar): return None
+    return parcalar if any(_HAREKELI_SON.search(x) for x in parcalar) else None
+
+def _kesim(a, t, hiz):
+    """Kelimenin bittiği örnek: taşıyıcının bildirilen başlangıcından hemen sonraki en sessiz yerin başı.
+    (Bildirilen sınır gerçek geçişten 60-110 ms öncedir; ses yavaşladıkça aradaki süre uzar.)"""
+    adim = SR // 200                                                   # 5 ms
+    guc = lambda i: (sum(x * x for x in a[i:i + 2 * adim]) / (2 * adim)) ** 0.5
+    bas = int((t + 0.02) * SR)
+    yerler = range(bas, min(int((t + 0.10 / (1 + hiz / 100)) * SR), len(a) - 2 * adim), adim)
+    if not yerler: raise RuntimeError("kelime sınırı sesin dışında")
+    en = min(yerler, key=guc); esik = max(650, 1.6 * guc(en))
+    while en > bas and guc(en - adim) < esik: en -= adim
+    return en + adim
+
+def _edge_gecisli(metin, ad, yavas):
+    """Kelimeyi son harekesiyle okutur, PCM döndürür."""
+    import edge_tts
+    ad, *ek = ad.split("|")
+    hiz = (-30 if yavas else -12) + (int(ek[1].rstrip("%")) if len(ek) > 1 else 0)
+    tasiyici = TASIYICI_TENVIN if _TENVINLI_SON.search(metin) else TASIYICI
+    son = None
+    for deneme in range(3):
+        try:
+            with _edge_sem:
+                olay = list(edge_tts.Communicate(f"{metin} {tasiyici}", ad, rate=f"{hiz:+d}%", pitch=ek[0] if ek else "+0Hz",
+                                                 boundary="WordBoundary").stream_sync())
+            sinir = [o["offset"] / 1e7 for o in olay if o["type"] == "WordBoundary"]
+            if len(sinir) < 2: raise RuntimeError("kelime sınırı gelmedi")
+            pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-ar", str(SR), "-ac", "1", "-f", "s16le", "pipe:1"],
+                                 input=b"".join(o["data"] for o in olay if o["type"] == "audio"), capture_output=True, check=True).stdout
+            a = array.array("h", pcm); a = a[:_kesim(a, sinir[-1], hiz)]
+            n = min(len(a), SR // 50)                                  # 20 ms yumuşak bitiş
+            for i in range(n): a[len(a) - n + i] = int(a[len(a) - n + i] * (n - i) / n)
+            return a.tobytes()
+        except Exception as e:
+            son = e; time.sleep(1.5 * (deneme + 1) ** 2)
+    raise son
+
+def _gecisli_dosya(parcalar, p, ad, yol):
+    ara_ = b"\0\0" * int(SR * LISTE_ARA)
+    sesler = [_edge_gecisli(x, ad, p.get("yavas", False)) if _HAREKELI_SON.search(x)
+              else _pcm(ses_dosyasi({**p, "metin": x})) for x in parcalar]
+    gecici = f"{yol}.{threading.get_ident()}.tmp.mp3"
+    try:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                        "-codec:a", "libmp3lame", "-q:a", "3", gecici], input=ara_.join(sesler) + ara_, check=True)
+        os.replace(gecici, yol); return yol
+    finally:
+        if os.path.exists(gecici): os.unlink(gecici)
+
 def _indir(url, yol):
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "dedplay-kuran/1.0"})
@@ -452,10 +516,12 @@ def ses_dosyasi(p) -> str:
         except Exception:
             p = ar(p["metin"], True)    # kelime sesi yoksa makine sesiyle
     ad = _ses_adi(p)
-    anahtar = hashlib.sha1(f"o1|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
+    gecisli = _gecisli(p["metin"]) if p.get("dil") == "ar" and not p.get("rol") else None
+    anahtar = hashlib.sha1(f"{'g1' if gecisli else 'o1'}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
     yol = os.path.join(TTS_DIR, anahtar[:2], anahtar + ".mp3")
     if os.path.exists(yol): return yol
     os.makedirs(os.path.dirname(yol), exist_ok=True)
+    if gecisli: return _gecisli_dosya(gecisli, p, ad, yol)
     return _edge(p["metin"], ad, p.get("yavas", False), yol)
 
 def _pcm(yol) -> bytes:
@@ -469,7 +535,7 @@ class Iptal(Exception): pass
 
 def uret(ogeler, ad, aralik, is_=None):
     """Turu tek MP3 yap: konuşmalar paralel üretilir, sessizliklerle birleştirilir."""
-    anahtar = hashlib.sha1(json.dumps(["o1", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
+    anahtar = hashlib.sha1(json.dumps(["o2", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
     out = os.path.join(TUR_DIR, f"{ad}-{anahtar}.mp3"); meta = out[:-4] + ".json"
     if os.path.exists(out) and os.path.exists(meta): return out, json.load(open(meta))
     parcalar = {}
