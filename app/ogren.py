@@ -245,7 +245,8 @@ def ornekler(d, tur):
         s, a, k = o["s"], o["a"], o["k"]
         m = meal(s, a)
         anlam = o["tr"] if o.get("ayni") else f"{o['tr']} kelimesinden"   # ayetteki biçim farklıysa (ٱذْهَبْ / gitti)
-        out.append({"id": f"ornek-{s}-{a}", "ar": o["yazi"], "tr": m, "kuran": True, "parca": [
+        on = [tr("Ezberindeki bir ayet."), ara(700)] if o.get("ezber") else []   # Fetih, Yasin 1-40, Fecr-Nas
+        out.append({"id": f"ornek-{s}-{a}", "ar": o["yazi"], "tr": m, "kuran": True, "parca": on + [
             kelime_sesi(s, a, k, o["ar"]), ara(600), tr(anlam), ara(700), kelime_sesi(s, a, k, o["ar"]), ara(1000),
             tilavet(s, a), ara(1200), tr(m), ara(1200), tilavet(s, a), ara(1800)]})
     return out
