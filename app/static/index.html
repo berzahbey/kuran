@@ -436,7 +436,12 @@ body.ogreniyor #ogren{display:flex;flex-direction:column;align-items:center}
 .og-baslik{text-align:center}.og-baslik b{display:block;font-size:26px;margin-bottom:2px}.og-baslik span{color:var(--soluk);font-size:14px}
 .og-oyna{width:110px;height:110px;border-radius:50%;border:0;background:var(--vurgu);color:#fff;font-size:44px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .og-durum{min-height:20px;color:var(--soluk);font-size:14px;text-align:center}
-.og-ilerleme{width:100%;height:6px;background:var(--zemin2);border-radius:3px;overflow:hidden}.og-ilerleme i{display:block;height:100%;background:var(--vurgu);width:0}
+.og-kaydir{width:100%}
+.og-ilerleme{position:relative;width:100%;height:36px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}   /* çizgi ince, dokunma alanı yüksek */
+.og-ilerleme::before,.og-ilerleme i{content:"";position:absolute;left:0;top:15px;height:6px;border-radius:3px}
+.og-ilerleme::before{width:100%;background:var(--zemin2)}.og-ilerleme i{background:var(--vurgu);width:0}
+.og-ilerleme i::after{content:"";position:absolute;right:-9px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--vurgu)}
+.og-sure{display:flex;justify-content:space-between;color:var(--soluk);font-size:13px;font-variant-numeric:tabular-nums}
 .og-satir{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .og-satir button{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
 .og-satir button.og-tamam{background:var(--vurgu);color:#fff;border-color:var(--vurgu);font-weight:600}
@@ -519,7 +524,8 @@ body.og-yazili .og-yazi{display:block}
     <div class="og-baslik"><b id="ogBaslik">–</b><span id="ogTur"></span></div>
     <button class="og-oyna" id="ogOyna" onclick="ogrenOynaDur()" aria-label="Oynat / duraklat">▶</button>
     <div class="og-durum" id="ogDurum"></div>
-    <div class="og-ilerleme"><i id="ogIlerleme"></i></div>
+    <div class="og-kaydir"><div class="og-ilerleme" id="ogCubuk" role="slider" tabindex="0" aria-label="Dersin neresinde" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="ogIlerleme"></i></div>
+      <div class="og-sure"><span id="ogGecen">0:00</span><span id="ogToplam">0:00</span></div></div>
     <div class="og-yazi" id="ogYazi"><div class="ar" id="ogAr"></div><div class="tr" id="ogTr"></div></div>
     <div class="og-satir">
       <button onclick="ogrenGit('geri')" title="Önceki ders">⏮ Önceki ders</button>
@@ -1296,9 +1302,9 @@ if("mediaSession" in navigator){try{   // kilit ekranı ve kulaklık düğmeleri
   ms.setActionHandler("pause",()=>{if(OG.acik){if(!OGS.paused)ogrenOynaDur()}else if(EZ.acik){EZ.devam=true;ezberDur()}else dinleDur()});
   ms.setActionHandler("nexttrack",()=>{OG.acik?ogrenSar(1):EZ.acik?ezParca(1):dinleAdim(1)});
   ms.setActionHandler("previoustrack",()=>{OG.acik?ogrenSar(-1):EZ.acik?ezParca(-1):dinleAdim(-1)});
-  try{ms.setActionHandler("seekto",x=>{if(ezParcaAktif()||!EZ.acik){if(SES.duration)SES.currentTime=x.seekTime}else ezSar(x.seekTime)})}catch(e){}
-  try{ms.setActionHandler("stop",()=>{EZ.acik?ezberDur():dinleDur()})}catch(e){}
-  try{ms.setActionHandler("seekbackward",x=>{if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos-(x.seekOffset||15));SES.currentTime=Math.max(0,SES.currentTime-(x.seekOffset||15))});ms.setActionHandler("seekforward",x=>{if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos+(x.seekOffset||15));SES.currentTime=Math.min(SES.duration||1e9,SES.currentTime+(x.seekOffset||15))})}catch(e){}
+  try{ms.setActionHandler("seekto",x=>{if(OG.acik)return ogrenAtla(x.seekTime);if(ezParcaAktif()||!EZ.acik){if(SES.duration)SES.currentTime=x.seekTime}else ezSar(x.seekTime)})}catch(e){}
+  try{ms.setActionHandler("stop",()=>{OG.acik?OGS.pause():EZ.acik?ezberDur():dinleDur()})}catch(e){}
+  try{ms.setActionHandler("seekbackward",x=>{if(OG.acik)return ogrenAtla(OGS.currentTime-(x.seekOffset||15));if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos-(x.seekOffset||15));SES.currentTime=Math.max(0,SES.currentTime-(x.seekOffset||15))});ms.setActionHandler("seekforward",x=>{if(OG.acik)return ogrenAtla(OGS.currentTime+(x.seekOffset||15));if(EZ.acik&&!ezParcaAktif())return ezSar(ezKonum().pos+(x.seekOffset||15));SES.currentTime=Math.min(SES.duration||1e9,SES.currentTime+(x.seekOffset||15))})}catch(e){}
 }catch(e){}}
 // Ses dışarıdan durdurulursa (kulaklık çıkarıldı, arama geldi) durum düğmelere yansısın; devam edince aynı yerden sürer
 SES.addEventListener("pause",()=>{if(SES.ended||SES._gecis)return;
@@ -1746,7 +1752,7 @@ async function ogrenYukle(zaman,cal){
     if(r.hazirlaniyor){$("#ogDurum").textContent=`Ses hazırlanıyor ${r.hazir} / ${r.toplam||"…"}`;continue}
     $("#ogDurum").textContent="Ses hazırlanamadı. İnternet bağlantısını kontrol edip ▶'e tekrar basın.";return;
   }
-  OG.bas=r.bas;OG.ekran=r.ekran;ogrenBaslik(r.baslik);
+  OG.bas=r.bas;OG.ekran=r.ekran;OG.surukle=null;ogrenBaslik(r.baslik);
   OGS.src=r.url;OGS._ders=OG.ders;OGS._tur=OG.tur;
   if(zaman)OGS.addEventListener("loadedmetadata",()=>{OGS.currentTime=Math.min(zaman,(OGS.duration||zaman)-1)},{once:true});
   $("#ogDurum").textContent="";ogrenEkran();
@@ -1755,11 +1761,21 @@ async function ogrenYukle(zaman,cal){
 function ogrenCal(){OGS.play().then(()=>{$("#ogOyna").textContent="⏸";oynaDurumu(true)}).catch(()=>{$("#ogOyna").textContent="▶"})}
 function ogrenOynaDur(){if(!OGS.src)return ogrenYukle(0,true);
   if(OGS.paused)ogrenCal();else{OGS.pause();$("#ogOyna").textContent="▶";oynaDurumu(false);ogrenKaydet()}}
-function ogrenSira(){const t=OGS.currentTime;let i=0;while(i+1<OG.bas.length&&OG.bas[i+1]<=t+0.05)i++;return i}
+function ogrenSira(t=OGS.currentTime){let i=0;while(i+1<OG.bas.length&&OG.bas[i+1]<=t+0.05)i++;return i}
 function ogrenSar(y){if(!OG.bas.length)return;const i=Math.max(0,Math.min(OG.bas.length-1,ogrenSira()+y));OGS.currentTime=OG.bas[i]+0.01}
-function ogrenEkran(){const e=OG.ekran[ogrenSira()]||{};
+function ogrenAtla(t){if(!OGS.duration)return;OGS.currentTime=Math.max(0,Math.min(t,OGS.duration-1));ogrenEkran();ogrenKaydet()}
+function ogrenEkran(){const d=OGS.duration||0,t=OG.surukle??OGS.currentTime,e=OG.ekran[ogrenSira(t)]||{};   // sürüklerken parmağın olduğu yeri göster
   $("#ogAr").textContent=e.ar||"";$("#ogAr").classList.toggle("kuran",!!e.kuran);$("#ogTr").textContent=e.tr||"";
-  if(OGS.duration)$("#ogIlerleme").style.width=(100*OGS.currentTime/OGS.duration)+"%"}
+  const f=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,"0")}`,c=$("#ogCubuk");
+  $("#ogIlerleme").style.width=(d?100*t/d:0)+"%";$("#ogGecen").textContent=f(t);$("#ogToplam").textContent=f(d);
+  c.setAttribute("aria-valuemax",Math.floor(d));c.setAttribute("aria-valuenow",Math.floor(t));c.setAttribute("aria-valuetext",`${f(t)} / ${f(d)}`)}
+{const c=$("#ogCubuk"),yer=e=>{const k=c.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-k.left)/k.width))*(OGS.duration||0)};
+  c.addEventListener("pointerdown",e=>{if(!OGS.duration||e.button)return;c.setPointerCapture(e.pointerId);OG.surukle=yer(e);ogrenEkran()});
+  c.addEventListener("pointermove",e=>{if(OG.surukle==null)return;OG.surukle=yer(e);ogrenEkran()});
+  c.addEventListener("pointerup",e=>{if(OG.surukle==null)return;const t=yer(e);OG.surukle=null;ogrenAtla(t)});
+  c.addEventListener("pointercancel",()=>{OG.surukle=null;ogrenEkran()});
+  c.addEventListener("keydown",e=>{const y={ArrowLeft:-5,ArrowRight:5}[e.key];if(y){e.preventDefault();e.stopPropagation();ogrenAtla(OGS.currentTime+y)}})}
+OGS.addEventListener("loadedmetadata",()=>{ogrenEkran();try{navigator.mediaSession.setPositionState()}catch(e){}});   // ezberden kalan süre kilit ekranında durmasın
 OGS.addEventListener("timeupdate",()=>{if(OG.acik)ogrenEkran();if(Math.floor(OGS.currentTime)%10===0)ogrenKaydet()});
 OGS.addEventListener("ended",async()=>{   // ders sonsuz döner: bir sonraki tur
   OG.tur++;fetch("/api/ogren/tur",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tur:OG.tur})});
