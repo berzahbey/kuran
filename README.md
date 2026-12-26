@@ -59,7 +59,7 @@ Kuran'ı Arapçasından anlamak için, bebeklikten başlayan sırayla dinleyerek
 sesli açıklama, Kuran'da sık geçen 10-15 kelime (Arapça → Türkçe → Arapça), her cümle üç zamanda (geçmiş, şimdi, gelecek) ve sorularıyla,
 kalıplar, bir Kuran kıssası sahnesi (karakterler ayrı seslerle) ve dersin sonunda gerçek ayetler: kelime kelime, kâri tilaveti, meal.
 Ardından dersin kelimelerinin geçtiği başka kısa ayetler gelir (ders başına 8-12, her turda 6'sı; kelime, tilavet, meal).
-Ezberdeki sureler (Fetih, Yasin 1-40, Fecr-Nas; `araclar/ornekler.py` içinde `ezber`) öne alınır ve ilk turda çalar.
+Ezberdeki sureler (Fetih, Yasin 1-35 ve 69-83, Fecr-Nas; Yasin'in ezberlenmekte olan ortası da öncelikli; `araclar/ornekler.py` içinde `ezber`) öne alınır ve ilk turda çalar.
 Ders sırası çocuğun dil edinme sırasını izler: 1) zamirler, "bu", temel isimler, 2) fiillerin her kişiyle üç zamanı, olumsuz, emir, ekler,
 3) cümle bağlama (fe, ellezî, şart, lemmâ...), 4) ikil, çoğul, tamlama, sayılar, 5) kökler, fiil kalıpları, edilgen. Üretici betikler proje dışında
 (araclar/ cekim_ekle.py, sirala.py, ornekler.py); `ornekler` alanı mustafa0x/quran-morphology'den seçilir.

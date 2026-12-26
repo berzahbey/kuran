@@ -122,6 +122,16 @@ ROLLER = {
     "waiz": "ar-EG-ShakirNeural|-6Hz|-8%",
     "sayyad": "ar-EG-ShakirNeural|+4Hz|+8%",
     "sayyad2": "ar-SA-HamedNeural|+2Hz|+6%",
+    "rasul1": "ar-SA-HamedNeural|-8Hz|-8%",
+    "rasul2": "ar-EG-ShakirNeural|-6Hz|-8%",
+    "habib": "ar-SA-HamedNeural|+10Hz|+4%",
+    "samiri": "ar-EG-ShakirNeural|-16Hz|+2%",
+    "harun": "ar-SA-HamedNeural|-12Hz|-10%",
+    "sahabi": "ar-EG-ShakirNeural|+6Hz|-2%",
+    "sahabi2": "ar-SA-HamedNeural|+8Hz|+0%",
+    "ubey": "ar-EG-ShakirNeural|-14Hz|+6%",
+    "abuhurayra": "ar-SA-HamedNeural|+6Hz|-4%",
+    "sariq": "ar-EG-ShakirNeural|-20Hz|+2%",
 }
 
 _kilit = threading.Lock()
@@ -245,7 +255,8 @@ def ornekler(d, tur):
         s, a, k = o["s"], o["a"], o["k"]
         m = meal(s, a)
         anlam = o["tr"] if o.get("ayni") else f"{o['tr']} kelimesinden"   # ayetteki biçim farklıysa (ٱذْهَبْ / gitti)
-        on = [tr("Ezberindeki bir ayet."), ara(700)] if o.get("ezber") else []   # Fetih, Yasin 1-40, Fecr-Nas
+        on = ([tr("Ezberindeki bir ayet."), ara(700)] if o.get("ezber")            # Fetih, Yasin 1-35 ve 69-83, Fecr-Nas
+              else [tr("Yasin suresinden, ezberlemekte olduğun yerden."), ara(700)] if o.get("yasin") else [])
         out.append({"id": f"ornek-{s}-{a}", "ar": o["yazi"], "tr": m, "kuran": True, "parca": on + [
             kelime_sesi(s, a, k, o["ar"]), ara(600), tr(anlam), ara(700), kelime_sesi(s, a, k, o["ar"]), ara(1000),
             tilavet(s, a), ara(1200), tr(m), ara(1200), tilavet(s, a), ara(1800)]})
