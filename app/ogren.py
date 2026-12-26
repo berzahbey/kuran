@@ -1,7 +1,8 @@
 """Öğren: Kuran Arapçasını dinleyerek, bebek gibi adım adım öğrenme (Hollandaca uygulamasındaki yöntemin aynısı).
 
 Her ders: sesli açıklama, kelimeler (Arapça -> Türkçe -> Arapça), her cümle üç zamanda (geçmiş, şimdi, gelecek),
-sorular, kalıplar, bir Kuran kıssası sahnesi ve dersin sonunda gerçek ayetler (kelime kelime, tilavet, meal).
+sorular, kalıplar, bir Kuran kıssası sahnesi ve dersin sonunda gerçek ayetler (kelime kelime, tilavet, meal),
+ardından dersin kelimelerinin geçtiği başka kısa ayetler (her turda 6 tane, turdan tura değişir).
 Ders siz "Öğrendim" diyene kadar sonsuz döner; her tur sunucuda tek bir MP3 olur (kilit ekranında kesintisiz çalsın).
 
 Dersler: app/ogren/dersler.json.  Sesler:
@@ -108,6 +109,19 @@ ROLLER = {
     "qawm": "ar-EG-ShakirNeural|+4Hz|+0%",
     "zulkarneyn": "ar-SA-HamedNeural|-14Hz|-8%",
     "mushrik": "ar-EG-ShakirNeural|+6Hz|+6%",
+    # 2026-12-26: çekim dersleri ve 51-55
+    "rajul2": "ar-SA-HamedNeural|+4Hz|+4%",
+    "havari": "ar-SA-HamedNeural|+6Hz|-4%",
+    "havari2": "ar-EG-ShakirNeural|+8Hz|-2%",
+    "kardes2": "ar-SA-HamedNeural|+6Hz|+2%",
+    "belkis": "ar-SA-ZariyahNeural|-4Hz|-6%",
+    "bint": "ar-SA-ZariyahNeural|+14Hz|-4%",
+    "qaid": "ar-EG-ShakirNeural|-10Hz|+0%",
+    "ifrit": "ar-EG-ShakirNeural|-22Hz|+4%",
+    "sakit": "ar-SA-HamedNeural|-4Hz|+2%",
+    "waiz": "ar-EG-ShakirNeural|-6Hz|-8%",
+    "sayyad": "ar-EG-ShakirNeural|+4Hz|+8%",
+    "sayyad2": "ar-SA-HamedNeural|+2Hz|+6%",
 }
 
 _kilit = threading.Lock()
@@ -217,6 +231,25 @@ def ayetler(d, tur):
                     "parca": [tr("Şimdi tilavet."), ara(700), tilavet(s, a), ara(1200), tr(m), ara(1200), tilavet(s, a), ara(1800)]})
     return out
 
+ORNEK_TUR = 6   # her turda çalınan örnek ayet sayısı; turdan tura sıradaki örneklere geçilir
+
+def ornekler(d, tur):
+    """Dersin kelimelerinin Kur'an'da geçtiği kısa ayetler (araclar/ornekler.py seçer): kelime, tilavet, meal, tilavet."""
+    hepsi = d.get("ornekler") or []
+    if not hepsi: return []
+    n = min(ORNEK_TUR, len(hepsi)); bas = (tur * n) % len(hepsi)
+    secim = [hepsi[(bas + i) % len(hepsi)] for i in range(n)]
+    out = [{"id": "ornek", "metin": "Bu dersin kelimeleri Kur'an'da",
+            "parca": [tr("Şimdi bu dersin kelimeleri Kur'an'da. Her ayette önce kelimeyi duyacaksın."), ara(1200)]}]
+    for o in secim:
+        s, a, k = o["s"], o["a"], o["k"]
+        m = meal(s, a)
+        anlam = o["tr"] if o.get("ayni") else f"{o['tr']} kelimesinden"   # ayetteki biçim farklıysa (ٱذْهَبْ / gitti)
+        out.append({"id": f"ornek-{s}-{a}", "ar": o["yazi"], "tr": m, "kuran": True, "parca": [
+            kelime_sesi(s, a, k, o["ar"]), ara(600), tr(anlam), ara(700), kelime_sesi(s, a, k, o["ar"]), ara(1000),
+            tilavet(s, a), ara(1200), tr(m), ara(1200), tilavet(s, a), ara(1800)]})
+    return out
+
 ARALIK = (1, 2, 4, 8, 16, 32)
 
 def tekrar(no, tur):
@@ -257,6 +290,7 @@ def liste(no, tur):
                 out.append({"id": iid, "ar": a_, "tr": t, "parca": [ar(a_), ara(800), ar(a_, True), ara(1200), tr(t), ara(800), ar(a_), ara(1600)]})
         out += sahne(d, tur)
         out += ayetler(d, tur)
+        out += ornekler(d, tur)
         return out
     # Sonraki turlar: önce açıklama, sonra kelime + cümle + kalıp karışık; cümlelerin yarısı soruyla gelir.
     ac = aciklama(d)
@@ -280,6 +314,7 @@ def liste(no, tur):
         out.append({"id": iid, "ar": a_, "tr": t, "parca": p})
     out += sahne(d, tur)
     out += ayetler(d, tur)
+    out += ornekler(d, tur)
     out += tekrar(no, tur)
     return out
 
