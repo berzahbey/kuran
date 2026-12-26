@@ -68,7 +68,7 @@ Ders eklenip sıra kayınca kaldığın yer kaymaz: `durum.json` ders başlığ�
 - Ders siz **✓ Öğrendim** diyene kadar sonsuz döner, her tur farklı karışır; sonraki turlarda önceki derslerden aralıklı tekrar gelir.
 - Her tur sunucuda tek MP3 olur: kilit ekranında ve kulaklıkla kesintisiz çalar, kaldığı yerden sürer.
 - **ع Yazıyı göster**: o an okunan kısmın harekeli Arapçası ve Türkçesi (isteğe bağlı; varsayılan kapalı).
-- Dersler: `app/ogren/dersler.json`. Sesler: edge-tts (Arapça/Türkçe), ayet kelimeleri quran.com kelime sesleri, tilavet `OGREN_KARI` (varsayılan husari).
+- Dersler: `app/ogren/dersler.json`. Sesler: edge-tts (Arapça/Türkçe), ayet kelimeleri quran.com kelime sesleri, tilavet `OGREN_KARI` (varsayılan afasi, ezberle aynı kâri).
 
 ## iPhone'da kullanım
 - Safari'de açıp **Paylaş → Ana Ekrana Ekle** ile uygulama gibi kullanılır.
