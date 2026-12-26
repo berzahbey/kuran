@@ -153,6 +153,9 @@ ROLLER = {
     "suheyl": "ar-IQ-BasselNeural|-8Hz|-4%",
     "kab": "ar-LY-OmarNeural|-2Hz|-4%",
     "muaz": "ar-SA-HamedNeural|+6Hz|+2%",
+    "suheyb": "ar-JO-TaimNeural|+2Hz|+2%",
+    "ebusufyan": "ar-IQ-BasselNeural|-10Hz|-6%",
+    "ebumusa": "ar-LY-OmarNeural|+4Hz|+0%",
 }
 
 _kilit = threading.Lock()
