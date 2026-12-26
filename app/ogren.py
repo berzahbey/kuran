@@ -436,6 +436,13 @@ TASIYICI = "قَالَ"          # kaf öncesinde ses tam kapanır, kesim temiz 
 TASIYICI_TENVIN = "أَنَا"   # tenvinden sonra kaf gelirse nun genizden okunur (ihfâ); hemzede açık kalır (izhâr)
 _TENVINLI_SON = re.compile("[\u064b-\u064d]\u0651?$|\u064b[\u0627\u0649]$")
 _HAREKELI_SON = re.compile("[\u064e-\u0650]\u0651?$|" + _TENVINLI_SON.pattern)   # son harf harekeli ya da tenvinli
+# Ölçümde olağan taşıyıcıyla son sesi yanlış çıkan kelimeler ve doğru okutan taşıyıcıları
+TASIYICI_OZEL = {
+    "غَارٌ بِمِنًى": "قَالَ", "أَمَلٌ": "قَالَ", "تَحْوِيلٌ": "قَالَ", "حَوَارِيٌّ": "قَالَ",
+    "أَغْمَضَ": "أَنَا", "اِصْطَادَ": "أَنَا", "فَضَّلَ": "أَنَا", "زَرَابِيُّ": "أَنَا", "حَبْلُ الْوَرِيدِ": "بَعْدَ",
+}
+# Hiçbir taşıyıcıyla tenvini okunmayanlar: nun açıkça yazılıp tek başına okutulur
+YAZIM_OZEL = {"مُسْتَمِرٌّ": "مُسْتَمِرُّنْ", "نَصْرَانِيٌّ": "نَصْرَانِيُّنْ", "أُفٍّ": "أُفِّنْ", "مُصَلٍّ": "مُصَلِّنْ"}
 LISTE_ARA = 0.45            # listede kelimeler arası sessizlik (saniye)
 
 def _gecisli(metin):
@@ -462,7 +469,7 @@ def _edge_gecisli(metin, ad, yavas):
     import edge_tts
     ad, *ek = ad.split("|")
     hiz = (-30 if yavas else -12) + (int(ek[1].rstrip("%")) if len(ek) > 1 else 0)
-    tasiyici = TASIYICI_TENVIN if _TENVINLI_SON.search(metin) else TASIYICI
+    tasiyici = TASIYICI_OZEL.get(metin) or (TASIYICI_TENVIN if _TENVINLI_SON.search(metin) else TASIYICI)
     son = None
     for deneme in range(3):
         try:
@@ -483,8 +490,8 @@ def _edge_gecisli(metin, ad, yavas):
 
 def _gecisli_dosya(parcalar, p, ad, yol):
     ara_ = b"\0\0" * int(SR * LISTE_ARA)
-    sesler = [_edge_gecisli(x, ad, p.get("yavas", False)) if _HAREKELI_SON.search(x)
-              else _pcm(ses_dosyasi({**p, "metin": x})) for x in parcalar]
+    sesler = [_edge_gecisli(x, ad, p.get("yavas", False)) if _HAREKELI_SON.search(x) and x not in YAZIM_OZEL
+              else _pcm(ses_dosyasi({**p, "metin": YAZIM_OZEL.get(x, x)})) for x in parcalar]
     gecici = f"{yol}.{threading.get_ident()}.tmp.mp3"
     try:
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
@@ -517,7 +524,8 @@ def ses_dosyasi(p) -> str:
             p = ar(p["metin"], True)    # kelime sesi yoksa makine sesiyle
     ad = _ses_adi(p)
     gecisli = _gecisli(p["metin"]) if p.get("dil") == "ar" and not p.get("rol") else None
-    anahtar = hashlib.sha1(f"{'g1' if gecisli else 'o1'}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
+    surum = "o1" if not gecisli else "g2" if any(x in TASIYICI_OZEL or x in YAZIM_OZEL for x in gecisli) else "g1"
+    anahtar = hashlib.sha1(f"{surum}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
     yol = os.path.join(TTS_DIR, anahtar[:2], anahtar + ".mp3")
     if os.path.exists(yol): return yol
     os.makedirs(os.path.dirname(yol), exist_ok=True)
@@ -535,7 +543,7 @@ class Iptal(Exception): pass
 
 def uret(ogeler, ad, aralik, is_=None):
     """Turu tek MP3 yap: konuşmalar paralel üretilir, sessizliklerle birleştirilir."""
-    anahtar = hashlib.sha1(json.dumps(["o2", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
+    anahtar = hashlib.sha1(json.dumps(["o3", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
     out = os.path.join(TUR_DIR, f"{ad}-{anahtar}.mp3"); meta = out[:-4] + ".json"
     if os.path.exists(out) and os.path.exists(meta): return out, json.load(open(meta))
     parcalar = {}
