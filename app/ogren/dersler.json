@@ -472604,6 +472604,2607 @@
  },
  {
   "ders": 879,
+  "baslik": "Allah bir insanı mı peygamber gönderdi",
+  "aciklama": [
+   {
+    "tr": "İsra 94: İnsanlara hidayet geldiğinde, onları iman etmekten alıkoyan tek şey 'Allah bir {بَشَرٌ} insanı mı peygamber gönderdi?' demeleriydi. Onlar bir melek bekliyordu; oysa insana örnek olacak olan, onun gibi yiyen, uyuyan, acı çeken bir insandır."
+   },
+   {
+    "ar": "وَمَنْ يَهْدِ اللّٰهُ فَهُوَ الْمُهْتَدِ"
+   },
+   {
+    "tr": "97: Allah kimi doğru yola iletirse, doğru yolu bulan odur. Kimi saptırırsa, onlar için O'ndan başka dostlar bulamazsın. Kıyamet günü onları yüzüstü, {عُمْيًا} kör, {بُكْمًا} dilsiz ve {صُمًّا} sağır olarak haşrederiz. Varacakları yer cehennemdir; ateşi {خَبَتْ} söndükçe alevini artırırız. Dünyada hakkı görmek, söylemek ve duymak istemeyenler, ahirette de öyle kalkar."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "مَنَعَ",
+    "tr": "alıkoydu"
+   },
+   {
+    "ar": "الْهُدَى",
+    "tr": "hidayet"
+   },
+   {
+    "ar": "بَشَرٌ",
+    "tr": "insan"
+   },
+   {
+    "ar": "رَسُولٌ",
+    "tr": "peygamber"
+   },
+   {
+    "ar": "الْمُهْتَدِي",
+    "tr": "doğru yolu bulan"
+   },
+   {
+    "ar": "أَضَلَّ",
+    "tr": "saptırdı"
+   },
+   {
+    "ar": "أَوْلِيَاءُ",
+    "tr": "dostlar"
+   },
+   {
+    "ar": "حَشَرَ",
+    "tr": "topladı, haşretti"
+   },
+   {
+    "ar": "عُمْيٌ",
+    "tr": "körler"
+   },
+   {
+    "ar": "بُكْمٌ",
+    "tr": "dilsizler"
+   },
+   {
+    "ar": "صُمٌّ",
+    "tr": "sağırlar"
+   },
+   {
+    "ar": "خَبَا",
+    "tr": "söndü"
+   },
+   {
+    "ar": "سَعِيرٌ",
+    "tr": "alevli ateş"
+   },
+   {
+    "ar": "أَبَعَثَ اللّٰهُ بَشَرًا رَسُولًا",
+    "tr": "Allah bir insanı mı peygamber gönderdi",
+    "hayal": "Bir köyde yaşlı bir öğretmen var; köyün çocukları onun yanında okuma yazma öğreniyor. Bir gün şehirden bir müfettiş geliyor; takım elbiseli, arabası parlak. Köylüler ona hayran: 'Bu adam bir şey bilir!' Aynı yaşlı öğretmene ise 'Bizden biri, ne bilecek' diye bakıyorlar. Müfettiş gidiyor ve bir daha dönmüyor. Çocuklarına okumayı öğreten, hastalandıklarında kapılarını çalan, hep yanlarında olan yine o yaşlı öğretmen oluyor."
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "جَاءَهُمُ الْهُدَى.",
+     "tr": "Onlara hidayet geldi.",
+     "soru": {
+      "ar": "مَاذَا جَاءَهُمْ؟",
+      "tr": "Onlara ne geldi?"
+     }
+    },
+    "simdi": {
+     "ar": "مَا مَنَعَهُمْ أَنْ يُؤْمِنُوا؟",
+     "tr": "Onları iman etmekten ne alıkoydu?",
+     "soru": {
+      "ar": "مَاذَا يَسْأَلُ؟",
+      "tr": "Ne soruyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُؤْمِنُ بِالرَّسُولِ.",
+     "tr": "Peygambere iman edecek.",
+     "soru": {
+      "ar": "بِمَنْ سَيُؤْمِنُ؟",
+      "tr": "Kime iman edecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قَالُوا: أَبَعَثَ اللّٰهُ بَشَرًا؟",
+     "tr": "'Allah bir insanı mı gönderdi?' dediler.",
+     "soru": {
+      "ar": "مَاذَا قَالُوا؟",
+      "tr": "Ne dediler?"
+     }
+    },
+    "simdi": {
+     "ar": "مَنْ يَهْدِ اللّٰهُ فَهُوَ الْمُهْتَدِي.",
+     "tr": "Allah kimi iletirse doğru yolu bulan odur.",
+     "soru": {
+      "ar": "مَنِ الْمُهْتَدِي؟",
+      "tr": "Doğru yolu bulan kim?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ تَجِدَ لَهُمْ أَوْلِيَاءَ.",
+     "tr": "Onlara dostlar bulamayacaksın.",
+     "soru": {
+      "ar": "مَاذَا لَنْ تَجِدَ؟",
+      "tr": "Ne bulamayacaksın?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "نَحْشُرُهُمْ عَلَى وُجُوهِهِمْ.",
+     "tr": "Onları yüzüstü haşrediyoruz.",
+     "soru": {
+      "ar": "كَيْفَ نَحْشُرُهُمْ؟",
+      "tr": "Onları nasıl haşrediyoruz?"
+     }
+    },
+    "simdi": {
+     "ar": "هُمْ عُمْيٌ وَبُكْمٌ وَصُمٌّ.",
+     "tr": "Onlar kör, dilsiz ve sağır.",
+     "soru": {
+      "ar": "كَيْفَ هُمْ؟",
+      "tr": "Onlar nasıl?"
+     }
+    },
+    "gelecek": {
+     "ar": "كُلَّمَا خَبَتْ زِدْنَاهُمْ سَعِيرًا.",
+     "tr": "Söndükçe alevini artırdık.",
+     "soru": {
+      "ar": "مَاذَا زِدْنَاهُمْ؟",
+      "tr": "Onlara neyi artırdık?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "جَاءَ مُفَتِّشٌ مِنَ الْمَدِينَةِ.",
+     "tr": "Şehirden bir müfettiş geldi.",
+     "soru": {
+      "ar": "مِنْ أَيْنَ جَاءَ؟",
+      "tr": "Nereden geldi?"
+     }
+    },
+    "simdi": {
+     "ar": "الْمُعَلِّمُ مِنَّا.",
+     "tr": "Öğretmen bizden.",
+     "soru": {
+      "ar": "مَنْ مِنَّا؟",
+      "tr": "Bizden olan kim?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَعُودَ الْمُفَتِّشُ.",
+     "tr": "Müfettiş dönmeyecek.",
+     "soru": {
+      "ar": "مَنْ لَنْ يَعُودَ؟",
+      "tr": "Kim dönmeyecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "الرَّسُولُ بَشَرٌ مِثْلُنَا.",
+     "tr": "Peygamber bizim gibi bir insan.",
+     "soru": {
+      "ar": "مَنْ بَشَرٌ مِثْلُنَا؟",
+      "tr": "Bizim gibi insan kim?"
+     }
+    },
+    "simdi": {
+     "ar": "يَأْكُلُ وَيَمْشِي فِي الْأَسْوَاقِ.",
+     "tr": "Yiyor ve çarşılarda yürüyor.",
+     "soru": {
+      "ar": "أَيْنَ يَمْشِي؟",
+      "tr": "Nerede yürüyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَقْتَدِي بِهِ.",
+     "tr": "Ona uyacağız.",
+     "soru": {
+      "ar": "بِمَنْ سَتَقْتَدُونَ؟",
+      "tr": "Kime uyacaksınız?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "وَمَا مَنَعَ النَّاسَ أَنْ يُؤْمِنُوا إِذْ جَاءَهُمُ الْهُدَى.",
+    "tr": "İnsanlara hidayet geldiğinde onları iman etmekten alıkoyan."
+   },
+   {
+    "ar": "إِلَّا أَنْ قَالُوا أَبَعَثَ اللّٰهُ بَشَرًا رَسُولًا.",
+    "tr": "'Allah bir insanı mı peygamber gönderdi?' demeleriydi."
+   },
+   {
+    "ar": "وَمَنْ يَهْدِ اللّٰهُ فَهُوَ الْمُهْتَدِ.",
+    "tr": "Allah kimi iletirse doğru yolu bulan odur."
+   },
+   {
+    "ar": "وَمَنْ يُضْلِلْ فَلَنْ تَجِدَ لَهُمْ أَوْلِيَاءَ مِنْ دُونِهِ.",
+    "tr": "Kimi saptırırsa onlara O'ndan başka dostlar bulamazsın."
+   },
+   {
+    "ar": "وَنَحْشُرُهُمْ يَوْمَ الْقِيَامَةِ عَلَى وُجُوهِهِمْ.",
+    "tr": "Kıyamet günü onları yüzüstü haşrederiz."
+   },
+   {
+    "ar": "عُمْيًا وَبُكْمًا وَصُمًّا.",
+    "tr": "Kör, dilsiz ve sağır olarak."
+   },
+   {
+    "ar": "مَأْوَاهُمْ جَهَنَّمُ.",
+    "tr": "Varacakları yer cehennemdir."
+   },
+   {
+    "ar": "كُلَّمَا خَبَتْ زِدْنَاهُمْ سَعِيرًا.",
+    "tr": "Ateşi söndükçe alevini artırırız."
+   }
+  ],
+  "sahne": {
+   "giris": "Mekke, Kâbe yanı. Müşrikler Peygamberimizden olağanüstü şeyler istiyor.",
+   "satirlar": [
+    {
+     "rol": "mushrik",
+     "ar": "لَنْ نُؤْمِنَ لَكَ حَتَّى تَأْتِيَ بِالْمَلَائِكَةِ!",
+     "tr": "Melekleri getirmedikçe sana inanmayacağız!"
+    },
+    {
+     "rol": "mushrik2",
+     "ar": "مَا لِهٰذَا الرَّسُولِ يَأْكُلُ الطَّعَامَ وَيَمْشِي فِي الْأَسْوَاقِ؟",
+     "tr": "Bu ne biçim peygamber ki yemek yiyor, çarşılarda yürüyor?"
+    },
+    {
+     "rol": "nebi",
+     "ar": "سُبْحَانَ رَبِّي، هَلْ كُنْتُ إِلَّا بَشَرًا رَسُولًا؟",
+     "tr": "Rabbimi tenzih ederim; ben insan bir peygamberden başka bir şey miyim?"
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Anlatıcı: Müşrikler alay ederek dağılıyor."
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَمَا مَنَعَ النَّاسَ أَنْ يُؤْمِنُوا إِذْ جَاءَهُمُ الْهُدَى إِلَّا أَنْ قَالُوا أَبَعَثَ اللّٰهُ بَشَرًا رَسُولًا.",
+     "tr": "İnsanları iman etmekten alıkoyan tek şey, 'Allah bir insanı mı peygamber gönderdi?' demeleriydi."
+    }
+   ]
+  },
+  "ayetler": [
+   {
+    "s": 17,
+    "a": 94,
+    "kelimeler": [
+     {
+      "ar": "وَمَا",
+      "tr": "ve değil"
+     },
+     {
+      "ar": "مَنَعَ",
+      "tr": "alıkoydu"
+     },
+     {
+      "ar": "ٱلنَّاسَ",
+      "tr": "insanları"
+     },
+     {
+      "ar": "أَن",
+      "tr": "ki"
+     },
+     {
+      "ar": "يُؤْمِنُوٓا۟",
+      "tr": "iman etsinler"
+     },
+     {
+      "ar": "إِذْ",
+      "tr": "zaman"
+     },
+     {
+      "ar": "جَآءَهُمُ",
+      "tr": "onlara geldi"
+     },
+     {
+      "ar": "ٱلْهُدَىٰٓ",
+      "tr": "hidayet"
+     },
+     {
+      "ar": "إِلَّآ",
+      "tr": "ancak"
+     },
+     {
+      "ar": "أَن",
+      "tr": "ki"
+     },
+     {
+      "ar": "قَالُوٓا۟",
+      "tr": "dediler"
+     },
+     {
+      "ar": "أَبَعَثَ",
+      "tr": "gönderdi mi"
+     },
+     {
+      "ar": "ٱللَّهُ",
+      "tr": "Allah"
+     },
+     {
+      "ar": "بَشَرًا",
+      "tr": "bir insanı"
+     },
+     {
+      "ar": "رَّسُولًا",
+      "tr": "peygamber"
+     }
+    ]
+   },
+   {
+    "s": 17,
+    "a": 97,
+    "kelimeler": [
+     {
+      "ar": "وَمَن",
+      "tr": "ve kimi"
+     },
+     {
+      "ar": "يَهْدِ",
+      "tr": "iletirse"
+     },
+     {
+      "ar": "ٱللَّهُ",
+      "tr": "Allah"
+     },
+     {
+      "ar": "فَهُوَ",
+      "tr": "o"
+     },
+     {
+      "ar": "ٱلْمُهْتَدِ",
+      "tr": "doğru yolu bulan"
+     },
+     {
+      "ar": "وَمَن",
+      "tr": "ve kimi"
+     },
+     {
+      "ar": "يُضْلِلْ",
+      "tr": "saptırırsa"
+     },
+     {
+      "ar": "فَلَن",
+      "tr": "asla"
+     },
+     {
+      "ar": "تَجِدَ",
+      "tr": "bulamazsın"
+     },
+     {
+      "ar": "لَهُمْ",
+      "tr": "onlara"
+     },
+     {
+      "ar": "أَوْلِيَآءَ",
+      "tr": "dostlar"
+     },
+     {
+      "ar": "مِن",
+      "tr": "-den"
+     },
+     {
+      "ar": "دُونِهِۦ",
+      "tr": "başka O'ndan"
+     },
+     {
+      "ar": "وَنَحْشُرُهُمْ",
+      "tr": "ve onları haşrederiz"
+     },
+     {
+      "ar": "يَوْمَ",
+      "tr": "günü"
+     },
+     {
+      "ar": "ٱلْقِيَٰمَةِ",
+      "tr": "kıyamet"
+     },
+     {
+      "ar": "عَلَىٰ",
+      "tr": "üzerine"
+     },
+     {
+      "ar": "وُجُوهِهِمْ",
+      "tr": "yüzleri"
+     },
+     {
+      "ar": "عُمْيًا",
+      "tr": "körler"
+     },
+     {
+      "ar": "وَبُكْمًا",
+      "tr": "ve dilsizler"
+     },
+     {
+      "ar": "وَصُمًّا",
+      "tr": "ve sağırlar"
+     },
+     {
+      "ar": "مَّأْوَىٰهُمْ",
+      "tr": "varacakları yer"
+     },
+     {
+      "ar": "جَهَنَّمُ",
+      "tr": "cehennem"
+     },
+     {
+      "ar": "كُلَّمَا",
+      "tr": "her ne zaman"
+     },
+     {
+      "ar": "خَبَتْ",
+      "tr": "söndü"
+     },
+     {
+      "ar": "زِدْنَٰهُمْ",
+      "tr": "onlara artırdık"
+     },
+     {
+      "ar": "سَعِيرًا",
+      "tr": "alev"
+     }
+    ]
+   }
+  ],
+  "ornekler": []
+ },
+ {
+  "ders": 880,
+  "pekistirme": true,
+  "baslik": "Tekrar 80: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Hakkında bilgin olmayan şeyin ardına düşme. Yedi gök, yer ve içlerindekiler O'nu tesbih eder. Seni dinlediklerinde neyi dinlediklerini biz biliriz. Kullarıma söyle, en güzel sözü söylesinler. Semud'a dişi deveyi açık bir mucize olarak verdik. Gücün yettiğini sesinle kışkırt. Denizde başınıza bir sıkıntı gelince, O'ndan başka yalvardıklarınız kaybolur. Andolsun, Âdemoğullarını şerefli kıldık. İnsanlar ve cinler toplansa bu Kur'an'ın benzerini getiremezler. Allah bir insanı mı peygamber gönderdi."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "إِلٰهٌ",
+    "tr": "ilah"
+   },
+   {
+    "ar": "بَعْضٌ",
+    "tr": "bazı"
+   },
+   {
+    "ar": "قُلُوبٌ",
+    "tr": "kalpler"
+   },
+   {
+    "ar": "مُبِينٌ",
+    "tr": "apaçık"
+   },
+   {
+    "ar": "أَرْسَلَ",
+    "tr": "gönderdi"
+   },
+   {
+    "ar": "قَلِيلٌ",
+    "tr": "az"
+   },
+   {
+    "ar": "مَسَّ",
+    "tr": "dokundu"
+   },
+   {
+    "ar": "أُوتِيَ",
+    "tr": "verildi"
+   },
+   {
+    "ar": "مِثْلٌ",
+    "tr": "benzer"
+   },
+   {
+    "ar": "رَسُولٌ",
+    "tr": "peygamber"
+   },
+   {
+    "ar": "عِلْمٌ",
+    "tr": "bilgi"
+   },
+   {
+    "ar": "غَفُورٌ",
+    "tr": "bağışlayan"
+   },
+   {
+    "ar": "الْهُدَى",
+    "tr": "hidayet"
+   },
+   {
+    "ar": "ذَكَرَ",
+    "tr": "andı"
+   },
+   {
+    "ar": "خَافَ",
+    "tr": "korktu"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "لَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ.",
+     "tr": "Bilgin olmayanın ardına düşme.",
+     "soru": {
+      "ar": "مَاذَا لَا يَقْفُو؟",
+      "tr": "Neyin ardına düşmesin?"
+     }
+    },
+    "simdi": {
+     "ar": "السَّمْعُ وَالْبَصَرُ مَسْئُولٌ.",
+     "tr": "Kulak ve göz sorumlu.",
+     "soru": {
+      "ar": "مَاذَا مَسْئُولٌ؟",
+      "tr": "Ne sorumlu?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُسْأَلُ عَنْ سَمْعِنَا.",
+     "tr": "Kulağımızdan sorulacağız.",
+     "soru": {
+      "ar": "عَمَّ سَتُسْأَلُونَ؟",
+      "tr": "Neden sorulacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "تُسَبِّحُ لَهُ السَّمَاوَاتُ.",
+     "tr": "Gökler O'nu tesbih ediyor.",
+     "soru": {
+      "ar": "مَنْ يُسَبِّحُ؟",
+      "tr": "Kim tesbih ediyor?"
+     }
+    },
+    "simdi": {
+     "ar": "كُلُّ شَيْءٍ يُسَبِّحُ بِحَمْدِهِ.",
+     "tr": "Her şey O'nu hamd ile tesbih ediyor.",
+     "soru": {
+      "ar": "مَاذَا يُسَبِّحُ؟",
+      "tr": "Ne tesbih ediyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَفْقَهُ تَسْبِيحَهُمْ.",
+     "tr": "Onların tesbihini anlayacağız.",
+     "soru": {
+      "ar": "مَاذَا سَتَفْقَهُونَ؟",
+      "tr": "Neyi anlayacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "جَعَلْنَا عَلَى قُلُوبِهِمْ أَكِنَّةً.",
+     "tr": "Kalplerine örtüler koyduk.",
+     "soru": {
+      "ar": "مَاذَا جَعَلْنَا؟",
+      "tr": "Ne koyduk?"
+     }
+    },
+    "simdi": {
+     "ar": "فِي آذَانِهِمْ وَقْرٌ.",
+     "tr": "Kulaklarında ağırlık var.",
+     "soru": {
+      "ar": "مَاذَا فِي آذَانِهِمْ؟",
+      "tr": "Kulaklarında ne var?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَفْقَهُوهُ.",
+     "tr": "Onu anlamayacaklar.",
+     "soru": {
+      "ar": "هَلْ سَيَفْقَهُونَهُ؟",
+      "tr": "Onu anlayacaklar mı?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قُلْ لِعِبَادِي.",
+     "tr": "Kullarıma söyle.",
+     "soru": {
+      "ar": "لِمَنْ يَقُولُ؟",
+      "tr": "Kime söylesin?"
+     }
+    },
+    "simdi": {
+     "ar": "يَقُولُونَ الَّتِي هِيَ أَحْسَنُ.",
+     "tr": "En güzel olanı söylüyorlar.",
+     "soru": {
+      "ar": "مَاذَا يَقُولُونَ؟",
+      "tr": "Ne söylüyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَقُولُ كَلِمَةً طَيِّبَةً.",
+     "tr": "Güzel bir söz söyleyeceğiz.",
+     "soru": {
+      "ar": "مَاذَا سَتَقُولُونَ؟",
+      "tr": "Ne söyleyeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "نَحْنُ مُهْلِكُو الْقُرَى.",
+     "tr": "Biz kasabaları helak edenleriz.",
+     "soru": {
+      "ar": "مَنْ مُهْلِكُ الْقُرَى؟",
+      "tr": "Kasabaları kim helak eder?"
+     }
+    },
+    "simdi": {
+     "ar": "ذٰلِكَ فِي الْكِتَابِ مَسْطُورٌ.",
+     "tr": "Bu Kitap'ta yazılı.",
+     "soru": {
+      "ar": "أَيْنَ هُوَ مَسْطُورٌ؟",
+      "tr": "Nerede yazılı?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَهْلِكُ كُلُّ قَرْيَةٍ.",
+     "tr": "Her kasaba helak olacak.",
+     "soru": {
+      "ar": "مَاذَا سَيَهْلِكُ؟",
+      "tr": "Ne helak olacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "هٰذَا الَّذِي كَرَّمْتَ عَلَيَّ.",
+     "tr": "Bu, benden üstün kıldığın.",
+     "soru": {
+      "ar": "مَنْ كَرَّمَ؟",
+      "tr": "Kimi üstün kıldı?"
+     }
+    },
+    "simdi": {
+     "ar": "أَخَّرْتَنِي إِلَى يَوْمِ الْقِيَامَةِ.",
+     "tr": "Beni kıyamet gününe kadar erteledin.",
+     "soru": {
+      "ar": "إِلَى مَتَى؟",
+      "tr": "Ne zamana kadar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَأَحْتَنِكَنَّ ذُرِّيَّتَهُ.",
+     "tr": "Soyunu kesinlikle yularlayacağım.",
+     "soru": {
+      "ar": "مَاذَا سَيَفْعَلُ؟",
+      "tr": "Ne yapacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "مَسَّكُمُ الضُّرُّ فِي الْبَحْرِ.",
+     "tr": "Denizde size sıkıntı dokundu.",
+     "soru": {
+      "ar": "أَيْنَ مَسَّهُمُ الضُّرُّ؟",
+      "tr": "Onlara sıkıntı nerede dokundu?"
+     }
+    },
+    "simdi": {
+     "ar": "ضَلَّ مَنْ تَدْعُونَ.",
+     "tr": "Yalvardıklarınız kayboldu.",
+     "soru": {
+      "ar": "مَنْ ضَلَّ؟",
+      "tr": "Kim kayboldu?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُنَجِّيكُمْ إِلَى الْبَرِّ.",
+     "tr": "Sizi karaya kurtaracak.",
+     "soru": {
+      "ar": "إِلَى أَيْنَ سَيُنَجِّيهِمْ؟",
+      "tr": "Onları nereye kurtaracak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "كَرَّمْنَا بَنِي آدَمَ.",
+     "tr": "Âdemoğullarını şerefli kıldık.",
+     "soru": {
+      "ar": "مَنْ كَرَّمْنَا؟",
+      "tr": "Kimi şerefli kıldık?"
+     }
+    },
+    "simdi": {
+     "ar": "حَمَلْنَاهُمْ فِي الْبَرِّ وَالْبَحْرِ.",
+     "tr": "Onları karada ve denizde taşıdık.",
+     "soru": {
+      "ar": "أَيْنَ حَمَلْنَاهُمْ؟",
+      "tr": "Onları nerede taşıdık?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُكْرِمُ كُلَّ إِنْسَانٍ.",
+     "tr": "Her insana saygı göstereceğiz.",
+     "soru": {
+      "ar": "مَنْ سَتُكْرِمُونَ؟",
+      "tr": "Kime saygı göstereceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ.",
+     "tr": "İnsanlar ve cinler bir araya geldi.",
+     "soru": {
+      "ar": "مَنِ اجْتَمَعَ؟",
+      "tr": "Kim bir araya geldi?"
+     }
+    },
+    "simdi": {
+     "ar": "لَا يَأْتُونَ بِمِثْلِهِ.",
+     "tr": "Onun benzerini getiremiyorlar.",
+     "soru": {
+      "ar": "هَلْ يَأْتُونَ بِمِثْلِهِ؟",
+      "tr": "Onun benzerini getirebiliyorlar mı?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَقْدِرُوا عَلَى سُورَةٍ.",
+     "tr": "Bir sureye güç yetiremeyecekler.",
+     "soru": {
+      "ar": "عَلَى مَاذَا لَنْ يَقْدِرُوا؟",
+      "tr": "Neye güç yetiremeyecekler?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "جَاءَهُمُ الْهُدَى.",
+     "tr": "Onlara hidayet geldi.",
+     "soru": {
+      "ar": "مَاذَا جَاءَهُمْ؟",
+      "tr": "Onlara ne geldi?"
+     }
+    },
+    "simdi": {
+     "ar": "مَا مَنَعَهُمْ أَنْ يُؤْمِنُوا؟",
+     "tr": "Onları iman etmekten ne alıkoydu?",
+     "soru": {
+      "ar": "مَاذَا يَسْأَلُ؟",
+      "tr": "Ne soruyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُؤْمِنُ بِالرَّسُولِ.",
+     "tr": "Peygambere iman edecek.",
+     "soru": {
+      "ar": "بِمَنْ سَيُؤْمِنُ؟",
+      "tr": "Kime iman edecek?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ.",
+    "tr": "Hakkında bilgin olmayan şeyin ardına düşme."
+   },
+   {
+    "ar": "تُسَبِّحُ لَهُ السَّمَاوَاتُ السَّبْعُ وَالْأَرْضُ وَمَنْ فِيهِنَّ.",
+    "tr": "Yedi gök, yer ve onlarda bulunanlar O'nu tesbih eder."
+   },
+   {
+    "ar": "وَجَعَلْنَا عَلَى قُلُوبِهِمْ أَكِنَّةً أَنْ يَفْقَهُوهُ.",
+    "tr": "Onu anlamasınlar diye kalplerine örtüler koyduk."
+   },
+   {
+    "ar": "وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ.",
+    "tr": "Kullarıma söyle, en güzel olanı söylesinler."
+   },
+   {
+    "ar": "وَإِنْ مِنْ قَرْيَةٍ إِلَّا نَحْنُ مُهْلِكُوهَا قَبْلَ يَوْمِ الْقِيَامَةِ.",
+    "tr": "Hiçbir kasaba yoktur ki kıyametten önce onu helak etmeyelim."
+   },
+   {
+    "ar": "قَالَ أَرَأَيْتَكَ هٰذَا الَّذِي كَرَّمْتَ عَلَيَّ.",
+    "tr": "Dedi: Şu benden üstün kıldığın kişiyi gördün mü?"
+   },
+   {
+    "ar": "وَإِذَا مَسَّكُمُ الضُّرُّ فِي الْبَحْرِ.",
+    "tr": "Denizde başınıza bir sıkıntı gelince."
+   },
+   {
+    "ar": "وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ.",
+    "tr": "Andolsun, Âdemoğullarını şerefli kıldık."
+   },
+   {
+    "ar": "قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ.",
+    "tr": "De ki: Andolsun, insanlar ve cinler bir araya gelseler."
+   },
+   {
+    "ar": "وَمَا مَنَعَ النَّاسَ أَنْ يُؤْمِنُوا إِذْ جَاءَهُمُ الْهُدَى.",
+    "tr": "İnsanlara hidayet geldiğinde onları iman etmekten alıkoyan."
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Medine, İfk olayı sırasında. Söylenti şehirde dolaşıyor; iki sahabi konuşuyor.",
+   "satirlar": [
+    {
+     "rol": "sahabi",
+     "ar": "أَسَمِعْتَ مَا يَقُولُ النَّاسُ؟",
+     "tr": "İnsanların ne dediğini duydun mu?"
+    },
+    {
+     "rol": "sahabi2",
+     "ar": "سَمِعْتُ، وَلٰكِنْ هَلْ رَأَيْتَ شَيْئًا؟",
+     "tr": "Duydum; ama sen bir şey gördün mü?"
+    },
+    {
+     "rol": "sahabi",
+     "ar": "لَا وَاللّٰهِ.",
+     "tr": "Hayır, vallahi."
+    },
+    {
+     "rol": "sahabi2",
+     "ar": "فَلَا تَقُلْ مَا لَيْسَ لَكَ بِهِ عِلْمٌ. سُبْحَانَكَ، هٰذَا بُهْتَانٌ عَظِيمٌ.",
+     "tr": "Öyleyse bilmediğin şeyi söyleme. Sübhanallah, bu büyük bir iftiradır."
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولٰئِكَ كَانَ عَنْهُ مَسْئُولًا.",
+     "tr": "Hakkında bilgin olmayan şeyin ardına düşme; kulak, göz ve gönül, hepsi ondan sorumludur."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": []
+ },
+ {
+  "ders": 881,
+  "baslik": "Musa'ya dokuz apaçık mucize verdik",
+  "aciklama": [
+   {
+    "tr": "İsra 99: Gökleri ve yeri yaratan Allah'ın, onların benzerini yaratmaya {قَادِرٌ} gücü yettiğini görmediler mi? Onlar için {رَيْبٌ} şüphe olmayan bir ecel belirledi. Fakat zalimler inkârdan başkasını {أَبَى} kabul etmedi. Gökleri yaratan, bir insanı yeniden yaratamaz mı?"
+   },
+   {
+    "ar": "وَلَقَدْ آتَيْنَا مُوسَى تِسْعَ آيَاتٍ بَيِّنَاتٍ"
+   },
+   {
+    "tr": "101: Andolsun, Musa'ya {تِسْعَ} dokuz apaçık mucize verdik: asa, el, tufan, çekirge, haşere, kurbağa, kan, kıtlık ve ürün kaybı. İsrailoğullarına sor: Musa onlara geldiğinde Firavun ona 'Ey Musa, ben seni büyülenmiş sanıyorum' demişti."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "قَادِرٌ",
+    "tr": "gücü yeten"
+   },
+   {
+    "ar": "مِثْلُهُمْ",
+    "tr": "onların benzeri"
+   },
+   {
+    "ar": "أَجَلٌ",
+    "tr": "ecel, süre"
+   },
+   {
+    "ar": "رَيْبٌ",
+    "tr": "şüphe"
+   },
+   {
+    "ar": "أَبَى",
+    "tr": "kabul etmedi"
+   },
+   {
+    "ar": "كُفُورٌ",
+    "tr": "inkâr"
+   },
+   {
+    "ar": "تِسْعٌ",
+    "tr": "dokuz"
+   },
+   {
+    "ar": "بَيِّنَاتٌ",
+    "tr": "apaçık"
+   },
+   {
+    "ar": "سَأَلَ",
+    "tr": "sordu"
+   },
+   {
+    "ar": "ظَنَّ",
+    "tr": "sandı"
+   },
+   {
+    "ar": "مَسْحُورٌ",
+    "tr": "büyülenmiş"
+   },
+   {
+    "ar": "فِرْعَوْنُ",
+    "tr": "Firavun"
+   },
+   {
+    "ar": "مُعْجِزَةٌ",
+    "tr": "mucize"
+   },
+   {
+    "ar": "إِنِّي لَأَظُنُّكَ يَا مُوسَى مَسْحُورًا",
+    "tr": "ey Musa, ben seni büyülenmiş sanıyorum",
+    "hayal": "Bir bilim insanı, yıllarca süren araştırmanın sonunda bir hastalığın tedavisini buluyor. Kanıtlar açık, deneyler başarılı. Ama kendi alanındaki yaşlı profesörler onu dinlemek istemiyor: 'Bu genç aklını kaybetmiş!' Çünkü onun buluşu, onların otuz yıllık teorilerini çürütüyor. Yıllar sonra tedavi dünyada kabul görüyor. Hakkı reddedenler kanıt eksikliğinden değil, kibirden reddetmişti."
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ.",
+     "tr": "Gökleri ve yeri yarattı.",
+     "soru": {
+      "ar": "مَاذَا خَلَقَ؟",
+      "tr": "Neyi yarattı?"
+     }
+    },
+    "simdi": {
+     "ar": "هُوَ قَادِرٌ عَلَى أَنْ يَخْلُقَ مِثْلَهُمْ.",
+     "tr": "Onların benzerini yaratmaya gücü yeter.",
+     "soru": {
+      "ar": "عَلَى مَاذَا هُوَ قَادِرٌ؟",
+      "tr": "Neye gücü yeter?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَأْتِي أَجَلُهُمْ.",
+     "tr": "Ecelleri gelecek.",
+     "soru": {
+      "ar": "مَاذَا سَيَأْتِي؟",
+      "tr": "Ne gelecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَا رَيْبَ فِيهِ.",
+     "tr": "Onda şüphe yok.",
+     "soru": {
+      "ar": "هَلْ فِيهِ رَيْبٌ؟",
+      "tr": "Onda şüphe var mı?"
+     }
+    },
+    "simdi": {
+     "ar": "أَبَى الظَّالِمُونَ إِلَّا كُفُورًا.",
+     "tr": "Zalimler inkârdan başkasını kabul etmedi.",
+     "soru": {
+      "ar": "مَاذَا أَبَوْا؟",
+      "tr": "Neyi kabul etmediler?"
+     }
+    },
+    "gelecek": {
+     "ar": "آتَيْنَا مُوسَى تِسْعَ آيَاتٍ.",
+     "tr": "Musa'ya dokuz mucize verdik.",
+     "soru": {
+      "ar": "كَمْ آيَةً آتَيْنَاهُ؟",
+      "tr": "Ona kaç mucize verdik?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "فَاسْأَلْ بَنِي إِسْرَائِيلَ.",
+     "tr": "İsrailoğullarına sor.",
+     "soru": {
+      "ar": "مَنْ يَسْأَلُ؟",
+      "tr": "Kime sorsun?"
+     }
+    },
+    "simdi": {
+     "ar": "قَالَ لَهُ فِرْعَوْنُ.",
+     "tr": "Firavun ona dedi.",
+     "soru": {
+      "ar": "مَنْ قَالَ؟",
+      "tr": "Kim dedi?"
+     }
+    },
+    "gelecek": {
+     "ar": "إِنِّي لَأَظُنُّكَ مَسْحُورًا.",
+     "tr": "Seni büyülenmiş sanıyorum.",
+     "soru": {
+      "ar": "مَاذَا يَظُنُّ؟",
+      "tr": "Ne sanıyor?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "وَجَدَ الْعَالِمُ الدَّوَاءَ.",
+     "tr": "Bilim insanı ilacı buldu.",
+     "soru": {
+      "ar": "مَاذَا وَجَدَ؟",
+      "tr": "Ne buldu?"
+     }
+    },
+    "simdi": {
+     "ar": "رَفَضَ الْأَسَاتِذَةُ.",
+     "tr": "Profesörler reddetti.",
+     "soru": {
+      "ar": "مَنْ رَفَضَ؟",
+      "tr": "Kim reddetti?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَقْبَلُ النَّاسُ الْحَقَّ.",
+     "tr": "İnsanlar hakkı kabul edecek.",
+     "soru": {
+      "ar": "مَاذَا سَيَقْبَلُونَ؟",
+      "tr": "Neyi kabul edecekler?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "الْعَصَا مُعْجِزَةٌ.",
+     "tr": "Asa bir mucize.",
+     "soru": {
+      "ar": "مَا الْعَصَا؟",
+      "tr": "Asa ne?"
+     }
+    },
+    "simdi": {
+     "ar": "رَأَى فِرْعَوْنُ الْآيَاتِ.",
+     "tr": "Firavun mucizeleri gördü.",
+     "soru": {
+      "ar": "مَاذَا رَأَى؟",
+      "tr": "Ne gördü?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَمْنَعَنَا الْكِبْرُ.",
+     "tr": "Kibir bize engel olmayacak.",
+     "soru": {
+      "ar": "مَاذَا لَنْ يَمْنَعَكُمْ؟",
+      "tr": "Size ne engel olmayacak?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "أَوَلَمْ يَرَوْا أَنَّ اللّٰهَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ.",
+    "tr": "Gökleri ve yeri yaratan Allah'ın... görmediler mi?"
+   },
+   {
+    "ar": "قَادِرٌ عَلَى أَنْ يَخْلُقَ مِثْلَهُمْ.",
+    "tr": "Onların benzerini yaratmaya gücü yeter."
+   },
+   {
+    "ar": "وَجَعَلَ لَهُمْ أَجَلًا لَا رَيْبَ فِيهِ.",
+    "tr": "Onlar için şüphe olmayan bir ecel belirledi."
+   },
+   {
+    "ar": "فَأَبَى الظَّالِمُونَ إِلَّا كُفُورًا.",
+    "tr": "Zalimler inkârdan başkasını kabul etmedi."
+   },
+   {
+    "ar": "وَلَقَدْ آتَيْنَا مُوسَى تِسْعَ آيَاتٍ بَيِّنَاتٍ.",
+    "tr": "Andolsun, Musa'ya dokuz apaçık mucize verdik."
+   },
+   {
+    "ar": "فَاسْأَلْ بَنِي إِسْرَائِيلَ إِذْ جَاءَهُمْ.",
+    "tr": "Onlara geldiğinde, İsrailoğullarına sor."
+   },
+   {
+    "ar": "فَقَالَ لَهُ فِرْعَوْنُ.",
+    "tr": "Firavun ona dedi."
+   },
+   {
+    "ar": "إِنِّي لَأَظُنُّكَ يَا مُوسَى مَسْحُورًا.",
+    "tr": "Ey Musa, ben seni büyülenmiş sanıyorum."
+   }
+  ],
+  "sahne": {
+   "giris": "Mısır, Firavun'un sarayı. Musa asasını yere atmış; asa yılan olmuş, saray halkı geri çekiliyor.",
+   "satirlar": [
+    {
+     "rol": "melik",
+     "ar": "يَا مُوسَى، هٰذَا سِحْرٌ! إِنِّي لَأَظُنُّكَ مَسْحُورًا!",
+     "tr": "Ey Musa, bu büyü! Ben seni büyülenmiş sanıyorum!"
+    },
+    {
+     "rol": "musa",
+     "ar": "هٰذِهِ آيَةٌ مِنْ رَبِّي، وَعِنْدِي تِسْعُ آيَاتٍ بَيِّنَاتٍ.",
+     "tr": "Bu Rabbimden bir mucize; bende dokuz apaçık mucize var."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Anlatıcı: Musa elini koynuna sokup çıkarıyor; el bembeyaz parlıyor."
+    },
+    {
+     "rol": "melik",
+     "ar": "سِحْرٌ مُبِينٌ!",
+     "tr": "Apaçık bir büyü!"
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَلَقَدْ آتَيْنَا مُوسَى تِسْعَ آيَاتٍ بَيِّنَاتٍ.",
+     "tr": "Andolsun, Musa'ya dokuz apaçık mucize verdik."
+    }
+   ]
+  },
+  "ayetler": [
+   {
+    "s": 17,
+    "a": 99,
+    "kelimeler": [
+     {
+      "ar": "أَوَلَمْ",
+      "tr": "-madılar mı"
+     },
+     {
+      "ar": "يَرَوْا۟",
+      "tr": "gör(mediler)"
+     },
+     {
+      "ar": "أَنَّ",
+      "tr": "ki"
+     },
+     {
+      "ar": "ٱللَّهَ",
+      "tr": "Allah"
+     },
+     {
+      "ar": "ٱلَّذِى",
+      "tr": "ki"
+     },
+     {
+      "ar": "خَلَقَ",
+      "tr": "yarattı"
+     },
+     {
+      "ar": "ٱلسَّمَٰوَٰتِ",
+      "tr": "gökleri"
+     },
+     {
+      "ar": "وَٱلْأَرْضَ",
+      "tr": "ve yeri"
+     },
+     {
+      "ar": "قَادِرٌ",
+      "tr": "gücü yeten"
+     },
+     {
+      "ar": "عَلَىٰٓ",
+      "tr": "üzerine"
+     },
+     {
+      "ar": "أَن",
+      "tr": "ki"
+     },
+     {
+      "ar": "يَخْلُقَ",
+      "tr": "yaratır"
+     },
+     {
+      "ar": "مِثْلَهُمْ",
+      "tr": "benzerlerini"
+     },
+     {
+      "ar": "وَجَعَلَ",
+      "tr": "ve yaptı"
+     },
+     {
+      "ar": "لَهُمْ",
+      "tr": "onlara"
+     },
+     {
+      "ar": "أَجَلًا",
+      "tr": "ecel"
+     },
+     {
+      "ar": "لَّا",
+      "tr": "yok"
+     },
+     {
+      "ar": "رَيْبَ",
+      "tr": "şüphe"
+     },
+     {
+      "ar": "فِيهِ",
+      "tr": "onda"
+     },
+     {
+      "ar": "فَأَبَى",
+      "tr": "kabul etmedi"
+     },
+     {
+      "ar": "ٱلظَّٰلِمُونَ",
+      "tr": "zalimler"
+     },
+     {
+      "ar": "إِلَّا",
+      "tr": "ancak"
+     },
+     {
+      "ar": "كُفُورًا",
+      "tr": "inkâr"
+     }
+    ]
+   },
+   {
+    "s": 17,
+    "a": 101,
+    "kelimeler": [
+     {
+      "ar": "وَلَقَدْ",
+      "tr": "ve andolsun"
+     },
+     {
+      "ar": "ءَاتَيْنَا",
+      "tr": "verdik"
+     },
+     {
+      "ar": "مُوسَىٰ",
+      "tr": "Musa'ya"
+     },
+     {
+      "ar": "تِسْعَ",
+      "tr": "dokuz"
+     },
+     {
+      "ar": "ءَايَٰتٍۭ",
+      "tr": "mucize"
+     },
+     {
+      "ar": "بَيِّنَٰتٍ",
+      "tr": "apaçık"
+     },
+     {
+      "ar": "فَسْـَٔلْ",
+      "tr": "sor"
+     },
+     {
+      "ar": "بَنِىٓ",
+      "tr": "oğullarına"
+     },
+     {
+      "ar": "إِسْرَٰٓءِيلَ",
+      "tr": "İsrail"
+     },
+     {
+      "ar": "إِذْ",
+      "tr": "zaman"
+     },
+     {
+      "ar": "جَآءَهُمْ",
+      "tr": "onlara geldi"
+     },
+     {
+      "ar": "فَقَالَ",
+      "tr": "dedi"
+     },
+     {
+      "ar": "لَهُۥ",
+      "tr": "ona"
+     },
+     {
+      "ar": "فِرْعَوْنُ",
+      "tr": "Firavun"
+     },
+     {
+      "ar": "إِنِّى",
+      "tr": "şüphesiz ben"
+     },
+     {
+      "ar": "لَأَظُنُّكَ",
+      "tr": "elbette seni sanıyorum"
+     },
+     {
+      "ar": "يَٰمُوسَىٰ",
+      "tr": "ey Musa"
+     },
+     {
+      "ar": "مَسْحُورًا",
+      "tr": "büyülenmiş"
+     }
+    ]
+   }
+  ],
+  "ornekler": []
+ },
+ {
+  "ders": 882,
+  "baslik": "Kur'an okununca yüzüstü secdeye kapanırlar",
+  "aciklama": [
+   {
+    "tr": "İsra 102: Musa dedi: 'Bunları göklerin ve yerin Rabbinden başkasının {بَصَائِرَ} gözler açan deliller olarak indirmediğini sen de biliyorsun. Ey Firavun, ben de seni {مَثْبُورٌ} helak olmuş sanıyorum.' Firavun 'büyülenmiş' dedi; Musa aynı kalıpla cevap verdi: helak olmuş."
+   },
+   {
+    "ar": "إِذَا يُتْلَى عَلَيْهِمْ يَخِرُّونَ لِلْأَذْقَانِ سُجَّدًا"
+   },
+   {
+    "tr": "107: De ki: 'Ona ister inanın ister inanmayın.' Ondan önce kendilerine ilim verilenler, Kur'an onlara {يُتْلَى} okunduğunda {الْأَذْقَانُ} çeneleri üzerine {يَخِرُّونَ} kapanarak secdeye düşerler. Bu ayet secde ayetidir; okuyan ve dinleyen secde eder."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "عَلِمَ",
+    "tr": "bildi"
+   },
+   {
+    "ar": "أَنْزَلَ",
+    "tr": "indirdi"
+   },
+   {
+    "ar": "هٰؤُلَاءِ",
+    "tr": "bunlar"
+   },
+   {
+    "ar": "بَصَائِرُ",
+    "tr": "gözler açan deliller"
+   },
+   {
+    "ar": "مَثْبُورٌ",
+    "tr": "helak olmuş"
+   },
+   {
+    "ar": "آمَنَ",
+    "tr": "iman etti"
+   },
+   {
+    "ar": "أُوتُوا الْعِلْمَ",
+    "tr": "ilim verilenler"
+   },
+   {
+    "ar": "تُلِيَ",
+    "tr": "okundu"
+   },
+   {
+    "ar": "خَرَّ",
+    "tr": "kapandı"
+   },
+   {
+    "ar": "الْأَذْقَانُ",
+    "tr": "çeneler"
+   },
+   {
+    "ar": "سُجَّدٌ",
+    "tr": "secde edenler"
+   },
+   {
+    "ar": "قَبْلَهُ",
+    "tr": "ondan önce"
+   },
+   {
+    "ar": "سَجْدَةٌ",
+    "tr": "secde"
+   },
+   {
+    "ar": "يَخِرُّونَ لِلْأَذْقَانِ سُجَّدًا",
+    "tr": "çeneleri üzerine secdeye kapanırlar",
+    "hayal": "Habeşistan, Necaşi'nin sarayı. Mekke'den kaçan müslümanlar kralın huzurunda. Cafer bin Ebu Talib, Meryem suresinin başını okuyor. Hristiyan kral ve piskoposları dinliyor. Yaşlı piskoposların sakalları gözyaşıyla ıslanıyor; kralın gözlerinden yaşlar akıyor. Necaşi yerden bir çöp alıyor: 'Vallahi İsa'nın getirdiğiyle bunun arasında şu çöp kadar fark yok.'"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "لَقَدْ عَلِمْتَ.",
+     "tr": "Sen biliyorsun.",
+     "soru": {
+      "ar": "مَنْ عَلِمَ؟",
+      "tr": "Kim biliyor?"
+     }
+    },
+    "simdi": {
+     "ar": "مَا أَنْزَلَ هٰؤُلَاءِ إِلَّا رَبُّ السَّمَاوَاتِ.",
+     "tr": "Bunları göklerin Rabbinden başkası indirmedi.",
+     "soru": {
+      "ar": "مَنْ أَنْزَلَهَا؟",
+      "tr": "Onları kim indirdi?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَكُونُ مَثْبُورًا.",
+     "tr": "Helak olacaksın.",
+     "soru": {
+      "ar": "مَاذَا سَيَكُونُ؟",
+      "tr": "Ne olacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "آمِنُوا بِهِ أَوْ لَا تُؤْمِنُوا.",
+     "tr": "Ona ister inanın ister inanmayın.",
+     "soru": {
+      "ar": "مَاذَا يَقُولُ؟",
+      "tr": "Ne diyor?"
+     }
+    },
+    "simdi": {
+     "ar": "أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ.",
+     "tr": "Ondan önce ilim verildiler.",
+     "soru": {
+      "ar": "مَتَى أُوتُوا الْعِلْمَ؟",
+      "tr": "Onlara ilim ne zaman verildi?"
+     }
+    },
+    "gelecek": {
+     "ar": "يُتْلَى عَلَيْهِمُ الْقُرْآنُ.",
+     "tr": "Onlara Kur'an okunuyor.",
+     "soru": {
+      "ar": "مَاذَا يُتْلَى؟",
+      "tr": "Ne okunuyor?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "يَخِرُّونَ سُجَّدًا.",
+     "tr": "Secdeye kapanıyorlar.",
+     "soru": {
+      "ar": "كَيْفَ يَخِرُّونَ؟",
+      "tr": "Nasıl kapanıyorlar?"
+     }
+    },
+    "simdi": {
+     "ar": "بَكَى النَّجَاشِيُّ.",
+     "tr": "Necaşi ağladı.",
+     "soru": {
+      "ar": "مَنْ بَكَى؟",
+      "tr": "Kim ağladı?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَسْجُدُ عِنْدَ آيَةِ السَّجْدَةِ.",
+     "tr": "Secde ayetinde secde edeceğiz.",
+     "soru": {
+      "ar": "مَتَى سَتَسْجُدُونَ؟",
+      "tr": "Ne zaman secde edeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قَرَأَ جَعْفَرٌ سُورَةَ مَرْيَمَ.",
+     "tr": "Cafer Meryem suresini okudu.",
+     "soru": {
+      "ar": "مَاذَا قَرَأَ؟",
+      "tr": "Ne okudu?"
+     }
+    },
+    "simdi": {
+     "ar": "ابْتَلَّتْ لِحَاهُمْ.",
+     "tr": "Sakalları ıslandı.",
+     "soru": {
+      "ar": "مَاذَا ابْتَلَّ؟",
+      "tr": "Ne ıslandı?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَحْمِي الْمُسْلِمِينَ.",
+     "tr": "Müslümanları koruyacak.",
+     "soru": {
+      "ar": "مَنْ سَيَحْمِي؟",
+      "tr": "Kimi koruyacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "الْآيَاتُ بَصَائِرُ.",
+     "tr": "Ayetler gözler açan deliller.",
+     "soru": {
+      "ar": "مَا الْآيَاتُ؟",
+      "tr": "Ayetler ne?"
+     }
+    },
+    "simdi": {
+     "ar": "فِرْعَوْنُ يَعْلَمُ الْحَقَّ.",
+     "tr": "Firavun hakkı biliyor.",
+     "soru": {
+      "ar": "مَاذَا يَعْلَمُ؟",
+      "tr": "Neyi biliyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَنْفَعَهُ عِلْمُهُ.",
+     "tr": "Bilgisi ona fayda vermeyecek.",
+     "soru": {
+      "ar": "مَاذَا لَنْ يَنْفَعَهُ؟",
+      "tr": "Ona ne fayda vermeyecek?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "قَالَ لَقَدْ عَلِمْتَ.",
+    "tr": "Dedi: Sen de biliyorsun."
+   },
+   {
+    "ar": "مَا أَنْزَلَ هٰؤُلَاءِ إِلَّا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ بَصَائِرَ.",
+    "tr": "Bunları göklerin ve yerin Rabbinden başkası gözler açan deliller olarak indirmedi."
+   },
+   {
+    "ar": "وَإِنِّي لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُورًا.",
+    "tr": "Ey Firavun, ben de seni helak olmuş sanıyorum."
+   },
+   {
+    "ar": "قُلْ آمِنُوا بِهِ أَوْ لَا تُؤْمِنُوا.",
+    "tr": "De ki: Ona ister inanın ister inanmayın."
+   },
+   {
+    "ar": "إِنَّ الَّذِينَ أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ.",
+    "tr": "Ondan önce kendilerine ilim verilenler."
+   },
+   {
+    "ar": "إِذَا يُتْلَى عَلَيْهِمْ.",
+    "tr": "Onlara okunduğunda."
+   },
+   {
+    "ar": "يَخِرُّونَ لِلْأَذْقَانِ سُجَّدًا.",
+    "tr": "Çeneleri üzerine secdeye kapanırlar."
+   },
+   {
+    "ar": "آمِنُوا بِهِ أَوْ لَا تُؤْمِنُوا.",
+    "tr": "İster inanın ister inanmayın."
+   }
+  ],
+  "sahne": {
+   "giris": "Habeşistan, Necaşi'nin sarayı. Kureyş elçileri müslümanların iadesini istiyor; Cafer konuşmak için öne çıkıyor.",
+   "satirlar": [
+    {
+     "rol": "melik",
+     "ar": "هَلْ مَعَكَ مِمَّا جَاءَ بِهِ صَاحِبُكُمْ عَنِ اللّٰهِ شَيْءٌ؟",
+     "tr": "Arkadaşınızın Allah'tan getirdiğinden yanında bir şey var mı?"
+    },
+    {
+     "rol": "sahabi",
+     "ar": "نَعَمْ. كهيعص. ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُ زَكَرِيَّا.",
+     "tr": "Evet. Kâf, Hâ, Yâ, Ayn, Sâd. Bu, Rabbinin kulu Zekeriya'ya rahmetinin anılmasıdır."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Anlatıcı: Kral ve piskoposları ağlıyor; sakalları ıslanıyor."
+    },
+    {
+     "rol": "melik",
+     "ar": "إِنَّ هٰذَا وَالَّذِي جَاءَ بِهِ عِيسَى لَيَخْرُجُ مِنْ مِشْكَاةٍ وَاحِدَةٍ.",
+     "tr": "Bu ve İsa'nın getirdiği aynı kandilden çıkıyor."
+    },
+    {
+     "rol": "ayet",
+     "ar": "إِنَّ الَّذِينَ أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ إِذَا يُتْلَى عَلَيْهِمْ يَخِرُّونَ لِلْأَذْقَانِ سُجَّدًا.",
+     "tr": "Ondan önce ilim verilenler, onlara okunduğunda çeneleri üzerine secdeye kapanırlar."
+    }
+   ]
+  },
+  "ayetler": [
+   {
+    "s": 17,
+    "a": 102,
+    "kelimeler": [
+     {
+      "ar": "قَالَ",
+      "tr": "dedi"
+     },
+     {
+      "ar": "لَقَدْ",
+      "tr": "andolsun"
+     },
+     {
+      "ar": "عَلِمْتَ",
+      "tr": "bildin"
+     },
+     {
+      "ar": "مَآ",
+      "tr": "değil"
+     },
+     {
+      "ar": "أَنزَلَ",
+      "tr": "indirdi"
+     },
+     {
+      "ar": "هَٰٓؤُلَآءِ",
+      "tr": "bunları"
+     },
+     {
+      "ar": "إِلَّا",
+      "tr": "ancak"
+     },
+     {
+      "ar": "رَبُّ",
+      "tr": "Rabbi"
+     },
+     {
+      "ar": "ٱلسَّمَٰوَٰتِ",
+      "tr": "göklerin"
+     },
+     {
+      "ar": "وَٱلْأَرْضِ",
+      "tr": "ve yerin"
+     },
+     {
+      "ar": "بَصَآئِرَ",
+      "tr": "gözler açan deliller"
+     },
+     {
+      "ar": "وَإِنِّى",
+      "tr": "ve şüphesiz ben"
+     },
+     {
+      "ar": "لَأَظُنُّكَ",
+      "tr": "elbette seni sanıyorum"
+     },
+     {
+      "ar": "يَٰفِرْعَوْنُ",
+      "tr": "ey Firavun"
+     },
+     {
+      "ar": "مَثْبُورًا",
+      "tr": "helak olmuş"
+     }
+    ]
+   },
+   {
+    "s": 17,
+    "a": 107,
+    "kelimeler": [
+     {
+      "ar": "قُلْ",
+      "tr": "de"
+     },
+     {
+      "ar": "ءَامِنُوا۟",
+      "tr": "iman edin"
+     },
+     {
+      "ar": "بِهِۦٓ",
+      "tr": "ona"
+     },
+     {
+      "ar": "أَوْ",
+      "tr": "veya"
+     },
+     {
+      "ar": "لَا",
+      "tr": "-meyin"
+     },
+     {
+      "ar": "تُؤْمِنُوٓا۟",
+      "tr": "iman et(meyin)"
+     },
+     {
+      "ar": "إِنَّ",
+      "tr": "şüphesiz"
+     },
+     {
+      "ar": "ٱلَّذِينَ",
+      "tr": "kimseler"
+     },
+     {
+      "ar": "أُوتُوا۟",
+      "tr": "verildiler"
+     },
+     {
+      "ar": "ٱلْعِلْمَ",
+      "tr": "ilim"
+     },
+     {
+      "ar": "مِن",
+      "tr": "-den"
+     },
+     {
+      "ar": "قَبْلِهِۦٓ",
+      "tr": "öncesi"
+     },
+     {
+      "ar": "إِذَا",
+      "tr": "zaman"
+     },
+     {
+      "ar": "يُتْلَىٰ",
+      "tr": "okunur"
+     },
+     {
+      "ar": "عَلَيْهِمْ",
+      "tr": "onlara"
+     },
+     {
+      "ar": "يَخِرُّونَ",
+      "tr": "kapanırlar"
+     },
+     {
+      "ar": "لِلْأَذْقَانِ",
+      "tr": "çenelere"
+     },
+     {
+      "ar": "سُجَّدًا",
+      "tr": "secde ederek"
+     }
+    ]
+   }
+  ],
+  "ornekler": []
+ },
+ {
+  "ders": 883,
+  "baslik": "Allah diye çağırın ya da Rahmân diye; en güzel isimler O'nundur",
+  "aciklama": [
+   {
+    "tr": "İsra 110: De ki: 'Allah diye çağırın ya da Rahmân diye çağırın; hangisiyle çağırırsanız, {الْأَسْمَاءُ الْحُسْنَى} en güzel isimler O'nundur.' Namazında sesini çok {تَجْهَرْ} yükseltme, çok da {تُخَافِتْ} kısma; ikisi arasında bir yol tut. Müşrikler, Peygamberimiz 'Ya Allah, ya Rahmân' diye dua edince 'İki ilaha mı dua ediyor?' demişti."
+   },
+   {
+    "ar": "وَقُلِ الْحَمْدُ لِلّٰهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا"
+   },
+   {
+    "tr": "111: De ki: 'Hamd, çocuk edinmeyen, mülkünde ortağı olmayan ve {الذُّلُّ} acizlikten dolayı bir yardımcıya ihtiyacı olmayan Allah'adır.' O'nu tekbir ile yücelt. İsra suresi böylece biter. Peygamberimiz bu ayete 'izzet ayeti' derdi; ailesinden çocuk konuşmaya başlayınca ona bu ayeti öğretirdi."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "ادْعُوا",
+    "tr": "çağırın"
+   },
+   {
+    "ar": "الرَّحْمٰنُ",
+    "tr": "Rahmân"
+   },
+   {
+    "ar": "أَيًّا",
+    "tr": "hangisi"
+   },
+   {
+    "ar": "الْأَسْمَاءُ",
+    "tr": "isimler"
+   },
+   {
+    "ar": "الْحُسْنَى",
+    "tr": "en güzel"
+   },
+   {
+    "ar": "جَهَرَ",
+    "tr": "sesini yükseltti"
+   },
+   {
+    "ar": "خَافَتَ",
+    "tr": "sesini kıstı"
+   },
+   {
+    "ar": "ابْتَغِ",
+    "tr": "ara, tut"
+   },
+   {
+    "ar": "وَلَدٌ",
+    "tr": "çocuk"
+   },
+   {
+    "ar": "شَرِيكٌ",
+    "tr": "ortak"
+   },
+   {
+    "ar": "الْمُلْكُ",
+    "tr": "mülk"
+   },
+   {
+    "ar": "الذُّلُّ",
+    "tr": "acizlik, zillet"
+   },
+   {
+    "ar": "كَبَّرَ",
+    "tr": "yüceltti"
+   },
+   {
+    "ar": "فَلَهُ الْأَسْمَاءُ الْحُسْنَى",
+    "tr": "en güzel isimler O'nundur",
+    "hayal": "Bir çocuk, dedesinin yanında tesbih çekiyor. Dedesi her taneyle bir isim söylüyor: 'Er-Rahmân, er-Rahîm, el-Melik, el-Kuddûs...' Çocuk soruyor: 'Dede, Allah'ın neden bu kadar çok adı var?' Dede gülümsüyor: 'Sen annene bazen anne, bazen canım, bazen güzel annem demiyor musun? Sevdikçe isim çoğalır. Allah'ı tanıdıkça O'nu bin isimle çağırırsın.'"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "ادْعُوا اللّٰهَ.",
+     "tr": "Allah'ı çağırın.",
+     "soru": {
+      "ar": "مَنْ يَدْعُونَ؟",
+      "tr": "Kimi çağırsınlar?"
+     }
+    },
+    "simdi": {
+     "ar": "لَهُ الْأَسْمَاءُ الْحُسْنَى.",
+     "tr": "En güzel isimler O'nun.",
+     "soru": {
+      "ar": "مَا لَهُ؟",
+      "tr": "O'nun neyi var?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَدْعُوهُ بِأَسْمَائِهِ.",
+     "tr": "O'nu isimleriyle çağıracağız.",
+     "soru": {
+      "ar": "بِمَاذَا سَتَدْعُونَهُ؟",
+      "tr": "O'nu neyle çağıracaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَا تَجْهَرْ بِصَلَاتِكَ.",
+     "tr": "Namazında sesini yükseltme.",
+     "soru": {
+      "ar": "مَاذَا لَا يَفْعَلُ؟",
+      "tr": "Ne yapmasın?"
+     }
+    },
+    "simdi": {
+     "ar": "لَا تُخَافِتْ بِهَا.",
+     "tr": "Onda sesini kısma.",
+     "soru": {
+      "ar": "مَاذَا لَا يَفْعَلُ؟",
+      "tr": "Ne yapmasın?"
+     }
+    },
+    "gelecek": {
+     "ar": "ابْتَغِ بَيْنَ ذٰلِكَ سَبِيلًا.",
+     "tr": "İkisi arasında bir yol tut.",
+     "soru": {
+      "ar": "أَيْنَ السَّبِيلُ؟",
+      "tr": "Yol nerede?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَمْ يَتَّخِذْ وَلَدًا.",
+     "tr": "Çocuk edinmedi.",
+     "soru": {
+      "ar": "مَاذَا لَمْ يَتَّخِذْ؟",
+      "tr": "Ne edinmedi?"
+     }
+    },
+    "simdi": {
+     "ar": "لَيْسَ لَهُ شَرِيكٌ فِي الْمُلْكِ.",
+     "tr": "Mülkünde ortağı yok.",
+     "soru": {
+      "ar": "مَاذَا لَيْسَ لَهُ؟",
+      "tr": "Neyi yok?"
+     }
+    },
+    "gelecek": {
+     "ar": "كَبِّرْهُ تَكْبِيرًا.",
+     "tr": "O'nu tekbirle yücelt.",
+     "soru": {
+      "ar": "كَيْفَ يُكَبِّرُهُ؟",
+      "tr": "O'nu nasıl yüceltsin?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "يُسَبِّحُ الْجَدُّ.",
+     "tr": "Dede tesbih çekiyor.",
+     "soru": {
+      "ar": "مَنْ يُسَبِّحُ؟",
+      "tr": "Kim tesbih çekiyor?"
+     }
+    },
+    "simdi": {
+     "ar": "سَأَلَ الطِّفْلُ جَدَّهُ.",
+     "tr": "Çocuk dedesine sordu.",
+     "soru": {
+      "ar": "مَنْ سَأَلَ؟",
+      "tr": "Kim sordu?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَحْفَظُ الْأَسْمَاءَ.",
+     "tr": "İsimleri ezberleyecek.",
+     "soru": {
+      "ar": "مَاذَا سَيَحْفَظُ؟",
+      "tr": "Neyi ezberleyecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "اللّٰهُ أَكْبَرُ.",
+     "tr": "Allah en büyüktür.",
+     "soru": {
+      "ar": "مَنْ أَكْبَرُ؟",
+      "tr": "Kim en büyük?"
+     }
+    },
+    "simdi": {
+     "ar": "الْحَمْدُ لِلّٰهِ.",
+     "tr": "Hamd Allah'a.",
+     "soru": {
+      "ar": "لِمَنِ الْحَمْدُ؟",
+      "tr": "Hamd kime?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُعَلِّمُ أَطْفَالَنَا هٰذِهِ الْآيَةَ.",
+     "tr": "Çocuklarımıza bu ayeti öğreteceğiz.",
+     "soru": {
+      "ar": "مَاذَا سَتُعَلِّمُونَ؟",
+      "tr": "Ne öğreteceksiniz?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "قُلِ ادْعُوا اللّٰهَ أَوِ ادْعُوا الرَّحْمٰنَ.",
+    "tr": "De ki: Allah diye çağırın ya da Rahmân diye çağırın."
+   },
+   {
+    "ar": "أَيًّا مَا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَى.",
+    "tr": "Hangisiyle çağırırsanız, en güzel isimler O'nundur."
+   },
+   {
+    "ar": "وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا.",
+    "tr": "Namazında sesini yükseltme, kısma da."
+   },
+   {
+    "ar": "وَابْتَغِ بَيْنَ ذٰلِكَ سَبِيلًا.",
+    "tr": "İkisi arasında bir yol tut."
+   },
+   {
+    "ar": "وَقُلِ الْحَمْدُ لِلّٰهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا.",
+    "tr": "De ki: Hamd, çocuk edinmeyen Allah'adır."
+   },
+   {
+    "ar": "وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي الْمُلْكِ.",
+    "tr": "Mülkünde ortağı olmayan."
+   },
+   {
+    "ar": "وَلَمْ يَكُنْ لَهُ وَلِيٌّ مِنَ الذُّلِّ.",
+    "tr": "Acizlikten dolayı bir yardımcıya ihtiyacı olmayan."
+   },
+   {
+    "ar": "وَكَبِّرْهُ تَكْبِيرًا.",
+    "tr": "O'nu tekbir ile yücelt."
+   }
+  ],
+  "sahne": {
+   "giris": "Mekke, gece. Ebu Bekir namazda çok alçak sesle, Ömer ise yüksek sesle okuyor. Peygamberimiz ikisine de soruyor.",
+   "satirlar": [
+    {
+     "rol": "nebi",
+     "ar": "يَا أَبَا بَكْرٍ، لِمَ تَخْفِضُ صَوْتَكَ؟",
+     "tr": "Ey Ebu Bekir, neden sesini kısıyorsun?"
+    },
+    {
+     "rol": "sahabi",
+     "ar": "أُسْمِعُ مَنْ نَاجَيْتُ.",
+     "tr": "Fısıldaştığıma duyuruyorum."
+    },
+    {
+     "rol": "nebi",
+     "ar": "يَا عُمَرُ، وَأَنْتَ لِمَ تَرْفَعُ صَوْتَكَ؟",
+     "tr": "Ey Ömer, sen neden sesini yükseltiyorsun?"
+    },
+    {
+     "rol": "sahabi2",
+     "ar": "أُوقِظُ الْوَسْنَانَ وَأَطْرُدُ الشَّيْطَانَ.",
+     "tr": "Uyuklayanı uyandırıyor, şeytanı kovuyorum."
+    },
+    {
+     "rol": "nebi",
+     "ar": "يَا أَبَا بَكْرٍ ارْفَعْ قَلِيلًا، وَيَا عُمَرُ اخْفِضْ قَلِيلًا.",
+     "tr": "Ebu Bekir biraz yükselt, Ömer biraz kıs."
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا وَابْتَغِ بَيْنَ ذٰلِكَ سَبِيلًا.",
+     "tr": "Namazında sesini yükseltme, kısma da; ikisi arasında bir yol tut."
+    }
+   ]
+  },
+  "ayetler": [
+   {
+    "s": 17,
+    "a": 110,
+    "kelimeler": [
+     {
+      "ar": "قُلِ",
+      "tr": "de"
+     },
+     {
+      "ar": "ٱدْعُوا۟",
+      "tr": "çağırın"
+     },
+     {
+      "ar": "ٱللَّهَ",
+      "tr": "Allah'ı"
+     },
+     {
+      "ar": "أَوِ",
+      "tr": "veya"
+     },
+     {
+      "ar": "ٱدْعُوا۟",
+      "tr": "çağırın"
+     },
+     {
+      "ar": "ٱلرَّحْمَٰنَ",
+      "tr": "Rahmân'ı"
+     },
+     {
+      "ar": "أَيًّا",
+      "tr": "hangisi"
+     },
+     {
+      "ar": "مَّا",
+      "tr": "ne"
+     },
+     {
+      "ar": "تَدْعُوا۟",
+      "tr": "çağırırsanız"
+     },
+     {
+      "ar": "فَلَهُ",
+      "tr": "O'nundur"
+     },
+     {
+      "ar": "ٱلْأَسْمَآءُ",
+      "tr": "isimler"
+     },
+     {
+      "ar": "ٱلْحُسْنَىٰ",
+      "tr": "en güzel"
+     },
+     {
+      "ar": "وَلَا",
+      "tr": "ve -me"
+     },
+     {
+      "ar": "تَجْهَرْ",
+      "tr": "sesini yükselt(me)"
+     },
+     {
+      "ar": "بِصَلَاتِكَ",
+      "tr": "namazında"
+     },
+     {
+      "ar": "وَلَا",
+      "tr": "ve -me"
+     },
+     {
+      "ar": "تُخَافِتْ",
+      "tr": "sesini kıs(ma)"
+     },
+     {
+      "ar": "بِهَا",
+      "tr": "onda"
+     },
+     {
+      "ar": "وَٱبْتَغِ",
+      "tr": "ve ara"
+     },
+     {
+      "ar": "بَيْنَ",
+      "tr": "arası"
+     },
+     {
+      "ar": "ذَٰلِكَ",
+      "tr": "bu"
+     },
+     {
+      "ar": "سَبِيلًا",
+      "tr": "yol"
+     }
+    ]
+   },
+   {
+    "s": 17,
+    "a": 111,
+    "kelimeler": [
+     {
+      "ar": "وَقُلِ",
+      "tr": "ve de"
+     },
+     {
+      "ar": "ٱلْحَمْدُ",
+      "tr": "hamd"
+     },
+     {
+      "ar": "لِلَّهِ",
+      "tr": "Allah'a"
+     },
+     {
+      "ar": "ٱلَّذِى",
+      "tr": "ki"
+     },
+     {
+      "ar": "لَمْ",
+      "tr": "-madı"
+     },
+     {
+      "ar": "يَتَّخِذْ",
+      "tr": "edin(medi)"
+     },
+     {
+      "ar": "وَلَدًا",
+      "tr": "çocuk"
+     },
+     {
+      "ar": "وَلَمْ",
+      "tr": "ve -madı"
+     },
+     {
+      "ar": "يَكُن",
+      "tr": "ol(madı)"
+     },
+     {
+      "ar": "لَّهُۥ",
+      "tr": "O'na"
+     },
+     {
+      "ar": "شَرِيكٌ",
+      "tr": "ortak"
+     },
+     {
+      "ar": "فِى",
+      "tr": "-de"
+     },
+     {
+      "ar": "ٱلْمُلْكِ",
+      "tr": "mülk"
+     },
+     {
+      "ar": "وَلَمْ",
+      "tr": "ve -madı"
+     },
+     {
+      "ar": "يَكُن",
+      "tr": "ol(madı)"
+     },
+     {
+      "ar": "لَّهُۥ",
+      "tr": "O'na"
+     },
+     {
+      "ar": "وَلِىٌّ",
+      "tr": "yardımcı"
+     },
+     {
+      "ar": "مِّنَ",
+      "tr": "-den"
+     },
+     {
+      "ar": "ٱلذُّلِّ",
+      "tr": "acizlik"
+     },
+     {
+      "ar": "وَكَبِّرْهُ",
+      "tr": "ve O'nu yücelt"
+     },
+     {
+      "ar": "تَكْبِيرًۢا",
+      "tr": "yüceltme"
+     }
+    ]
+   }
+  ],
+  "ornekler": []
+ },
+ {
+  "ders": 884,
+  "baslik": "Kitap'ı dosdoğru indirdi ki çetin bir azapla uyarsın",
+  "aciklama": [
+   {
+    "tr": "Kehf 2: Allah Kitab'ı {قَيِّمًا} dosdoğru olarak indirdi ki, kendi {لَدُنْ} katından çetin bir azapla uyarsın ve iyi işler yapan müminleri, kendileri için güzel bir ecir olduğuyla müjdelesin. Kehf suresi her cuma okunması tavsiye edilen suredir; Deccal fitnesine karşı korur."
+   },
+   {
+    "ar": "كَبُرَتْ كَلِمَةً تَخْرُجُ مِنْ أَفْوَاهِهِمْ إِنْ يَقُولُونَ إِلَّا كَذِبًا"
+   },
+   {
+    "tr": "5: 'Allah çocuk edindi' diyenlerin ne kendilerinin ne de {آبَاءٌ} atalarının bu konuda bir bilgisi var. Onların {أَفْوَاهٌ} ağızlarından çıkan söz ne büyük! Onlar yalandan başka bir şey söylemiyorlar. Kehf'in bu iki ayeti derste eksik kalmıştı; böylece Kehf suresinin tamamı derste geçmiş oluyor."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "قَيِّمٌ",
+    "tr": "dosdoğru"
+   },
+   {
+    "ar": "أَنْذَرَ",
+    "tr": "uyardı"
+   },
+   {
+    "ar": "بَأْسٌ",
+    "tr": "azap, şiddet"
+   },
+   {
+    "ar": "شَدِيدٌ",
+    "tr": "çetin"
+   },
+   {
+    "ar": "لَدُنْ",
+    "tr": "kat"
+   },
+   {
+    "ar": "بَشَّرَ",
+    "tr": "müjdeledi"
+   },
+   {
+    "ar": "الصَّالِحَاتُ",
+    "tr": "iyi işler"
+   },
+   {
+    "ar": "أَجْرٌ حَسَنٌ",
+    "tr": "güzel ecir"
+   },
+   {
+    "ar": "آبَاءٌ",
+    "tr": "atalar"
+   },
+   {
+    "ar": "كَبُرَ",
+    "tr": "büyük oldu"
+   },
+   {
+    "ar": "كَلِمَةٌ",
+    "tr": "söz"
+   },
+   {
+    "ar": "أَفْوَاهٌ",
+    "tr": "ağızlar"
+   },
+   {
+    "ar": "كَذِبٌ",
+    "tr": "yalan"
+   },
+   {
+    "ar": "كَبُرَتْ كَلِمَةً تَخْرُجُ مِنْ أَفْوَاهِهِمْ",
+    "tr": "ağızlarından çıkan söz ne büyük",
+    "hayal": "Bir çocuk, öfkeyle annesine çok ağır bir söz söylüyor ve odasına kapanıyor. Gece uyuyamıyor; sözü geri almak istiyor ama söz bir kere ağızdan çıkmış. Sabah mutfağa iniyor; annesi kahvaltıyı hazırlamış, gözleri şiş. Çocuk annesinin ellerine kapanıyor. Annesi affediyor; ama çocuk o günden sonra bir sözün ne kadar ağır olabileceğini hiç unutmuyor. Allah hakkında söylenen yalan söz ise sözlerin en büyüğüdür."
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "أَنْزَلَ الْكِتَابَ قَيِّمًا.",
+     "tr": "Kitab'ı dosdoğru indirdi.",
+     "soru": {
+      "ar": "كَيْفَ أَنْزَلَهُ؟",
+      "tr": "Onu nasıl indirdi?"
+     }
+    },
+    "simdi": {
+     "ar": "يُنْذِرُ بَأْسًا شَدِيدًا.",
+     "tr": "Çetin bir azapla uyarıyor.",
+     "soru": {
+      "ar": "بِمَاذَا يُنْذِرُ؟",
+      "tr": "Neyle uyarıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُبَشِّرُ الْمُؤْمِنِينَ.",
+     "tr": "Müminleri müjdeleyecek.",
+     "soru": {
+      "ar": "مَنْ سَيُبَشِّرُ؟",
+      "tr": "Kimi müjdeleyecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَهُمْ أَجْرٌ حَسَنٌ.",
+     "tr": "Onlara güzel ecir var.",
+     "soru": {
+      "ar": "مَاذَا لَهُمْ؟",
+      "tr": "Onlara ne var?"
+     }
+    },
+    "simdi": {
+     "ar": "مَا لَهُمْ بِهِ مِنْ عِلْمٍ.",
+     "tr": "Onların bu konuda bilgisi yok.",
+     "soru": {
+      "ar": "هَلْ لَهُمْ عِلْمٌ؟",
+      "tr": "Bilgileri var mı?"
+     }
+    },
+    "gelecek": {
+     "ar": "كَبُرَتْ كَلِمَةً.",
+     "tr": "Ne büyük bir söz.",
+     "soru": {
+      "ar": "كَيْفَ الْكَلِمَةُ؟",
+      "tr": "Söz nasıl?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "تَخْرُجُ مِنْ أَفْوَاهِهِمْ.",
+     "tr": "Ağızlarından çıkıyor.",
+     "soru": {
+      "ar": "مِنْ أَيْنَ تَخْرُجُ؟",
+      "tr": "Nereden çıkıyor?"
+     }
+    },
+    "simdi": {
+     "ar": "يَقُولُونَ كَذِبًا.",
+     "tr": "Yalan söylüyorlar.",
+     "soru": {
+      "ar": "مَاذَا يَقُولُونَ؟",
+      "tr": "Ne söylüyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ نَقُولَ إِلَّا الْحَقَّ.",
+     "tr": "Haktan başkasını söylemeyeceğiz.",
+     "soru": {
+      "ar": "مَاذَا سَتَقُولُونَ؟",
+      "tr": "Ne söyleyeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قَالَ الطِّفْلُ كَلِمَةً ثَقِيلَةً.",
+     "tr": "Çocuk ağır bir söz söyledi.",
+     "soru": {
+      "ar": "مَاذَا قَالَ؟",
+      "tr": "Ne söyledi?"
+     }
+    },
+    "simdi": {
+     "ar": "نَدِمَ فِي اللَّيْلِ.",
+     "tr": "Gece pişman oldu.",
+     "soru": {
+      "ar": "مَتَى نَدِمَ؟",
+      "tr": "Ne zaman pişman oldu?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَعْفُو أُمُّهُ.",
+     "tr": "Annesi affedecek.",
+     "soru": {
+      "ar": "مَنْ سَتَعْفُو؟",
+      "tr": "Kim affedecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "نَقْرَأُ الْكَهْفَ يَوْمَ الْجُمُعَةِ.",
+     "tr": "Cuma günü Kehf'i okuyoruz.",
+     "soru": {
+      "ar": "مَتَى تَقْرَءُونَ الْكَهْفَ؟",
+      "tr": "Kehf'i ne zaman okuyorsunuz?"
+     }
+    },
+    "simdi": {
+     "ar": "آبَاؤُهُمْ لَا يَعْلَمُونَ.",
+     "tr": "Ataları bilmiyor.",
+     "soru": {
+      "ar": "مَنْ لَا يَعْلَمُ؟",
+      "tr": "Kim bilmiyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَحْفَظُ أَلْسِنَتَنَا.",
+     "tr": "Dillerimizi koruyacağız.",
+     "soru": {
+      "ar": "مَاذَا سَتَحْفَظُونَ؟",
+      "tr": "Neyi koruyacaksınız?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "قَيِّمًا لِيُنْذِرَ بَأْسًا شَدِيدًا مِنْ لَدُنْهُ.",
+    "tr": "Dosdoğru olarak, kendi katından çetin bir azapla uyarsın diye."
+   },
+   {
+    "ar": "وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ.",
+    "tr": "Ve iyi işler yapan müminleri müjdelesin diye."
+   },
+   {
+    "ar": "أَنَّ لَهُمْ أَجْرًا حَسَنًا.",
+    "tr": "Kendileri için güzel bir ecir olduğunu."
+   },
+   {
+    "ar": "مَا لَهُمْ بِهِ مِنْ عِلْمٍ وَلَا لِآبَائِهِمْ.",
+    "tr": "Ne onların ne de atalarının bu konuda bilgisi var."
+   },
+   {
+    "ar": "كَبُرَتْ كَلِمَةً تَخْرُجُ مِنْ أَفْوَاهِهِمْ.",
+    "tr": "Ağızlarından çıkan söz ne büyük!"
+   },
+   {
+    "ar": "إِنْ يَقُولُونَ إِلَّا كَذِبًا.",
+    "tr": "Yalandan başka bir şey söylemiyorlar."
+   },
+   {
+    "ar": "لِيُنْذِرَ بَأْسًا شَدِيدًا.",
+    "tr": "Çetin bir azapla uyarsın diye."
+   },
+   {
+    "ar": "أَجْرًا حَسَنًا.",
+    "tr": "Güzel bir ecir."
+   }
+  ],
+  "sahne": {
+   "giris": "Medine, cuma sabahı. Bir sahabi oğluna Kehf suresinin faziletini anlatıyor.",
+   "satirlar": [
+    {
+     "rol": "ibn",
+     "ar": "يَا أَبِي، لِمَاذَا نَقْرَأُ الْكَهْفَ كُلَّ جُمُعَةٍ؟",
+     "tr": "Babacığım, Kehf'i neden her cuma okuyoruz?"
+    },
+    {
+     "rol": "sahabi",
+     "ar": "قَالَ رَسُولُ اللّٰهِ: مَنْ قَرَأَ سُورَةَ الْكَهْفِ يَوْمَ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ.",
+     "tr": "Resulullah buyurdu: Kim cuma günü Kehf suresini okursa, iki cuma arası onun için nurla aydınlanır."
+    },
+    {
+     "rol": "ibn",
+     "ar": "وَمَاذَا فِي أَوَّلِهَا؟",
+     "tr": "Başında ne var?"
+    },
+    {
+     "rol": "sahabi",
+     "ar": "أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ قَيِّمًا، لِيُنْذِرَ وَيُبَشِّرَ.",
+     "tr": "Kuluna Kitab'ı dosdoğru indirdi; uyarsın ve müjdelesin diye."
+    },
+    {
+     "rol": "ayet",
+     "ar": "قَيِّمًا لِيُنْذِرَ بَأْسًا شَدِيدًا مِنْ لَدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِينَ.",
+     "tr": "Dosdoğru olarak, kendi katından çetin bir azapla uyarsın ve müminleri müjdelesin diye."
+    }
+   ]
+  },
+  "ayetler": [
+   {
+    "s": 18,
+    "a": 2,
+    "kelimeler": [
+     {
+      "ar": "قَيِّمًا",
+      "tr": "dosdoğru"
+     },
+     {
+      "ar": "لِّيُنذِرَ",
+      "tr": "uyarsın diye"
+     },
+     {
+      "ar": "بَأْسًا",
+      "tr": "azap"
+     },
+     {
+      "ar": "شَدِيدًا",
+      "tr": "çetin"
+     },
+     {
+      "ar": "مِّن",
+      "tr": "-den"
+     },
+     {
+      "ar": "لَّدُنْهُ",
+      "tr": "katı"
+     },
+     {
+      "ar": "وَيُبَشِّرَ",
+      "tr": "ve müjdelesin"
+     },
+     {
+      "ar": "ٱلْمُؤْمِنِينَ",
+      "tr": "müminleri"
+     },
+     {
+      "ar": "ٱلَّذِينَ",
+      "tr": "kimseler"
+     },
+     {
+      "ar": "يَعْمَلُونَ",
+      "tr": "yaparlar"
+     },
+     {
+      "ar": "ٱلصَّٰلِحَٰتِ",
+      "tr": "iyi işleri"
+     },
+     {
+      "ar": "أَنَّ",
+      "tr": "ki"
+     },
+     {
+      "ar": "لَهُمْ",
+      "tr": "onlara"
+     },
+     {
+      "ar": "أَجْرًا",
+      "tr": "ecir"
+     },
+     {
+      "ar": "حَسَنًا",
+      "tr": "güzel"
+     }
+    ]
+   },
+   {
+    "s": 18,
+    "a": 5,
+    "kelimeler": [
+     {
+      "ar": "مَّا",
+      "tr": "yok"
+     },
+     {
+      "ar": "لَهُم",
+      "tr": "onlara"
+     },
+     {
+      "ar": "بِهِۦ",
+      "tr": "onunla"
+     },
+     {
+      "ar": "مِنْ",
+      "tr": "-den"
+     },
+     {
+      "ar": "عِلْمٍ",
+      "tr": "bilgi"
+     },
+     {
+      "ar": "وَلَا",
+      "tr": "ve ne de"
+     },
+     {
+      "ar": "لِءَابَآئِهِمْ",
+      "tr": "atalarına"
+     },
+     {
+      "ar": "كَبُرَتْ",
+      "tr": "büyük oldu"
+     },
+     {
+      "ar": "كَلِمَةً",
+      "tr": "söz"
+     },
+     {
+      "ar": "تَخْرُجُ",
+      "tr": "çıkar"
+     },
+     {
+      "ar": "مِنْ",
+      "tr": "-den"
+     },
+     {
+      "ar": "أَفْوَٰهِهِمْ",
+      "tr": "ağızları"
+     },
+     {
+      "ar": "إِن",
+      "tr": "değil"
+     },
+     {
+      "ar": "يَقُولُونَ",
+      "tr": "derler"
+     },
+     {
+      "ar": "إِلَّا",
+      "tr": "ancak"
+     },
+     {
+      "ar": "كَذِبًا",
+      "tr": "yalan"
+     }
+    ]
+   }
+  ],
+  "ornekler": []
+ },
+ {
+  "ders": 885,
   "baslik": "Namaz kılan bir kulu engelleyen",
   "aciklama": [
    {
@@ -473022,421 +475623,7 @@
   "ornekler": []
  },
  {
-  "ders": 880,
-  "pekistirme": true,
-  "baslik": "Tekrar 80: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Hakkında bilgin olmayan şeyin ardına düşme. Yedi gök, yer ve içlerindekiler O'nu tesbih eder. Seni dinlediklerinde neyi dinlediklerini biz biliriz. Kullarıma söyle, en güzel sözü söylesinler. Semud'a dişi deveyi açık bir mucize olarak verdik. Gücün yettiğini sesinle kışkırt. Denizde başınıza bir sıkıntı gelince, O'ndan başka yalvardıklarınız kaybolur. Andolsun, Âdemoğullarını şerefli kıldık. İnsanlar ve cinler toplansa bu Kur'an'ın benzerini getiremezler. Namaz kılan bir kulu engelleyen."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "إِلٰهٌ",
-    "tr": "ilah"
-   },
-   {
-    "ar": "بَعْضٌ",
-    "tr": "bazı"
-   },
-   {
-    "ar": "قُلُوبٌ",
-    "tr": "kalpler"
-   },
-   {
-    "ar": "مُبِينٌ",
-    "tr": "apaçık"
-   },
-   {
-    "ar": "أَرْسَلَ",
-    "tr": "gönderdi"
-   },
-   {
-    "ar": "قَلِيلٌ",
-    "tr": "az"
-   },
-   {
-    "ar": "مَسَّ",
-    "tr": "dokundu"
-   },
-   {
-    "ar": "أُوتِيَ",
-    "tr": "verildi"
-   },
-   {
-    "ar": "مِثْلٌ",
-    "tr": "benzer"
-   },
-   {
-    "ar": "كَذَّبَ",
-    "tr": "yalanladı"
-   },
-   {
-    "ar": "عِلْمٌ",
-    "tr": "bilgi"
-   },
-   {
-    "ar": "غَفُورٌ",
-    "tr": "bağışlayan"
-   },
-   {
-    "ar": "ذَكَرَ",
-    "tr": "andı"
-   },
-   {
-    "ar": "خَافَ",
-    "tr": "korktu"
-   },
-   {
-    "ar": "الْأَوَّلُونَ",
-    "tr": "öncekiler"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "لَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ.",
-     "tr": "Bilgin olmayanın ardına düşme.",
-     "soru": {
-      "ar": "مَاذَا لَا يَقْفُو؟",
-      "tr": "Neyin ardına düşmesin?"
-     }
-    },
-    "simdi": {
-     "ar": "السَّمْعُ وَالْبَصَرُ مَسْئُولٌ.",
-     "tr": "Kulak ve göz sorumlu.",
-     "soru": {
-      "ar": "مَاذَا مَسْئُولٌ؟",
-      "tr": "Ne sorumlu?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُسْأَلُ عَنْ سَمْعِنَا.",
-     "tr": "Kulağımızdan sorulacağız.",
-     "soru": {
-      "ar": "عَمَّ سَتُسْأَلُونَ؟",
-      "tr": "Neden sorulacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "تُسَبِّحُ لَهُ السَّمَاوَاتُ.",
-     "tr": "Gökler O'nu tesbih ediyor.",
-     "soru": {
-      "ar": "مَنْ يُسَبِّحُ؟",
-      "tr": "Kim tesbih ediyor?"
-     }
-    },
-    "simdi": {
-     "ar": "كُلُّ شَيْءٍ يُسَبِّحُ بِحَمْدِهِ.",
-     "tr": "Her şey O'nu hamd ile tesbih ediyor.",
-     "soru": {
-      "ar": "مَاذَا يُسَبِّحُ؟",
-      "tr": "Ne tesbih ediyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَفْقَهُ تَسْبِيحَهُمْ.",
-     "tr": "Onların tesbihini anlayacağız.",
-     "soru": {
-      "ar": "مَاذَا سَتَفْقَهُونَ؟",
-      "tr": "Neyi anlayacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "جَعَلْنَا عَلَى قُلُوبِهِمْ أَكِنَّةً.",
-     "tr": "Kalplerine örtüler koyduk.",
-     "soru": {
-      "ar": "مَاذَا جَعَلْنَا؟",
-      "tr": "Ne koyduk?"
-     }
-    },
-    "simdi": {
-     "ar": "فِي آذَانِهِمْ وَقْرٌ.",
-     "tr": "Kulaklarında ağırlık var.",
-     "soru": {
-      "ar": "مَاذَا فِي آذَانِهِمْ؟",
-      "tr": "Kulaklarında ne var?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ يَفْقَهُوهُ.",
-     "tr": "Onu anlamayacaklar.",
-     "soru": {
-      "ar": "هَلْ سَيَفْقَهُونَهُ؟",
-      "tr": "Onu anlayacaklar mı?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "قُلْ لِعِبَادِي.",
-     "tr": "Kullarıma söyle.",
-     "soru": {
-      "ar": "لِمَنْ يَقُولُ؟",
-      "tr": "Kime söylesin?"
-     }
-    },
-    "simdi": {
-     "ar": "يَقُولُونَ الَّتِي هِيَ أَحْسَنُ.",
-     "tr": "En güzel olanı söylüyorlar.",
-     "soru": {
-      "ar": "مَاذَا يَقُولُونَ؟",
-      "tr": "Ne söylüyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَقُولُ كَلِمَةً طَيِّبَةً.",
-     "tr": "Güzel bir söz söyleyeceğiz.",
-     "soru": {
-      "ar": "مَاذَا سَتَقُولُونَ؟",
-      "tr": "Ne söyleyeceksiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "نَحْنُ مُهْلِكُو الْقُرَى.",
-     "tr": "Biz kasabaları helak edenleriz.",
-     "soru": {
-      "ar": "مَنْ مُهْلِكُ الْقُرَى؟",
-      "tr": "Kasabaları kim helak eder?"
-     }
-    },
-    "simdi": {
-     "ar": "ذٰلِكَ فِي الْكِتَابِ مَسْطُورٌ.",
-     "tr": "Bu Kitap'ta yazılı.",
-     "soru": {
-      "ar": "أَيْنَ هُوَ مَسْطُورٌ؟",
-      "tr": "Nerede yazılı?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَتَهْلِكُ كُلُّ قَرْيَةٍ.",
-     "tr": "Her kasaba helak olacak.",
-     "soru": {
-      "ar": "مَاذَا سَيَهْلِكُ؟",
-      "tr": "Ne helak olacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "هٰذَا الَّذِي كَرَّمْتَ عَلَيَّ.",
-     "tr": "Bu, benden üstün kıldığın.",
-     "soru": {
-      "ar": "مَنْ كَرَّمَ؟",
-      "tr": "Kimi üstün kıldı?"
-     }
-    },
-    "simdi": {
-     "ar": "أَخَّرْتَنِي إِلَى يَوْمِ الْقِيَامَةِ.",
-     "tr": "Beni kıyamet gününe kadar erteledin.",
-     "soru": {
-      "ar": "إِلَى مَتَى؟",
-      "tr": "Ne zamana kadar?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَأَحْتَنِكَنَّ ذُرِّيَّتَهُ.",
-     "tr": "Soyunu kesinlikle yularlayacağım.",
-     "soru": {
-      "ar": "مَاذَا سَيَفْعَلُ؟",
-      "tr": "Ne yapacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "مَسَّكُمُ الضُّرُّ فِي الْبَحْرِ.",
-     "tr": "Denizde size sıkıntı dokundu.",
-     "soru": {
-      "ar": "أَيْنَ مَسَّهُمُ الضُّرُّ؟",
-      "tr": "Onlara sıkıntı nerede dokundu?"
-     }
-    },
-    "simdi": {
-     "ar": "ضَلَّ مَنْ تَدْعُونَ.",
-     "tr": "Yalvardıklarınız kayboldu.",
-     "soru": {
-      "ar": "مَنْ ضَلَّ؟",
-      "tr": "Kim kayboldu?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُنَجِّيكُمْ إِلَى الْبَرِّ.",
-     "tr": "Sizi karaya kurtaracak.",
-     "soru": {
-      "ar": "إِلَى أَيْنَ سَيُنَجِّيهِمْ؟",
-      "tr": "Onları nereye kurtaracak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "كَرَّمْنَا بَنِي آدَمَ.",
-     "tr": "Âdemoğullarını şerefli kıldık.",
-     "soru": {
-      "ar": "مَنْ كَرَّمْنَا؟",
-      "tr": "Kimi şerefli kıldık?"
-     }
-    },
-    "simdi": {
-     "ar": "حَمَلْنَاهُمْ فِي الْبَرِّ وَالْبَحْرِ.",
-     "tr": "Onları karada ve denizde taşıdık.",
-     "soru": {
-      "ar": "أَيْنَ حَمَلْنَاهُمْ؟",
-      "tr": "Onları nerede taşıdık?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُكْرِمُ كُلَّ إِنْسَانٍ.",
-     "tr": "Her insana saygı göstereceğiz.",
-     "soru": {
-      "ar": "مَنْ سَتُكْرِمُونَ؟",
-      "tr": "Kime saygı göstereceksiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ.",
-     "tr": "İnsanlar ve cinler bir araya geldi.",
-     "soru": {
-      "ar": "مَنِ اجْتَمَعَ؟",
-      "tr": "Kim bir araya geldi?"
-     }
-    },
-    "simdi": {
-     "ar": "لَا يَأْتُونَ بِمِثْلِهِ.",
-     "tr": "Onun benzerini getiremiyorlar.",
-     "soru": {
-      "ar": "هَلْ يَأْتُونَ بِمِثْلِهِ؟",
-      "tr": "Onun benzerini getirebiliyorlar mı?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ يَقْدِرُوا عَلَى سُورَةٍ.",
-     "tr": "Bir sureye güç yetiremeyecekler.",
-     "soru": {
-      "ar": "عَلَى مَاذَا لَنْ يَقْدِرُوا؟",
-      "tr": "Neye güç yetiremeyecekler?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "نَهَاهُ عَنِ الصَّلَاةِ.",
-     "tr": "Onu namazdan engelledi.",
-     "soru": {
-      "ar": "عَمَّ نَهَاهُ؟",
-      "tr": "Onu neden engelledi?"
-     }
-    },
-    "simdi": {
-     "ar": "يَنْهَى عَبْدًا إِذَا صَلَّى.",
-     "tr": "Namaz kılan bir kulu engelliyor.",
-     "soru": {
-      "ar": "مَنْ يَنْهَى؟",
-      "tr": "Kimi engelliyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ تَنْهَانَا عَنِ الصَّلَاةِ.",
-     "tr": "Bizi namazdan engelleyemeyeceksin.",
-     "soru": {
-      "ar": "هَلْ سَأَنْهَاكُمْ؟",
-      "tr": "Sizi engelleyecek miyim?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ.",
-    "tr": "Hakkında bilgin olmayan şeyin ardına düşme."
-   },
-   {
-    "ar": "تُسَبِّحُ لَهُ السَّمَاوَاتُ السَّبْعُ وَالْأَرْضُ وَمَنْ فِيهِنَّ.",
-    "tr": "Yedi gök, yer ve onlarda bulunanlar O'nu tesbih eder."
-   },
-   {
-    "ar": "وَجَعَلْنَا عَلَى قُلُوبِهِمْ أَكِنَّةً أَنْ يَفْقَهُوهُ.",
-    "tr": "Onu anlamasınlar diye kalplerine örtüler koyduk."
-   },
-   {
-    "ar": "وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ.",
-    "tr": "Kullarıma söyle, en güzel olanı söylesinler."
-   },
-   {
-    "ar": "وَإِنْ مِنْ قَرْيَةٍ إِلَّا نَحْنُ مُهْلِكُوهَا قَبْلَ يَوْمِ الْقِيَامَةِ.",
-    "tr": "Hiçbir kasaba yoktur ki kıyametten önce onu helak etmeyelim."
-   },
-   {
-    "ar": "قَالَ أَرَأَيْتَكَ هٰذَا الَّذِي كَرَّمْتَ عَلَيَّ.",
-    "tr": "Dedi: Şu benden üstün kıldığın kişiyi gördün mü?"
-   },
-   {
-    "ar": "وَإِذَا مَسَّكُمُ الضُّرُّ فِي الْبَحْرِ.",
-    "tr": "Denizde başınıza bir sıkıntı gelince."
-   },
-   {
-    "ar": "وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ.",
-    "tr": "Andolsun, Âdemoğullarını şerefli kıldık."
-   },
-   {
-    "ar": "قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ.",
-    "tr": "De ki: Andolsun, insanlar ve cinler bir araya gelseler."
-   },
-   {
-    "ar": "خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ.",
-    "tr": "İnsanı alakadan yarattı."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Medine, İfk olayı sırasında. Söylenti şehirde dolaşıyor; iki sahabi konuşuyor.",
-   "satirlar": [
-    {
-     "rol": "sahabi",
-     "ar": "أَسَمِعْتَ مَا يَقُولُ النَّاسُ؟",
-     "tr": "İnsanların ne dediğini duydun mu?"
-    },
-    {
-     "rol": "sahabi2",
-     "ar": "سَمِعْتُ، وَلٰكِنْ هَلْ رَأَيْتَ شَيْئًا؟",
-     "tr": "Duydum; ama sen bir şey gördün mü?"
-    },
-    {
-     "rol": "sahabi",
-     "ar": "لَا وَاللّٰهِ.",
-     "tr": "Hayır, vallahi."
-    },
-    {
-     "rol": "sahabi2",
-     "ar": "فَلَا تَقُلْ مَا لَيْسَ لَكَ بِهِ عِلْمٌ. سُبْحَانَكَ، هٰذَا بُهْتَانٌ عَظِيمٌ.",
-     "tr": "Öyleyse bilmediğin şeyi söyleme. Sübhanallah, bu büyük bir iftiradır."
-    },
-    {
-     "rol": "ayet",
-     "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولٰئِكَ كَانَ عَنْهُ مَسْئُولًا.",
-     "tr": "Hakkında bilgin olmayan şeyin ardına düşme; kulak, göz ve gönül, hepsi ondan sorumludur."
-    }
-   ]
-  },
-  "ayetler": [],
-  "ornekler": []
- },
- {
-  "ders": 881,
+  "ders": 886,
   "baslik": "Secde et ve yaklaş",
   "aciklama": [
    {
@@ -473909,7 +476096,7 @@
   "ornekler": []
  },
  {
-  "ders": 882,
+  "ders": 887,
   "baslik": "Allah bana senin adını andı",
   "aciklama": [
    {
@@ -474346,7 +476533,7 @@
   "ornekler": []
  },
  {
-  "ders": 883,
+  "ders": 888,
   "baslik": "Yaratılmışların en hayırlısı",
   "aciklama": [
    {
@@ -474898,7 +477085,7 @@
   "ornekler": []
  },
  {
-  "ders": 884,
+  "ders": 889,
   "baslik": "İnsanı zorluk içinde yarattık",
   "aciklama": [
    {
@@ -475348,7 +477535,7 @@
   "ornekler": []
  },
  {
-  "ders": 885,
+  "ders": 890,
   "baslik": "Sarp yokuş: bir köleyi özgür kılmak",
   "aciklama": [
    {
@@ -475803,7 +477990,420 @@
   "ornekler": []
  },
  {
-  "ders": 886,
+  "ders": 891,
+  "pekistirme": true,
+  "baslik": "Tekrar 81: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Musa'ya dokuz apaçık mucize verdik. Kur'an okununca yüzüstü secdeye kapanırlar. Allah diye çağırın ya da Rahmân diye. Kitap'ı dosdoğru indirdi ki çetin bir azapla uyarsın. Namaz kılan bir kulu engelleyen. Secde et ve yaklaş. Allah bana senin adını andı. Yaratılmışların en hayırlısı. İnsanı zorluk içinde yarattık. Sarp yokuş."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "سَأَلَ",
+    "tr": "sordu"
+   },
+   {
+    "ar": "آمَنَ",
+    "tr": "iman etti"
+   },
+   {
+    "ar": "أَيًّا",
+    "tr": "hangisi"
+   },
+   {
+    "ar": "آبَاءٌ",
+    "tr": "atalar"
+   },
+   {
+    "ar": "كَذَّبَ",
+    "tr": "yalanladı"
+   },
+   {
+    "ar": "هُدًى",
+    "tr": "doğru yol"
+   },
+   {
+    "ar": "كِتَابٌ",
+    "tr": "kitap"
+   },
+   {
+    "ar": "دِينٌ",
+    "tr": "din"
+   },
+   {
+    "ar": "أَهْلَكَ",
+    "tr": "harcadı, yok etti"
+   },
+   {
+    "ar": "اِشْتَرَى",
+    "tr": "satın aldı"
+   },
+   {
+    "ar": "عَلِمَ",
+    "tr": "bildi"
+   },
+   {
+    "ar": "أَنْزَلَ",
+    "tr": "indirdi"
+   },
+   {
+    "ar": "أَهْلٌ",
+    "tr": "ehil, halk, aile"
+   },
+   {
+    "ar": "خَافَتَ",
+    "tr": "sesini kıstı"
+   },
+   {
+    "ar": "أَمَرَ",
+    "tr": "emretti"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "لَا رَيْبَ فِيهِ.",
+     "tr": "Onda şüphe yok.",
+     "soru": {
+      "ar": "هَلْ فِيهِ رَيْبٌ؟",
+      "tr": "Onda şüphe var mı?"
+     }
+    },
+    "simdi": {
+     "ar": "أَبَى الظَّالِمُونَ إِلَّا كُفُورًا.",
+     "tr": "Zalimler inkârdan başkasını kabul etmedi.",
+     "soru": {
+      "ar": "مَاذَا أَبَوْا؟",
+      "tr": "Neyi kabul etmediler?"
+     }
+    },
+    "gelecek": {
+     "ar": "آتَيْنَا مُوسَى تِسْعَ آيَاتٍ.",
+     "tr": "Musa'ya dokuz mucize verdik.",
+     "soru": {
+      "ar": "كَمْ آيَةً آتَيْنَاهُ؟",
+      "tr": "Ona kaç mucize verdik?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "آمِنُوا بِهِ أَوْ لَا تُؤْمِنُوا.",
+     "tr": "Ona ister inanın ister inanmayın.",
+     "soru": {
+      "ar": "مَاذَا يَقُولُ؟",
+      "tr": "Ne diyor?"
+     }
+    },
+    "simdi": {
+     "ar": "أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ.",
+     "tr": "Ondan önce ilim verildiler.",
+     "soru": {
+      "ar": "مَتَى أُوتُوا الْعِلْمَ؟",
+      "tr": "Onlara ilim ne zaman verildi?"
+     }
+    },
+    "gelecek": {
+     "ar": "يُتْلَى عَلَيْهِمُ الْقُرْآنُ.",
+     "tr": "Onlara Kur'an okunuyor.",
+     "soru": {
+      "ar": "مَاذَا يُتْلَى؟",
+      "tr": "Ne okunuyor?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَا تَجْهَرْ بِصَلَاتِكَ.",
+     "tr": "Namazında sesini yükseltme.",
+     "soru": {
+      "ar": "مَاذَا لَا يَفْعَلُ؟",
+      "tr": "Ne yapmasın?"
+     }
+    },
+    "simdi": {
+     "ar": "لَا تُخَافِتْ بِهَا.",
+     "tr": "Onda sesini kısma.",
+     "soru": {
+      "ar": "مَاذَا لَا يَفْعَلُ؟",
+      "tr": "Ne yapmasın?"
+     }
+    },
+    "gelecek": {
+     "ar": "ابْتَغِ بَيْنَ ذٰلِكَ سَبِيلًا.",
+     "tr": "İkisi arasında bir yol tut.",
+     "soru": {
+      "ar": "أَيْنَ السَّبِيلُ؟",
+      "tr": "Yol nerede?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَهُمْ أَجْرٌ حَسَنٌ.",
+     "tr": "Onlara güzel ecir var.",
+     "soru": {
+      "ar": "مَاذَا لَهُمْ؟",
+      "tr": "Onlara ne var?"
+     }
+    },
+    "simdi": {
+     "ar": "مَا لَهُمْ بِهِ مِنْ عِلْمٍ.",
+     "tr": "Onların bu konuda bilgisi yok.",
+     "soru": {
+      "ar": "هَلْ لَهُمْ عِلْمٌ؟",
+      "tr": "Bilgileri var mı?"
+     }
+    },
+    "gelecek": {
+     "ar": "كَبُرَتْ كَلِمَةً.",
+     "tr": "Ne büyük bir söz.",
+     "soru": {
+      "ar": "كَيْفَ الْكَلِمَةُ؟",
+      "tr": "Söz nasıl?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "طَغَى فِرْعَوْنُ.",
+     "tr": "Firavun azdı.",
+     "soru": {
+      "ar": "مَنْ طَغَى؟",
+      "tr": "Kim azdı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَطْغَى الْإِنْسَانُ إِذَا اسْتَغْنَى.",
+     "tr": "İnsan kendini yeterli görünce azar.",
+     "soru": {
+      "ar": "مَتَى يَطْغَى؟",
+      "tr": "Ne zaman azar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ نَطْغَى إِنْ شَاءَ اللّٰهُ.",
+     "tr": "İnşallah azmayacağız.",
+     "soru": {
+      "ar": "هَلْ سَتَطْغَوْنَ؟",
+      "tr": "Azacak mısınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "سَجَدْنَا لِلّٰهِ.",
+     "tr": "Allah'a secde ettik.",
+     "soru": {
+      "ar": "لِمَنْ سَجَدْتُمْ؟",
+      "tr": "Kime secde ettiniz?"
+     }
+    },
+    "simdi": {
+     "ar": "أَسْجُدُ وَأَقْتَرِبُ.",
+     "tr": "Secde ediyorum ve yaklaşıyorum.",
+     "soru": {
+      "ar": "مَاذَا تَفْعَلُ؟",
+      "tr": "Ne yapıyorsun?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَسْجُدُ عِنْدَ هٰذِهِ الْآيَةِ.",
+     "tr": "Bu ayette secde edeceğiz.",
+     "soru": {
+      "ar": "مَتَى سَتَسْجُدُونَ؟",
+      "tr": "Ne zaman secde edeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "سَمَّاكَ اللّٰهُ لِي.",
+     "tr": "Allah bana senin adını andı.",
+     "soru": {
+      "ar": "مَنْ سَمَّانِي؟",
+      "tr": "Benim adımı kim andı?"
+     }
+    },
+    "simdi": {
+     "ar": "نُسَمِّي ابْنَنَا عَبْدَ اللّٰهِ.",
+     "tr": "Oğlumuza Abdullah adını veriyoruz.",
+     "soru": {
+      "ar": "مَاذَا تُسَمُّونَهُ؟",
+      "tr": "Ona ne ad veriyorsunuz?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَأُسَمِّيهَا مَرْيَمَ.",
+     "tr": "Ona Meryem adını vereceğim.",
+     "soru": {
+      "ar": "مَاذَا سَتُسَمِّيهَا؟",
+      "tr": "Ona ne ad vereceksin?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَقَامُوا الصَّلَاةَ.",
+     "tr": "Namazı dosdoğru kıldılar.",
+     "soru": {
+      "ar": "مَاذَا أَقَامُوا؟",
+      "tr": "Neyi kıldılar?"
+     }
+    },
+    "simdi": {
+     "ar": "يُقِيمُونَ الصَّلَاةَ وَيُؤْتُونَ الزَّكَاةَ.",
+     "tr": "Namazı kılıyor, zekâtı veriyorlar.",
+     "soru": {
+      "ar": "مَاذَا يُؤْتُونَ؟",
+      "tr": "Ne veriyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُقِيمُ الصَّلَاةَ فِي وَقْتِهَا.",
+     "tr": "Namazı vaktinde kılacağız.",
+     "soru": {
+      "ar": "مَتَى سَتُقِيمُونَهَا؟",
+      "tr": "Onu ne zaman kılacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "حَسِبَ أَنَّهُ أَقْوَى النَّاسِ.",
+     "tr": "İnsanların en güçlüsü olduğunu sandı.",
+     "soru": {
+      "ar": "مَاذَا حَسِبَ؟",
+      "tr": "Ne sandı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَحْسَبُ أَنْ لَنْ يَقْدِرَ عَلَيْهِ أَحَدٌ.",
+     "tr": "Kimsenin ona güç yetiremeyeceğini sanıyor.",
+     "soru": {
+      "ar": "مَاذَا يَحْسَبُ؟",
+      "tr": "Ne sanıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَعْلَمُ مَنْ أَقْوَى.",
+     "tr": "Kimin daha güçlü olduğunu bilecek.",
+     "soru": {
+      "ar": "مَاذَا سَيَعْلَمُ؟",
+      "tr": "Ne bilecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "اشْتَرَى بِلَالًا.",
+     "tr": "Bilal'i satın aldı.",
+     "soru": {
+      "ar": "مَنِ اشْتَرَى؟",
+      "tr": "Kimi satın aldı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَشْتَرِي الضُّعَفَاءَ.",
+     "tr": "Zayıfları satın alıyor.",
+     "soru": {
+      "ar": "مَنْ يَشْتَرِي؟",
+      "tr": "Kimi satın alıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَأَشْتَرِيهِ وَأُعْتِقُهُ.",
+     "tr": "Onu satın alıp azat edeceğim.",
+     "soru": {
+      "ar": "مَاذَا سَتَفْعَلُ؟",
+      "tr": "Ne yapacaksın?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "قَادِرٌ عَلَى أَنْ يَخْلُقَ مِثْلَهُمْ.",
+    "tr": "Onların benzerini yaratmaya gücü yeter."
+   },
+   {
+    "ar": "مَا أَنْزَلَ هٰؤُلَاءِ إِلَّا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ بَصَائِرَ.",
+    "tr": "Bunları göklerin ve yerin Rabbinden başkası gözler açan deliller olarak indirmedi."
+   },
+   {
+    "ar": "أَيًّا مَا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَى.",
+    "tr": "Hangisiyle çağırırsanız, en güzel isimler O'nundur."
+   },
+   {
+    "ar": "وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ.",
+    "tr": "Ve iyi işler yapan müminleri müjdelesin diye."
+   },
+   {
+    "ar": "اقْرَأْ وَرَبُّكَ الْأَكْرَمُ.",
+    "tr": "Oku, Rabbin en cömert olandır."
+   },
+   {
+    "ar": "أَوْ أَمَرَ بِالتَّقْوَى؟",
+    "tr": "Ya da takvayı emrediyorsa?"
+   },
+   {
+    "ar": "حَتَّى تَأْتِيَهُمُ الْبَيِّنَةُ.",
+    "tr": "Onlara apaçık delil gelene kadar."
+   },
+   {
+    "ar": "مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ.",
+    "tr": "Dini O'na halis kılarak, hakka yönelerek."
+   },
+   {
+    "ar": "وَأَنْتَ حِلٌّ بِهٰذَا الْبَلَدِ.",
+    "tr": "Sen bu şehirde yerleşiksin."
+   },
+   {
+    "ar": "وَهَدَيْنَاهُ النَّجْدَيْنِ.",
+    "tr": "Ve ona iki yolu gösterdik."
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Mısır, Firavun'un sarayı. Musa asasını yere atmış; asa yılan olmuş, saray halkı geri çekiliyor.",
+   "satirlar": [
+    {
+     "rol": "melik",
+     "ar": "يَا مُوسَى، هٰذَا سِحْرٌ! إِنِّي لَأَظُنُّكَ مَسْحُورًا!",
+     "tr": "Ey Musa, bu büyü! Ben seni büyülenmiş sanıyorum!"
+    },
+    {
+     "rol": "musa",
+     "ar": "هٰذِهِ آيَةٌ مِنْ رَبِّي، وَعِنْدِي تِسْعُ آيَاتٍ بَيِّنَاتٍ.",
+     "tr": "Bu Rabbimden bir mucize; bende dokuz apaçık mucize var."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Anlatıcı: Musa elini koynuna sokup çıkarıyor; el bembeyaz parlıyor."
+    },
+    {
+     "rol": "melik",
+     "ar": "سِحْرٌ مُبِينٌ!",
+     "tr": "Apaçık bir büyü!"
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَلَقَدْ آتَيْنَا مُوسَى تِسْعَ آيَاتٍ بَيِّنَاتٍ.",
+     "tr": "Andolsun, Musa'ya dokuz apaçık mucize verdik."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": []
+ },
+ {
+  "ders": 892,
   "baslik": "Bir iyiliğe on: zerre kadar hayır",
   "aciklama": [
    {
@@ -476219,7 +478819,7 @@
   "ornekler": []
  },
  {
-  "ders": 887,
+  "ders": 893,
   "baslik": "Rüya ve sayılar: Yusuf zindanda",
   "aciklama": [
    {
@@ -476577,7 +479177,7 @@
   "ornekler": []
  },
  {
-  "ders": 888,
+  "ders": 894,
   "baslik": "Kıssaların en güzeli",
   "aciklama": [
    {
@@ -476926,7 +479526,7 @@
   "ornekler": []
  },
  {
-  "ders": 889,
+  "ders": 895,
   "baslik": "Yakub'un hüznü: Allah'ın rahmetinden ümit kesmeyin",
   "aciklama": [
    {
@@ -477336,7 +479936,7 @@
   "ornekler": []
  },
  {
-  "ders": 890,
+  "ders": 896,
   "baslik": "Benden sonra neye kulluk edeceksiniz?",
   "aciklama": [
    {
@@ -477753,428 +480353,7 @@
   "ornekler": []
  },
  {
-  "ders": 891,
-  "pekistirme": true,
-  "baslik": "Tekrar 81: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Secde et ve yaklaş. Allah bana senin adını andı. Yaratılmışların en hayırlısı. İnsanı zorluk içinde yarattık. Sarp yokuş. Bir iyiliğe on. Rüya ve sayılar. Kıssaların en güzeli. Yakub'un hüznü. Benden sonra neye kulluk edeceksiniz?."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "هُدًى",
-    "tr": "doğru yol"
-   },
-   {
-    "ar": "كِتَابٌ",
-    "tr": "kitap"
-   },
-   {
-    "ar": "دِينٌ",
-    "tr": "din"
-   },
-   {
-    "ar": "أَهْلَكَ",
-    "tr": "harcadı, yok etti"
-   },
-   {
-    "ar": "اِشْتَرَى",
-    "tr": "satın aldı"
-   },
-   {
-    "ar": "مِثْلٌ",
-    "tr": "benzer, dengi, kat"
-   },
-   {
-    "ar": "سَبْعٌ",
-    "tr": "yedi"
-   },
-   {
-    "ar": "اِفْتَرَى",
-    "tr": "uydurdu"
-   },
-   {
-    "ar": "تَوَلَّى",
-    "tr": "yüz çevirdi"
-   },
-   {
-    "ar": "إِلٰهٌ",
-    "tr": "ilah"
-   },
-   {
-    "ar": "أَهْلٌ",
-    "tr": "ehil, halk, aile"
-   },
-   {
-    "ar": "أَمَرَ",
-    "tr": "emretti"
-   },
-   {
-    "ar": "أُمِرَ",
-    "tr": "emredildi"
-   },
-   {
-    "ar": "أَطَاعَ",
-    "tr": "itaat etti, uydu"
-   },
-   {
-    "ar": "بَيِّنَةٌ",
-    "tr": "apaçık delil"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "سَجَدْنَا لِلّٰهِ.",
-     "tr": "Allah'a secde ettik.",
-     "soru": {
-      "ar": "لِمَنْ سَجَدْتُمْ؟",
-      "tr": "Kime secde ettiniz?"
-     }
-    },
-    "simdi": {
-     "ar": "أَسْجُدُ وَأَقْتَرِبُ.",
-     "tr": "Secde ediyorum ve yaklaşıyorum.",
-     "soru": {
-      "ar": "مَاذَا تَفْعَلُ؟",
-      "tr": "Ne yapıyorsun?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَسْجُدُ عِنْدَ هٰذِهِ الْآيَةِ.",
-     "tr": "Bu ayette secde edeceğiz.",
-     "soru": {
-      "ar": "مَتَى سَتَسْجُدُونَ؟",
-      "tr": "Ne zaman secde edeceksiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "سَمَّاكَ اللّٰهُ لِي.",
-     "tr": "Allah bana senin adını andı.",
-     "soru": {
-      "ar": "مَنْ سَمَّانِي؟",
-      "tr": "Benim adımı kim andı?"
-     }
-    },
-    "simdi": {
-     "ar": "نُسَمِّي ابْنَنَا عَبْدَ اللّٰهِ.",
-     "tr": "Oğlumuza Abdullah adını veriyoruz.",
-     "soru": {
-      "ar": "مَاذَا تُسَمُّونَهُ؟",
-      "tr": "Ona ne ad veriyorsunuz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَأُسَمِّيهَا مَرْيَمَ.",
-     "tr": "Ona Meryem adını vereceğim.",
-     "soru": {
-      "ar": "مَاذَا سَتُسَمِّيهَا؟",
-      "tr": "Ona ne ad vereceksin?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَقَامُوا الصَّلَاةَ.",
-     "tr": "Namazı dosdoğru kıldılar.",
-     "soru": {
-      "ar": "مَاذَا أَقَامُوا؟",
-      "tr": "Neyi kıldılar?"
-     }
-    },
-    "simdi": {
-     "ar": "يُقِيمُونَ الصَّلَاةَ وَيُؤْتُونَ الزَّكَاةَ.",
-     "tr": "Namazı kılıyor, zekâtı veriyorlar.",
-     "soru": {
-      "ar": "مَاذَا يُؤْتُونَ؟",
-      "tr": "Ne veriyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُقِيمُ الصَّلَاةَ فِي وَقْتِهَا.",
-     "tr": "Namazı vaktinde kılacağız.",
-     "soru": {
-      "ar": "مَتَى سَتُقِيمُونَهَا؟",
-      "tr": "Onu ne zaman kılacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "حَسِبَ أَنَّهُ أَقْوَى النَّاسِ.",
-     "tr": "İnsanların en güçlüsü olduğunu sandı.",
-     "soru": {
-      "ar": "مَاذَا حَسِبَ؟",
-      "tr": "Ne sandı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَحْسَبُ أَنْ لَنْ يَقْدِرَ عَلَيْهِ أَحَدٌ.",
-     "tr": "Kimsenin ona güç yetiremeyeceğini sanıyor.",
-     "soru": {
-      "ar": "مَاذَا يَحْسَبُ؟",
-      "tr": "Ne sanıyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَعْلَمُ مَنْ أَقْوَى.",
-     "tr": "Kimin daha güçlü olduğunu bilecek.",
-     "soru": {
-      "ar": "مَاذَا سَيَعْلَمُ؟",
-      "tr": "Ne bilecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اشْتَرَى بِلَالًا.",
-     "tr": "Bilal'i satın aldı.",
-     "soru": {
-      "ar": "مَنِ اشْتَرَى؟",
-      "tr": "Kimi satın aldı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَشْتَرِي الضُّعَفَاءَ.",
-     "tr": "Zayıfları satın alıyor.",
-     "soru": {
-      "ar": "مَنْ يَشْتَرِي؟",
-      "tr": "Kimi satın alıyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَأَشْتَرِيهِ وَأُعْتِقُهُ.",
-     "tr": "Onu satın alıp azat edeceğim.",
-     "soru": {
-      "ar": "مَاذَا سَتَفْعَلُ؟",
-      "tr": "Ne yapacaksın?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا.",
-     "tr": "Bir iyiliğe niyet etti ama yapmadı.",
-     "soru": {
-      "ar": "بِمَاذَا هَمَّ؟",
-      "tr": "Neye niyet etti?"
-     }
-    },
-    "simdi": {
-     "ar": "يَهُمُّ بِالْخَيْرِ.",
-     "tr": "Hayra niyet ediyor.",
-     "soru": {
-      "ar": "بِمَاذَا يَهُمُّ؟",
-      "tr": "Neye niyet ediyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَأَهُمُّ بِالْخَيْرِ وَأَعْمَلُهُ.",
-     "tr": "Hayra niyet edip onu yapacağım.",
-     "soru": {
-      "ar": "مَاذَا سَتَفْعَلُ؟",
-      "tr": "Ne yapacaksın?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "زَرَعُوا سَبْعَ سِنِينَ.",
-     "tr": "Yedi yıl ektiler.",
-     "soru": {
-      "ar": "كَمْ سَنَةً زَرَعُوا؟",
-      "tr": "Kaç yıl ektiler?"
-     }
-    },
-    "simdi": {
-     "ar": "يَزْرَعُونَ سَبْعَ سِنِينَ.",
-     "tr": "Yedi yıl ekiyorlar.",
-     "soru": {
-      "ar": "كَمْ سَنَةً يَزْرَعُونَ؟",
-      "tr": "Kaç yıl ekiyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَزْرَعُونَ سَبْعَ سِنِينَ.",
-     "tr": "Yedi yıl ekecekler.",
-     "soru": {
-      "ar": "كَمْ سَنَةً سَيَزْرَعُونَ؟",
-      "tr": "Kaç yıl ekecekler?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "كُنَّا غَافِلِينَ عَنْ هٰذَا.",
-     "tr": "Bundan habersizdik.",
-     "soru": {
-      "ar": "عَمَّ كُنْتُمْ غَافِلِينَ؟",
-      "tr": "Neden habersizdiniz?"
-     }
-    },
-    "simdi": {
-     "ar": "نَحْنُ غَافِلُونَ عَنْ أَنْفُسِنَا.",
-     "tr": "Kendimizden habersiziz.",
-     "soru": {
-      "ar": "عَمَّ أَنْتُمْ غَافِلُونَ؟",
-      "tr": "Neden habersizsiniz?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ نَكُونَ مِنَ الْغَافِلِينَ.",
-     "tr": "Habersizlerden olmayacağız.",
-     "soru": {
-      "ar": "هَلْ سَتَكُونُونَ غَافِلِينَ؟",
-      "tr": "Habersiz olacak mısınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "مَا يَئِسْنَا مِنْ رَحْمَةِ اللّٰهِ.",
-     "tr": "Allah'ın rahmetinden ümit kesmedik.",
-     "soru": {
-      "ar": "هَلْ يَئِسْتُمْ؟",
-      "tr": "Ümit kestiniz mi?"
-     }
-    },
-    "simdi": {
-     "ar": "لَا نَيْأَسُ مِنْ رَوْحِ اللّٰهِ.",
-     "tr": "Allah'ın rahmetinden ümit kesmeyiz.",
-     "soru": {
-      "ar": "هَلْ تَيْأَسُونَ؟",
-      "tr": "Ümit keser misiniz?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ نَيْأَسَ أَبَدًا.",
-     "tr": "Asla ümit kesmeyeceğiz.",
-     "soru": {
-      "ar": "هَلْ سَتَيْأَسُونَ؟",
-      "tr": "Ümit kesecek misiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اصْطَفَاهُ اللّٰهُ.",
-     "tr": "Allah onu seçti.",
-     "soru": {
-      "ar": "مَنِ اصْطَفَاهُ؟",
-      "tr": "Onu kim seçti?"
-     }
-    },
-    "simdi": {
-     "ar": "يَصْطَفِي اللّٰهُ مِنَ النَّاسِ رُسُلًا.",
-     "tr": "Allah insanlardan elçiler seçer.",
-     "soru": {
-      "ar": "مَنْ يَصْطَفِي؟",
-      "tr": "Kimi seçer?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَصْطَفِي مِنْكُمْ مَنْ يَشَاءُ.",
-     "tr": "Sizden dilediğini seçecek.",
-     "soru": {
-      "ar": "مَنْ سَيَصْطَفِي؟",
-      "tr": "Kimi seçecek?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "أَوْ أَمَرَ بِالتَّقْوَى؟",
-    "tr": "Ya da takvayı emrediyorsa?"
-   },
-   {
-    "ar": "حَتَّى تَأْتِيَهُمُ الْبَيِّنَةُ.",
-    "tr": "Onlara apaçık delil gelene kadar."
-   },
-   {
-    "ar": "مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ.",
-    "tr": "Dini O'na halis kılarak, hakka yönelerek."
-   },
-   {
-    "ar": "وَأَنْتَ حِلٌّ بِهٰذَا الْبَلَدِ.",
-    "tr": "Sen bu şehirde yerleşiksin."
-   },
-   {
-    "ar": "وَهَدَيْنَاهُ النَّجْدَيْنِ.",
-    "tr": "Ve ona iki yolu gösterdik."
-   },
-   {
-    "ar": "وَمَنْ جَاءَ بِالسَّيِّئَةِ فَلَا يُجْزَى إِلَّا مِثْلَهَا.",
-    "tr": "Kim kötülük getirirse ancak dengiyle cezalandırılır."
-   },
-   {
-    "ar": "إِنَّا نَرَاكَ مِنَ الْمُحْسِنِينَ.",
-    "tr": "Biz seni iyilik edenlerden görüyoruz."
-   },
-   {
-    "ar": "بِمَا أَوْحَيْنَا إِلَيْكَ هٰذَا الْقُرْآنَ.",
-    "tr": "Sana bu Kur'an'ı vahyetmemiz sayesinde."
-   },
-   {
-    "ar": "وَابْيَضَّتْ عَيْنَاهُ مِنَ الْحُزْنِ فَهُوَ كَظِيمٌ.",
-    "tr": "Gözleri hüzünden ağardı; acısını içine gömüyordu."
-   },
-   {
-    "ar": "إِذْ قَالَ لَهُ رَبُّهُ أَسْلِمْ قَالَ أَسْلَمْتُ لِرَبِّ الْعَالَمِينَ.",
-    "tr": "Rabbi ona: teslim ol, dediğinde: âlemlerin Rabbine teslim oldum, dedi."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Kâbe'nin yanı. Peygamberimiz namaz kılıyor. Ebu Cehil gelip onu tehdit ediyor; Peygamberimiz onu sertçe azarlıyor.",
-   "satirlar": [
-    {
-     "rol": "ebucehil",
-     "ar": "أَتُهَدِّدُنِي؟ إِنَّكَ لَتَعْلَمُ مَا بِهَا نَادٍ أَكْثَرُ مِنِّي!",
-     "tr": "Beni tehdit mi ediyorsun? Biliyorsun ki burada benden kalabalık meclisi olan yok!"
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Ebu Cehil, kabilesinin ve meclisinin kalabalığıyla övünüyor. Cevap Alak suresinin son ayetleriyle geliyor."
-    },
-    {
-     "rol": "ayet",
-     "ar": "فَلْيَدْعُ نَادِيَهُ، سَنَدْعُ الزَّبَانِيَةَ.",
-     "tr": "Meclisini çağırsın; biz de azap meleklerini çağıracağız."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "İbn Abbas şöyle derdi: o meclisini çağırsaydı, azap melekleri onu oracıkta yakalardı."
-    },
-    {
-     "rol": "ayet",
-     "ar": "كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِبْ.",
-     "tr": "Hayır, ona uyma; secde et ve yaklaş."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Peygamberimiz secdeye kapanıyor. Ve bir gün sahabilere şunu söylüyor:"
-    },
-    {
-     "rol": "nebi",
-     "ar": "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ.",
-     "tr": "Kulun Rabbine en yakın olduğu an secde hâlidir; o hâlde çok dua edin."
-    }
-   ]
-  },
-  "ayetler": [],
-  "ornekler": []
- },
- {
-  "ders": 892,
+  "ders": 897,
   "baslik": "Cumartesi balıkları",
   "aciklama": [
    {
@@ -478541,7 +480720,7 @@
   "ornekler": []
  },
  {
-  "ders": 893,
+  "ders": 898,
   "baslik": "Daha büyük, en güzel: Talut ve Calut",
   "aciklama": [
    {
@@ -478872,7 +481051,7 @@
   "ornekler": []
  },
  {
-  "ders": 894,
+  "ders": 899,
   "baslik": "Kökler: bir kökten bir aile",
   "aciklama": [
    {
@@ -479231,7 +481410,7 @@
   "ornekler": []
  },
  {
-  "ders": 895,
+  "ders": 900,
   "baslik": "Yapan ve yapılan: Lut'un misafirleri",
   "aciklama": [
    {
@@ -479573,7 +481752,7 @@
   "ornekler": []
  },
  {
-  "ders": 896,
+  "ders": 901,
   "baslik": "Alışveriş, ölçü ve tartı",
   "aciklama": [
    {
@@ -479933,7 +482112,435 @@
   "ornekler": []
  },
  {
-  "ders": 897,
+  "ders": 902,
+  "pekistirme": true,
+  "baslik": "Tekrar 82: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Bir iyiliğe on. Rüya ve sayılar. Kıssaların en güzeli. Yakub'un hüznü. Benden sonra neye kulluk edeceksiniz?. Cumartesi balıkları. Daha büyük, en güzel. Kökler. Yapan ve yapılan. Alışveriş, ölçü ve tartı."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "مِثْلٌ",
+    "tr": "benzer, dengi, kat"
+   },
+   {
+    "ar": "سَبْعٌ",
+    "tr": "yedi"
+   },
+   {
+    "ar": "اِفْتَرَى",
+    "tr": "uydurdu"
+   },
+   {
+    "ar": "تَوَلَّى",
+    "tr": "yüz çevirdi"
+   },
+   {
+    "ar": "إِلٰهٌ",
+    "tr": "ilah"
+   },
+   {
+    "ar": "يَوْمٌ",
+    "tr": "gün"
+   },
+   {
+    "ar": "قَتَلَ",
+    "tr": "öldürdü"
+   },
+   {
+    "ar": "رَسُولٌ",
+    "tr": "elçi, resul"
+   },
+   {
+    "ar": "ظَالِمٌ",
+    "tr": "zalim"
+   },
+   {
+    "ar": "وَيْلٌ",
+    "tr": "vay haline"
+   },
+   {
+    "ar": "عَلِيمٌ",
+    "tr": "her şeyi bilen"
+   },
+   {
+    "ar": "أَرْسَلَ",
+    "tr": "gönderdi"
+   },
+   {
+    "ar": "حَكِيمٌ",
+    "tr": "hikmet sahibi, her işi yerinde"
+   },
+   {
+    "ar": "مَلَكٌ",
+    "tr": "melek"
+   },
+   {
+    "ar": "لَيْلٌ",
+    "tr": "gece"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "ضَاعَفَ اللّٰهُ لَهُ الْأَجْرَ.",
+     "tr": "Allah onun ecrini kat kat artırdı.",
+     "soru": {
+      "ar": "مَاذَا ضَاعَفَ؟",
+      "tr": "Neyi artırdı?"
+     }
+    },
+    "simdi": {
+     "ar": "يُضَاعِفُ اللّٰهُ لِمَنْ يَشَاءُ.",
+     "tr": "Allah dilediğine kat kat artırır.",
+     "soru": {
+      "ar": "لِمَنْ يُضَاعِفُ؟",
+      "tr": "Kime artırır?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُضَاعِفُهُ لَكُمْ.",
+     "tr": "Onu size kat kat artıracak.",
+     "soru": {
+      "ar": "لِمَنْ سَيُضَاعِفُهُ؟",
+      "tr": "Onu kime artıracak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَكَلَتْ سَبْعٌ عِجَافٌ سَبْعًا سِمَانًا.",
+     "tr": "Yedi cılız inek yedi semiz ineği yedi.",
+     "soru": {
+      "ar": "مَاذَا أَكَلَتِ الْعِجَافُ؟",
+      "tr": "Cılızlar neyi yedi?"
+     }
+    },
+    "simdi": {
+     "ar": "تَأْكُلُ سَبْعٌ عِجَافٌ سَبْعًا سِمَانًا.",
+     "tr": "Yedi cılız inek yedi semiz ineği yiyor.",
+     "soru": {
+      "ar": "مَاذَا تَأْكُلُ الْعِجَافُ؟",
+      "tr": "Cılızlar neyi yiyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَأْكُلُ سَبْعٌ عِجَافٌ سَبْعًا سِمَانًا.",
+     "tr": "Yedi cılız inek yedi semiz ineği yiyecek.",
+     "soru": {
+      "ar": "مَاذَا سَتَأْكُلُ الْعِجَافُ؟",
+      "tr": "Cılızlar neyi yiyecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "افْتَرَوْا عَلَى اللّٰهِ كَذِبًا.",
+     "tr": "Allah'a karşı yalan uydurdular.",
+     "soru": {
+      "ar": "مَاذَا افْتَرَوْا؟",
+      "tr": "Ne uydurdular?"
+     }
+    },
+    "simdi": {
+     "ar": "يَفْتَرُونَ عَلَى اللّٰهِ الْكَذِبَ.",
+     "tr": "Allah'a karşı yalan uyduruyorlar.",
+     "soru": {
+      "ar": "عَلَى مَنْ يَفْتَرُونَ؟",
+      "tr": "Kime karşı uyduruyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ نَفْتَرِيَ عَلَى اللّٰهِ.",
+     "tr": "Allah'a karşı uydurmayacağız.",
+     "soru": {
+      "ar": "هَلْ سَتَفْتَرُونَ؟",
+      "tr": "Uyduracak mısınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "تَحَسَّسُوا مِنْ يُوسُفَ وَأَخِيهِ.",
+     "tr": "Yusuf'u ve kardeşini araştırdılar.",
+     "soru": {
+      "ar": "عَمَّنْ تَحَسَّسُوا؟",
+      "tr": "Kimi araştırdılar?"
+     }
+    },
+    "simdi": {
+     "ar": "يَتَحَسَّسُونَ فِي مِصْرَ.",
+     "tr": "Mısır'da araştırıyorlar.",
+     "soru": {
+      "ar": "أَيْنَ يَتَحَسَّسُونَ؟",
+      "tr": "Nerede araştırıyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَتَحَسَّسُ مِنْ يُوسُفَ.",
+     "tr": "Yusuf'u araştıracağız.",
+     "soru": {
+      "ar": "عَمَّنْ سَتَتَحَسَّسُونَ؟",
+      "tr": "Kimi araştıracaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "حَضَرَهُ الْمَوْتُ.",
+     "tr": "Ölüm ona geldi.",
+     "soru": {
+      "ar": "مَاذَا حَضَرَهُ؟",
+      "tr": "Ona ne geldi?"
+     }
+    },
+    "simdi": {
+     "ar": "يَحْضُرُ الْأَوْلَادُ عِنْدَ أَبِيهِمْ.",
+     "tr": "Çocuklar babalarının yanında hazır bulunuyor.",
+     "soru": {
+      "ar": "أَيْنَ يَحْضُرُونَ؟",
+      "tr": "Nerede hazır bulunuyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَحْضُرُ الصَّلَاةَ.",
+     "tr": "Namazda hazır bulunacağız.",
+     "soru": {
+      "ar": "مَاذَا سَتَحْضُرُونَ؟",
+      "tr": "Nerede hazır bulunacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "وَعَظُوهُمْ فَلَمْ يَسْمَعُوا.",
+     "tr": "Onlara öğüt verdiler ama dinlemediler.",
+     "soru": {
+      "ar": "هَلْ سَمِعُوا؟",
+      "tr": "Dinlediler mi?"
+     }
+    },
+    "simdi": {
+     "ar": "يَعِظُونَهُمْ وَلَا يَسْمَعُونَ.",
+     "tr": "Onlara öğüt veriyorlar ama dinlemiyorlar.",
+     "soru": {
+      "ar": "هَلْ يَسْمَعُونَ؟",
+      "tr": "Dinliyorlar mı?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَعِظُهُمْ لَعَلَّهُمْ يَتَّقُونَ.",
+     "tr": "Belki sakınırlar diye onlara öğüt vereceğiz.",
+     "soru": {
+      "ar": "لِمَاذَا سَتَعِظُونَهُمْ؟",
+      "tr": "Niçin öğüt vereceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قَتَلَ دَاوُدُ جَالُوتَ.",
+     "tr": "Davud Calut'u öldürdü.",
+     "soru": {
+      "ar": "مَنْ قَتَلَ جَالُوتَ؟",
+      "tr": "Calut'u kim öldürdü?"
+     }
+    },
+    "simdi": {
+     "ar": "يَقْتُلُ دَاوُدُ جَالُوتَ.",
+     "tr": "Davud Calut'u öldürüyor.",
+     "soru": {
+      "ar": "مَنْ يَقْتُلُ جَالُوتَ؟",
+      "tr": "Calut'u kim öldürüyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَقْتُلُ دَاوُدُ جَالُوتَ.",
+     "tr": "Davud Calut'u öldürecek.",
+     "soru": {
+      "ar": "مَنْ سَيَقْتُلُ جَالُوتَ؟",
+      "tr": "Calut'u kim öldürecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَرْسَلَ اللّٰهُ رَسُولًا.",
+     "tr": "Allah bir elçi gönderdi.",
+     "soru": {
+      "ar": "مَنْ أَرْسَلَ اللّٰهُ؟",
+      "tr": "Allah kimi gönderdi?"
+     }
+    },
+    "simdi": {
+     "ar": "يُرْسِلُ اللّٰهُ رَسُولًا.",
+     "tr": "Allah bir elçi gönderiyor.",
+     "soru": {
+      "ar": "مَنْ يُرْسِلُ اللّٰهُ؟",
+      "tr": "Allah kimi gönderiyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُرْسِلُ اللّٰهُ رَسُولًا.",
+     "tr": "Allah bir elçi gönderecek.",
+     "soru": {
+      "ar": "مَنْ سَيُرْسِلُ اللّٰهُ؟",
+      "tr": "Allah kimi gönderecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "لَمْ يَلْتَفِتْ أَحَدٌ.",
+     "tr": "Kimse arkasına bakmadı.",
+     "soru": {
+      "ar": "هَلِ الْتَفَتَ أَحَدٌ؟",
+      "tr": "Arkasına bakan oldu mu?"
+     }
+    },
+    "simdi": {
+     "ar": "لَا يَلْتَفِتُ أَحَدٌ.",
+     "tr": "Kimse arkasına bakmıyor.",
+     "soru": {
+      "ar": "هَلْ يَلْتَفِتُ أَحَدٌ؟",
+      "tr": "Arkasına bakan var mı?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَلْتَفِتَ أَحَدٌ.",
+     "tr": "Kimse arkasına bakmayacak.",
+     "soru": {
+      "ar": "هَلْ سَيَلْتَفِتُ أَحَدٌ؟",
+      "tr": "Arkasına bakan olacak mı?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "وَزَنَ بِالْمِيزَانِ.",
+     "tr": "Teraziyle tarttı.",
+     "soru": {
+      "ar": "بِمَاذَا وَزَنَ؟",
+      "tr": "Neyle tarttı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَزِنُ بِالْمِيزَانِ.",
+     "tr": "Teraziyle tartıyor.",
+     "soru": {
+      "ar": "بِمَاذَا يَزِنُ؟",
+      "tr": "Neyle tartıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَزِنُ بِالْمِيزَانِ.",
+     "tr": "Teraziyle tartacak.",
+     "soru": {
+      "ar": "بِمَاذَا سَيَزِنُ؟",
+      "tr": "Neyle tartacak?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "وَهُمْ لَا يُظْلَمُونَ.",
+    "tr": "Onlara haksızlık edilmez."
+   },
+   {
+    "ar": "يَا صَاحِبَيِ السِّجْنِ.",
+    "tr": "Ey zindan arkadaşlarım."
+   },
+   {
+    "ar": "وَإِنْ كُنْتَ مِنْ قَبْلِهِ لَمِنَ الْغَافِلِينَ.",
+    "tr": "Oysa sen bundan önce gerçekten habersizlerdendin."
+   },
+   {
+    "ar": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللّٰهِ.",
+    "tr": "Ben derdimi ve hüznümü ancak Allah'a açarım."
+   },
+   {
+    "ar": "وَوَصَّى بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ.",
+    "tr": "İbrahim bunu oğullarına vasiyet etti, Yakub da."
+   },
+   {
+    "ar": "لِمَ تَعِظُونَ قَوْمًا اللّٰهُ مُهْلِكُهُمْ؟",
+    "tr": "Allah'ın helak edeceği bir kavme niçin öğüt veriyorsunuz?"
+   },
+   {
+    "ar": "كَمْ مِنْ فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةً بِإِذْنِ اللّٰهِ.",
+    "tr": "Nice az topluluk, Allah'ın izniyle çok topluluğu yenmiştir."
+   },
+   {
+    "ar": "مُحَمَّدٌ رَسُولُ اللّٰهِ.",
+    "tr": "Muhammed Allah'ın resulüdür."
+   },
+   {
+    "ar": "إِنَّا رُسُلُ رَبِّكَ لَنْ يَصِلُوا إِلَيْكَ.",
+    "tr": "Biz Rabbinin elçileriyiz, sana asla ulaşamayacaklar."
+   },
+   {
+    "ar": "وَأَحَلَّ اللّٰهُ الْبَيْعَ.",
+    "tr": "Allah alışverişi helal kıldı."
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Medine mescidi. Peygamberimiz sahabilere Rabbinden bir söz aktarıyor. Arka sırada fakir bir adam elindeki tek hurmaya bakıyor.",
+   "satirlar": [
+    {
+     "rol": "nebi",
+     "ar": "إِنَّ اللّٰهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ.",
+     "tr": "Allah iyilikleri ve kötülükleri yazmıştır."
+    },
+    {
+     "rol": "nebi",
+     "ar": "فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللّٰهُ لَهُ حَسَنَةً كَامِلَةً.",
+     "tr": "Kim bir iyiliğe niyet edip yapmazsa Allah onu ona tam bir iyilik olarak yazar."
+    },
+    {
+     "rol": "nebi",
+     "ar": "فَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللّٰهُ لَهُ عَشْرَ حَسَنَاتٍ إِلَى سَبْعِمِائَةِ ضِعْفٍ.",
+     "tr": "Niyet edip yaparsa Allah onu on iyilikten yedi yüz katına kadar yazar."
+    },
+    {
+     "rol": "nebi",
+     "ar": "وَإِنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللّٰهُ لَهُ حَسَنَةً كَامِلَةً.",
+     "tr": "Bir kötülüğe niyet edip yapmazsa onu da tam bir iyilik olarak yazar."
+    },
+    {
+     "rol": "nebi",
+     "ar": "فَإِنْ عَمِلَهَا كَتَبَهَا اللّٰهُ سَيِّئَةً وَاحِدَةً.",
+     "tr": "Yaparsa onu tek bir kötülük olarak yazar."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Arka sıradaki adam hurmasını ikiye bölüp yanındaki aç çocuğa veriyor."
+    },
+    {
+     "rol": "nebi",
+     "ar": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ.",
+     "tr": "Yarım hurmayla da olsa ateşten korunun."
+    },
+    {
+     "rol": "ayet",
+     "ar": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ.",
+     "tr": "Kim zerre ağırlığınca hayır yaparsa onu görür."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": []
+ },
+ {
+  "ders": 903,
   "baslik": "Fiil kalıpları 1: indirdi, öğretti, savaştı",
   "aciklama": [
    {
@@ -480275,7 +482882,7 @@
   "ornekler": []
  },
  {
-  "ders": 898,
+  "ders": 904,
   "baslik": "Fiil kalıpları 2: bağışlanma diledi, uydu, tevekkül etti",
   "aciklama": [
    {
@@ -480609,7 +483216,7 @@
   "ornekler": []
  },
  {
-  "ders": 899,
+  "ders": 905,
   "baslik": "Bedir: bin melek",
   "aciklama": [
    {
@@ -480993,7 +483600,7 @@
   "ornekler": []
  },
  {
-  "ders": 900,
+  "ders": 906,
   "baslik": "Düşünenler için işaretler: tefekkür",
   "aciklama": [
    {
@@ -481414,7 +484021,7 @@
   "ornekler": []
  },
  {
-  "ders": 901,
+  "ders": 907,
   "baslik": "Gökten bir sofra: İsa ve havariler",
   "aciklama": [
    {
@@ -481789,438 +484396,7 @@
   "ornekler": []
  },
  {
-  "ders": 902,
-  "pekistirme": true,
-  "baslik": "Tekrar 82: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Cumartesi balıkları. Daha büyük, en güzel. Kökler. Yapan ve yapılan. Alışveriş, ölçü ve tartı. Fiil kalıpları 1. Fiil kalıpları 2. Bedir. Düşünenler için işaretler. Gökten bir sofra."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "يَوْمٌ",
-    "tr": "gün"
-   },
-   {
-    "ar": "قَتَلَ",
-    "tr": "öldürdü"
-   },
-   {
-    "ar": "رَسُولٌ",
-    "tr": "elçi, resul"
-   },
-   {
-    "ar": "ظَالِمٌ",
-    "tr": "zalim"
-   },
-   {
-    "ar": "وَيْلٌ",
-    "tr": "vay haline"
-   },
-   {
-    "ar": "أَنْزَلَ",
-    "tr": "indirdi"
-   },
-   {
-    "ar": "اتَّبَعَ",
-    "tr": "uydu, izledi"
-   },
-   {
-    "ar": "قَلِيلٌ",
-    "tr": "az"
-   },
-   {
-    "ar": "عَقَلَ",
-    "tr": "akletti, kavradı"
-   },
-   {
-    "ar": "آيَةٌ",
-    "tr": "işaret, mucize, ayet"
-   },
-   {
-    "ar": "عَلِيمٌ",
-    "tr": "her şeyi bilen"
-   },
-   {
-    "ar": "أَرْسَلَ",
-    "tr": "gönderdi"
-   },
-   {
-    "ar": "اتَّخَذَ",
-    "tr": "edindi"
-   },
-   {
-    "ar": "أَخْرَجَ",
-    "tr": "çıkardı"
-   },
-   {
-    "ar": "حَكِيمٌ",
-    "tr": "hikmet sahibi, her işi yerinde"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "وَعَظُوهُمْ فَلَمْ يَسْمَعُوا.",
-     "tr": "Onlara öğüt verdiler ama dinlemediler.",
-     "soru": {
-      "ar": "هَلْ سَمِعُوا؟",
-      "tr": "Dinlediler mi?"
-     }
-    },
-    "simdi": {
-     "ar": "يَعِظُونَهُمْ وَلَا يَسْمَعُونَ.",
-     "tr": "Onlara öğüt veriyorlar ama dinlemiyorlar.",
-     "soru": {
-      "ar": "هَلْ يَسْمَعُونَ؟",
-      "tr": "Dinliyorlar mı?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَعِظُهُمْ لَعَلَّهُمْ يَتَّقُونَ.",
-     "tr": "Belki sakınırlar diye onlara öğüt vereceğiz.",
-     "soru": {
-      "ar": "لِمَاذَا سَتَعِظُونَهُمْ؟",
-      "tr": "Niçin öğüt vereceksiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "قَتَلَ دَاوُدُ جَالُوتَ.",
-     "tr": "Davud Calut'u öldürdü.",
-     "soru": {
-      "ar": "مَنْ قَتَلَ جَالُوتَ؟",
-      "tr": "Calut'u kim öldürdü?"
-     }
-    },
-    "simdi": {
-     "ar": "يَقْتُلُ دَاوُدُ جَالُوتَ.",
-     "tr": "Davud Calut'u öldürüyor.",
-     "soru": {
-      "ar": "مَنْ يَقْتُلُ جَالُوتَ؟",
-      "tr": "Calut'u kim öldürüyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَقْتُلُ دَاوُدُ جَالُوتَ.",
-     "tr": "Davud Calut'u öldürecek.",
-     "soru": {
-      "ar": "مَنْ سَيَقْتُلُ جَالُوتَ؟",
-      "tr": "Calut'u kim öldürecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَرْسَلَ اللّٰهُ رَسُولًا.",
-     "tr": "Allah bir elçi gönderdi.",
-     "soru": {
-      "ar": "مَنْ أَرْسَلَ اللّٰهُ؟",
-      "tr": "Allah kimi gönderdi?"
-     }
-    },
-    "simdi": {
-     "ar": "يُرْسِلُ اللّٰهُ رَسُولًا.",
-     "tr": "Allah bir elçi gönderiyor.",
-     "soru": {
-      "ar": "مَنْ يُرْسِلُ اللّٰهُ؟",
-      "tr": "Allah kimi gönderiyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُرْسِلُ اللّٰهُ رَسُولًا.",
-     "tr": "Allah bir elçi gönderecek.",
-     "soru": {
-      "ar": "مَنْ سَيُرْسِلُ اللّٰهُ؟",
-      "tr": "Allah kimi gönderecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "لَمْ يَلْتَفِتْ أَحَدٌ.",
-     "tr": "Kimse arkasına bakmadı.",
-     "soru": {
-      "ar": "هَلِ الْتَفَتَ أَحَدٌ؟",
-      "tr": "Arkasına bakan oldu mu?"
-     }
-    },
-    "simdi": {
-     "ar": "لَا يَلْتَفِتُ أَحَدٌ.",
-     "tr": "Kimse arkasına bakmıyor.",
-     "soru": {
-      "ar": "هَلْ يَلْتَفِتُ أَحَدٌ؟",
-      "tr": "Arkasına bakan var mı?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ يَلْتَفِتَ أَحَدٌ.",
-     "tr": "Kimse arkasına bakmayacak.",
-     "soru": {
-      "ar": "هَلْ سَيَلْتَفِتُ أَحَدٌ؟",
-      "tr": "Arkasına bakan olacak mı?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "وَزَنَ بِالْمِيزَانِ.",
-     "tr": "Teraziyle tarttı.",
-     "soru": {
-      "ar": "بِمَاذَا وَزَنَ؟",
-      "tr": "Neyle tarttı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَزِنُ بِالْمِيزَانِ.",
-     "tr": "Teraziyle tartıyor.",
-     "soru": {
-      "ar": "بِمَاذَا يَزِنُ؟",
-      "tr": "Neyle tartıyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَزِنُ بِالْمِيزَانِ.",
-     "tr": "Teraziyle tartacak.",
-     "soru": {
-      "ar": "بِمَاذَا سَيَزِنُ؟",
-      "tr": "Neyle tartacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "بَشَّرَهُمْ بِالْجَنَّةِ.",
-     "tr": "Onları cennetle müjdeledi.",
-     "soru": {
-      "ar": "بِمَاذَا بَشَّرَهُمْ؟",
-      "tr": "Onları neyle müjdeledi?"
-     }
-    },
-    "simdi": {
-     "ar": "يُبَشِّرُهُمْ بِالْجَنَّةِ.",
-     "tr": "Onları cennetle müjdeliyor.",
-     "soru": {
-      "ar": "بِمَاذَا يُبَشِّرُهُمْ؟",
-      "tr": "Onları neyle müjdeliyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُبَشِّرُهُمْ بِالْجَنَّةِ.",
-     "tr": "Onları cennetle müjdeleyecek.",
-     "soru": {
-      "ar": "بِمَاذَا سَيُبَشِّرُهُمْ؟",
-      "tr": "Onları neyle müjdeleyecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "تَوَكَّلْنَا عَلَى اللّٰهِ.",
-     "tr": "Allah'a güvendik.",
-     "soru": {
-      "ar": "عَلَى مَنْ تَوَكَّلْتُمْ؟",
-      "tr": "Kime güvendiniz?"
-     }
-    },
-    "simdi": {
-     "ar": "نَتَوَكَّلُ عَلَى اللّٰهِ.",
-     "tr": "Allah'a güveniyoruz.",
-     "soru": {
-      "ar": "عَلَى مَنْ تَتَوَكَّلُونَ؟",
-      "tr": "Kime güveniyorsunuz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَتَوَكَّلُ عَلَى اللّٰهِ.",
-     "tr": "Allah'a güveneceğiz.",
-     "soru": {
-      "ar": "عَلَى مَنْ سَتَتَوَكَّلُونَ؟",
-      "tr": "Kime güveneceksiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اسْتَجَابَ لَهُمْ رَبُّهُمْ.",
-     "tr": "Rableri onlara karşılık verdi.",
-     "soru": {
-      "ar": "مَنِ اسْتَجَابَ؟",
-      "tr": "Kim karşılık verdi?"
-     }
-    },
-    "simdi": {
-     "ar": "يَسْتَجِيبُ اللّٰهُ لِمَنْ دَعَاهُ.",
-     "tr": "Allah kendisine dua edene karşılık verir.",
-     "soru": {
-      "ar": "لِمَنْ يَسْتَجِيبُ؟",
-      "tr": "Kime karşılık verir?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَسْتَجِيبُ اللّٰهُ لَكُمْ.",
-     "tr": "Allah size karşılık verecek.",
-     "soru": {
-      "ar": "لِمَنْ سَيَسْتَجِيبُ؟",
-      "tr": "Kime karşılık verecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "ذَكَرْنَا اللّٰهَ قِيَامًا وَقُعُودًا.",
-     "tr": "Allah'ı ayakta ve oturarak andık.",
-     "soru": {
-      "ar": "كَيْفَ ذَكَرْتُمُوهُ؟",
-      "tr": "O'nu nasıl andınız?"
-     }
-    },
-    "simdi": {
-     "ar": "يَذْكُرُونَ اللّٰهَ عَلَى جُنُوبِهِمْ.",
-     "tr": "Allah'ı yanları üzerinde yatarken anarlar.",
-     "soru": {
-      "ar": "كَيْفَ يَذْكُرُونَهُ؟",
-      "tr": "O'nu nasıl anarlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَذْكُرُ اللّٰهَ فِي كُلِّ حَالٍ.",
-     "tr": "Allah'ı her hâlde anacağız.",
-     "soru": {
-      "ar": "مَتَى سَتَذْكُرُونَهُ؟",
-      "tr": "O'nu ne zaman anacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اطْمَأَنَّتْ قُلُوبُنَا.",
-     "tr": "Kalplerimiz huzura kavuştu.",
-     "soru": {
-      "ar": "مَاذَا اطْمَأَنَّ؟",
-      "tr": "Ne huzura kavuştu?"
-     }
-    },
-    "simdi": {
-     "ar": "تَطْمَئِنُّ الْقُلُوبُ بِذِكْرِ اللّٰهِ.",
-     "tr": "Kalpler Allah'ı anmakla huzur bulur.",
-     "soru": {
-      "ar": "بِمَاذَا تَطْمَئِنُّ؟",
-      "tr": "Neyle huzur bulur?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَتَطْمَئِنُّ قُلُوبُنَا.",
-     "tr": "Kalplerimiz huzur bulacak.",
-     "soru": {
-      "ar": "مَتَى سَتَطْمَئِنُّ؟",
-      "tr": "Ne zaman huzur bulacak?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "لِمَ تَعِظُونَ قَوْمًا اللّٰهُ مُهْلِكُهُمْ؟",
-    "tr": "Allah'ın helak edeceği bir kavme niçin öğüt veriyorsunuz?"
-   },
-   {
-    "ar": "كَمْ مِنْ فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةً بِإِذْنِ اللّٰهِ.",
-    "tr": "Nice az topluluk, Allah'ın izniyle çok topluluğu yenmiştir."
-   },
-   {
-    "ar": "مُحَمَّدٌ رَسُولُ اللّٰهِ.",
-    "tr": "Muhammed Allah'ın resulüdür."
-   },
-   {
-    "ar": "إِنَّا رُسُلُ رَبِّكَ لَنْ يَصِلُوا إِلَيْكَ.",
-    "tr": "Biz Rabbinin elçileriyiz, sana asla ulaşamayacaklar."
-   },
-   {
-    "ar": "وَأَحَلَّ اللّٰهُ الْبَيْعَ.",
-    "tr": "Allah alışverişi helal kıldı."
-   },
-   {
-    "ar": "وَبَشِّرِ الصَّابِرِينَ.",
-    "tr": "Sabredenleri müjdele."
-   },
-   {
-    "ar": "عَلَى اللّٰهِ تَوَكَّلْنَا.",
-    "tr": "Allah'a güvendik."
-   },
-   {
-    "ar": "وَلَقَدْ نَصَرَكُمُ اللّٰهُ بِبَدْرٍ وَأَنْتُمْ أَذِلَّةٌ.",
-    "tr": "Andolsun, siz zayıfken Allah Bedir'de size yardım etti."
-   },
-   {
-    "ar": "لِأُولِي الْأَلْبَابِ.",
-    "tr": "Akıl sahipleri için."
-   },
-   {
-    "ar": "نُرِيدُ أَنْ نَأْكُلَ مِنْهَا وَتَطْمَئِنَّ قُلُوبُنَا.",
-    "tr": "Ondan yemek ve kalplerimizin huzur bulmasını istiyoruz."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Deniz kıyısında bir İsrailoğulları kasabası. Cumartesi onlara yasak gün: o gün avlanmak yok. Ve tam o günlerde balıklar akın akın kıyıya geliyor.",
-   "satirlar": [
-    {
-     "rol": "anlatici",
-     "tr": "Cumartesi sabahı. Su kıpır kıpır, balıklar neredeyse kıyıya çıkacak."
-    },
-    {
-     "rol": "sayyad",
-     "ar": "انْظُرُوا! الْحِيتَانُ تَأْتِي يَوْمَ السَّبْتِ وَلَا تَأْتِي غَيْرَهُ.",
-     "tr": "Bakın! Balıklar cumartesi geliyor, başka gün gelmiyor."
-    },
-    {
-     "rol": "sayyad2",
-     "ar": "نَحْفِرُ حُفَرًا يَوْمَ الْجُمُعَةِ، وَنَأْخُذُ الْحِيتَانَ يَوْمَ الْأَحَدِ.",
-     "tr": "Cuma günü çukurlar kazarız, balıkları pazar günü alırız."
-    },
-    {
-     "rol": "sayyad",
-     "ar": "فَلَا نَصِيدُ يَوْمَ السَّبْتِ!",
-     "tr": "Böylece cumartesi avlanmamış oluruz!"
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Kasabanın bir kısmı hileye başlıyor. Bir grup onlara öğüt veriyor. Bir grup da susuyor."
-    },
-    {
-     "rol": "sakit",
-     "ar": "لِمَ تَعِظُونَ قَوْمًا اللّٰهُ مُهْلِكُهُمْ؟",
-     "tr": "Allah'ın helak edeceği bir kavme niye öğüt veriyorsunuz?"
-    },
-    {
-     "rol": "waiz",
-     "ar": "مَعْذِرَةً إِلَى رَبِّكُمْ، وَلَعَلَّهُمْ يَتَّقُونَ.",
-     "tr": "Rabbinize karşı bir mazeretimiz olsun diye; belki sakınırlar."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Hile ehli dinlemiyor. Sonunda Allah onlara 'aşağılık maymunlar olun' diyor. Öğüt verenler ise kurtuluyor."
-    },
-    {
-     "rol": "ayet",
-     "ar": "أَنْجَيْنَا الَّذِينَ يَنْهَوْنَ عَنِ السُّوءِ.",
-     "tr": "Kötülükten men edenleri kurtardık."
-    }
-   ]
-  },
-  "ayetler": [],
-  "ornekler": []
- },
- {
-  "ders": 903,
+  "ders": 908,
   "baslik": "Dünya, ölüm ve ahiret",
   "aciklama": [
    {
@@ -482594,7 +484770,7 @@
   "ornekler": []
  },
  {
-  "ders": 904,
+  "ders": 909,
   "baslik": "Her can ölümü tadacak: ecel",
   "aciklama": [
    {
@@ -482962,7 +485138,7 @@
   "ornekler": []
  },
  {
-  "ders": 905,
+  "ders": 910,
   "baslik": "Hendek halkı ve bir genç",
   "aciklama": [
    {
@@ -483344,7 +485520,7 @@
   "ornekler": []
  },
  {
-  "ders": 906,
+  "ders": 911,
   "baslik": "Ağacın altında söz verenler",
   "aciklama": [
    {
@@ -483722,7 +485898,7 @@
   "ornekler": []
  },
  {
-  "ders": 907,
+  "ders": 912,
   "baslik": "Mallarımız bizi alıkoydu",
   "aciklama": [
    {
@@ -484260,7 +486436,443 @@
   "ornekler": []
  },
  {
-  "ders": 908,
+  "ders": 913,
+  "pekistirme": true,
+  "baslik": "Tekrar 83: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Fiil kalıpları 1. Fiil kalıpları 2. Bedir. Düşünenler için işaretler. Gökten bir sofra. Dünya, ölüm ve ahiret. Her can ölümü tadacak. Hendek halkı ve bir genç. Ağacın altında söz verenler. Mallarımız bizi alıkoydu."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "أَنْزَلَ",
+    "tr": "indirdi"
+   },
+   {
+    "ar": "اتَّبَعَ",
+    "tr": "uydu, izledi"
+   },
+   {
+    "ar": "قَلِيلٌ",
+    "tr": "az"
+   },
+   {
+    "ar": "عَقَلَ",
+    "tr": "akletti, kavradı"
+   },
+   {
+    "ar": "آيَةٌ",
+    "tr": "işaret, mucize, ayet"
+   },
+   {
+    "ar": "نَفْسٌ",
+    "tr": "can, kişi, nefis"
+   },
+   {
+    "ar": "جَزَى",
+    "tr": "karşılık verdi"
+   },
+   {
+    "ar": "عَزِيزٌ",
+    "tr": "güçlü, yenilmez"
+   },
+   {
+    "ar": "يَدٌ",
+    "tr": "el"
+   },
+   {
+    "ar": "مَلَكَ",
+    "tr": "sahip oldu, elinden geldi"
+   },
+   {
+    "ar": "اتَّخَذَ",
+    "tr": "edindi"
+   },
+   {
+    "ar": "دُنْيَا",
+    "tr": "dünya hayatı"
+   },
+   {
+    "ar": "وَجَدَ",
+    "tr": "buldu"
+   },
+   {
+    "ar": "أَخْرَجَ",
+    "tr": "çıkardı"
+   },
+   {
+    "ar": "هُدًى",
+    "tr": "hidayet, yol gösterme"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "جَاهَدُوا فِي سَبِيلِ اللّٰهِ.",
+     "tr": "Allah yolunda çabaladılar.",
+     "soru": {
+      "ar": "أَيْنَ جَاهَدُوا؟",
+      "tr": "Nerede çabaladılar?"
+     }
+    },
+    "simdi": {
+     "ar": "يُجَاهِدُونَ فِي سَبِيلِ اللّٰهِ.",
+     "tr": "Allah yolunda çabalıyorlar.",
+     "soru": {
+      "ar": "أَيْنَ يُجَاهِدُونَ؟",
+      "tr": "Nerede çabalıyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُجَاهِدُونَ فِي سَبِيلِ اللّٰهِ.",
+     "tr": "Allah yolunda çabalayacaklar.",
+     "soru": {
+      "ar": "أَيْنَ سَيُجَاهِدُونَ؟",
+      "tr": "Nerede çabalayacaklar?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "اسْتَجَابَ اللّٰهُ لَهُ.",
+     "tr": "Allah onun duasını kabul etti.",
+     "soru": {
+      "ar": "مَنِ اسْتَجَابَ لَهُ؟",
+      "tr": "Onun duasını kim kabul etti?"
+     }
+    },
+    "simdi": {
+     "ar": "يَسْتَجِيبُ اللّٰهُ لَهُ.",
+     "tr": "Allah onun duasını kabul ediyor.",
+     "soru": {
+      "ar": "مَنْ يَسْتَجِيبُ لَهُ؟",
+      "tr": "Onun duasını kim kabul ediyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَسْتَجِيبُ اللّٰهُ لَهُ.",
+     "tr": "Allah onun duasını kabul edecek.",
+     "soru": {
+      "ar": "مَنْ سَيَسْتَجِيبُ لَهُ؟",
+      "tr": "Onun duasını kim kabul edecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَمَدَّهُمْ بِأَلْفٍ مِنَ الْمَلَائِكَةِ.",
+     "tr": "Onları bin melekle destekledi.",
+     "soru": {
+      "ar": "بِكَمْ أَمَدَّهُمْ؟",
+      "tr": "Onları kaç (melek)le destekledi?"
+     }
+    },
+    "simdi": {
+     "ar": "يُمِدُّهُمْ بِالْمَلَائِكَةِ.",
+     "tr": "Onları meleklerle destekliyor.",
+     "soru": {
+      "ar": "بِمَاذَا يُمِدُّهُمْ؟",
+      "tr": "Onları neyle destekliyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُمِدُّكُمْ بِأَلْفٍ مِنَ الْمَلَائِكَةِ.",
+     "tr": "Sizi bin melekle destekleyecek.",
+     "soru": {
+      "ar": "بِكَمْ سَيُمِدُّكُمْ؟",
+      "tr": "Sizi kaçla destekleyecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "وَقَاهُمُ اللّٰهُ عَذَابَ النَّارِ.",
+     "tr": "Allah onları ateşin azabından korudu.",
+     "soru": {
+      "ar": "مِمَّ وَقَاهُمْ؟",
+      "tr": "Onları neden korudu?"
+     }
+    },
+    "simdi": {
+     "ar": "يَقِيكَ اللّٰهُ كُلَّ سُوءٍ.",
+     "tr": "Allah seni her kötülükten korur.",
+     "soru": {
+      "ar": "مِمَّ يَقِينِي؟",
+      "tr": "Beni neden korur?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَقِيكُمُ اللّٰهُ.",
+     "tr": "Allah sizi koruyacak.",
+     "soru": {
+      "ar": "مَنْ سَيَقِينَا؟",
+      "tr": "Bizi kim koruyacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "صَدَقْتَنَا يَا عِيسَى.",
+     "tr": "Bize doğru söyledin, ey İsa.",
+     "soru": {
+      "ar": "هَلْ صَدَقَنَا؟",
+      "tr": "Bize doğru söyledi mi?"
+     }
+    },
+    "simdi": {
+     "ar": "يَصْدُقُ فِي كُلِّ مَا يَقُولُ.",
+     "tr": "Söylediği her şeyde doğru söyler.",
+     "soru": {
+      "ar": "هَلْ يَصْدُقُ؟",
+      "tr": "Doğru söyler mi?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَعْلَمُ أَنْ قَدْ صَدَقْتَنَا.",
+     "tr": "Bize doğru söylediğini bileceğiz.",
+     "soru": {
+      "ar": "مَاذَا سَتَعْلَمُونَ؟",
+      "tr": "Ne bileceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "كَانَتِ الدُّنْيَا قَلِيلًا.",
+     "tr": "Dünya hayatı kısaydı.",
+     "soru": {
+      "ar": "كَيْفَ كَانَتِ الدُّنْيَا؟",
+      "tr": "Dünya hayatı nasıldı?"
+     }
+    },
+    "simdi": {
+     "ar": "الدُّنْيَا قَلِيلٌ وَالْآخِرَةُ خَيْرٌ.",
+     "tr": "Dünya kısa, ahiret daha hayırlı.",
+     "soru": {
+      "ar": "أَيُّهُمَا خَيْرٌ؟",
+      "tr": "Hangisi daha hayırlı?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَكُونُ الْآخِرَةُ خَيْرًا.",
+     "tr": "Ahiret daha hayırlı olacak.",
+     "soru": {
+      "ar": "مَاذَا سَيَكُونُ خَيْرًا؟",
+      "tr": "Ne daha hayırlı olacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "مَا ضَرَّنَا شَيْءٌ.",
+     "tr": "Bize hiçbir şey zarar vermedi.",
+     "soru": {
+      "ar": "هَلْ ضَرَّكُمْ شَيْءٌ؟",
+      "tr": "Size bir şey zarar verdi mi?"
+     }
+    },
+    "simdi": {
+     "ar": "لَا يَضُرُّكَ إِلَّا مَا كَتَبَ اللّٰهُ.",
+     "tr": "Allah'ın yazdığından başkası sana zarar vermez.",
+     "soru": {
+      "ar": "مَاذَا يَضُرُّنِي؟",
+      "tr": "Bana ne zarar verir?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ يَضُرُّوا اللّٰهَ شَيْئًا.",
+     "tr": "Allah'a hiçbir zarar veremeyecekler.",
+     "soru": {
+      "ar": "هَلْ سَيَضُرُّونَهُ؟",
+      "tr": "O'na zarar verecekler mi?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَخَذَ الْمَلِكُ سَهْمًا.",
+     "tr": "Kral bir ok aldı.",
+     "soru": {
+      "ar": "مَاذَا أَخَذَ الْمَلِكُ؟",
+      "tr": "Kral ne aldı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَأْخُذُ الْمَلِكُ سَهْمًا.",
+     "tr": "Kral bir ok alıyor.",
+     "soru": {
+      "ar": "مَاذَا يَأْخُذُ؟",
+      "tr": "Ne alıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَأْخُذُ الْمَلِكُ سَهْمًا.",
+     "tr": "Kral bir ok alacak.",
+     "soru": {
+      "ar": "مَاذَا سَيَأْخُذُ؟",
+      "tr": "Ne alacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَوْفَيْنَا بِالْعَهْدِ.",
+     "tr": "Sözümüzü yerine getirdik.",
+     "soru": {
+      "ar": "هَلْ أَوْفَيْتُمْ؟",
+      "tr": "Sözünüzü tuttunuz mu?"
+     }
+    },
+    "simdi": {
+     "ar": "نُوفِي بِالْعَهْدِ.",
+     "tr": "Sözümüzü tutuyoruz.",
+     "soru": {
+      "ar": "هَلْ تُوفُونَ؟",
+      "tr": "Sözünüzü tutuyor musunuz?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُوفِي بِالْعَهْدِ.",
+     "tr": "Sözümüzü tutacağız.",
+     "soru": {
+      "ar": "هَلْ سَتُوفُونَ؟",
+      "tr": "Sözünüzü tutacak mısınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "اعْتَذَرُوا بِأَمْوَالِهِمْ.",
+     "tr": "Mallarını mazeret gösterdiler.",
+     "soru": {
+      "ar": "بِمَاذَا اعْتَذَرُوا؟",
+      "tr": "Neyi mazeret gösterdiler?"
+     }
+    },
+    "simdi": {
+     "ar": "يَعْتَذِرُونَ إِلَيْكُمْ.",
+     "tr": "Size mazeret bildiriyorlar.",
+     "soru": {
+      "ar": "إِلَى مَنْ يَعْتَذِرُونَ؟",
+      "tr": "Kime mazeret bildiriyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَا تَعْتَذِرُوا.",
+     "tr": "Mazeret bildirmeyin.",
+     "soru": {
+      "ar": "مَاذَا لَا نَفْعَلُ؟",
+      "tr": "Ne yapmayalım?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "مَنْ أَشَدُّ مِنَّا قُوَّةً؟",
+    "tr": "Bizden daha güçlü kim var?"
+   },
+   {
+    "ar": "ادْعُونِي أَسْتَجِبْ لَكُمْ.",
+    "tr": "Bana dua edin, size cevap vereyim."
+   },
+   {
+    "ar": "كَمْ مِنْ فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةً بِإِذْنِ اللّٰهِ.",
+    "tr": "Nice az topluluk, Allah'ın izniyle çok bir topluluğu yendi."
+   },
+   {
+    "ar": "الَّذِينَ يَذْكُرُونَ اللّٰهَ قِيَامًا وَقُعُودًا وَعَلَى جُنُوبِهِمْ.",
+    "tr": "Onlar Allah'ı ayakta, oturarak ve yanları üzerinde anarlar."
+   },
+   {
+    "ar": "وَنَعْلَمَ أَنْ قَدْ صَدَقْتَنَا.",
+    "tr": "Ve bize doğru söylediğini bilelim."
+   },
+   {
+    "ar": "يَوْمَ الدِّينِ.",
+    "tr": "Din günü, hesap günü."
+   },
+   {
+    "ar": "فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ.",
+    "tr": "Ecelleri gelince bir an ne geri kalırlar ne öne geçerler."
+   },
+   {
+    "ar": "الْعَزِيزِ الْحَمِيدِ.",
+    "tr": "Güçlü ve övülmeye layık olan."
+   },
+   {
+    "ar": "فَعَلِمَ مَا فِي قُلُوبِهِمْ.",
+    "tr": "Kalplerinde olanı bildi."
+   },
+   {
+    "ar": "قُلْ فَمَنْ يَمْلِكُ لَكُمْ مِنَ اللّٰهِ شَيْئًا؟",
+    "tr": "De ki: Allah'a karşı sizin için kim bir şey yapabilir?"
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Âd kavmi çok güçlü. Yüksek kuleler yapıyorlar. Peygamberleri Hud onları uyarıyor ama gururları büyük.",
+   "satirlar": [
+    {
+     "rol": "hud",
+     "ar": "يَا قَوْمِ اعْبُدُوا اللّٰهَ، مَا لَكُمْ مِنْ إِلٰهٍ غَيْرُهُ.",
+     "tr": "Ey kavmim, Allah'a kulluk edin, sizin O'ndan başka ilahınız yok."
+    },
+    {
+     "rol": "kardes",
+     "ar": "مَنْ أَشَدُّ مِنَّا قُوَّةً؟",
+     "tr": "Bizden daha güçlü kim var?"
+    },
+    {
+     "rol": "hud",
+     "ar": "إِنِّي أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ عَظِيمٍ.",
+     "tr": "Sizin için büyük bir günün azabından korkuyorum."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Yıllarca yağmur yağmıyor. Toprak kuruyor. Bir gün ufukta kara bir bulut görünüyor. Halk sevinçle koşuyor."
+    },
+    {
+     "rol": "kardes",
+     "ar": "هٰذَا عَارِضٌ مُمْطِرُنَا!",
+     "tr": "Bu bize yağmur getirecek bir bulut!"
+    },
+    {
+     "rol": "hud",
+     "ar": "بَلْ هُوَ مَا اسْتَعْجَلْتُمْ بِهِ.",
+     "tr": "Hayır, o sizin acele istediğiniz şeydir."
+    },
+    {
+     "rol": "hud",
+     "ar": "رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ.",
+     "tr": "İçinde acı bir azap olan bir rüzgâr."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Yedi gece sekiz gün rüzgâr esiyor. Güçlü adamlar içi boş hurma kütükleri gibi yere seriliyor."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Hud ve ona inananlar kurtuluyor."
+    },
+    {
+     "rol": "ayet",
+     "ar": "فَأَنْجَيْنَاهُ وَالَّذِينَ مَعَهُ بِرَحْمَةٍ مِنَّا.",
+     "tr": "Onu ve beraberindekileri tarafımızdan bir rahmetle kurtardık."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": []
+ },
+ {
+  "ders": 914,
   "baslik": "Mekke vadisinde elleri çekti",
   "aciklama": [
    {
@@ -484728,7 +487340,7 @@
   "ornekler": []
  },
  {
-  "ders": 909,
+  "ders": 915,
   "baslik": "Allah'ın eli ellerinin üstündedir",
   "aciklama": [
    {
@@ -485208,7 +487820,7 @@
   "ornekler": []
  },
  {
-  "ders": 910,
+  "ders": 916,
   "baslik": "Zincirleriyle gelen Ebû Cendel",
   "aciklama": [
    {
@@ -485653,7 +488265,7 @@
   "ornekler": []
  },
  {
-  "ders": 911,
+  "ders": 917,
   "baslik": "Rahmân'ı tanımayız: antlaşmanın yazılışı",
   "aciklama": [
    {
@@ -486066,7 +488678,7 @@
   "ornekler": []
  },
  {
-  "ders": 912,
+  "ders": 918,
   "baslik": "Hudeybiye'den dönüş: bu bir fetih mi?",
   "aciklama": [
    {
@@ -486508,443 +489120,7 @@
   "ornekler": []
  },
  {
-  "ders": 913,
-  "pekistirme": true,
-  "baslik": "Tekrar 83: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Dünya, ölüm ve ahiret. Her can ölümü tadacak. Hendek halkı ve bir genç. Ağacın altında söz verenler. Mallarımız bizi alıkoydu. Mekke vadisinde elleri çekti. Allah'ın eli ellerinin üstündedir. Zincirleriyle gelen Ebû Cendel. Rahmân'ı tanımayız. Hudeybiye'den dönüş."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "نَفْسٌ",
-    "tr": "can, kişi, nefis"
-   },
-   {
-    "ar": "جَزَى",
-    "tr": "karşılık verdi"
-   },
-   {
-    "ar": "عَزِيزٌ",
-    "tr": "güçlü, yenilmez"
-   },
-   {
-    "ar": "يَدٌ",
-    "tr": "el"
-   },
-   {
-    "ar": "مَلَكَ",
-    "tr": "sahip oldu, elinden geldi"
-   },
-   {
-    "ar": "وَلِيٌّ",
-    "tr": "dost, koruyucu"
-   },
-   {
-    "ar": "نِسَاءٌ",
-    "tr": "kadınlar"
-   },
-   {
-    "ar": "كَتَبَ",
-    "tr": "yazdı"
-   },
-   {
-    "ar": "عَصَى",
-    "tr": "isyan etti, karşı geldi"
-   },
-   {
-    "ar": "دُنْيَا",
-    "tr": "dünya hayatı"
-   },
-   {
-    "ar": "وَجَدَ",
-    "tr": "buldu"
-   },
-   {
-    "ar": "قُتِلَ",
-    "tr": "öldürüldü"
-   },
-   {
-    "ar": "حَيَاةٌ",
-    "tr": "hayat"
-   },
-   {
-    "ar": "الْقِيَامَةُ",
-    "tr": "kıyamet"
-   },
-   {
-    "ar": "صَبَرَ",
-    "tr": "sabretti"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "كَانَتِ الدُّنْيَا قَلِيلًا.",
-     "tr": "Dünya hayatı kısaydı.",
-     "soru": {
-      "ar": "كَيْفَ كَانَتِ الدُّنْيَا؟",
-      "tr": "Dünya hayatı nasıldı?"
-     }
-    },
-    "simdi": {
-     "ar": "الدُّنْيَا قَلِيلٌ وَالْآخِرَةُ خَيْرٌ.",
-     "tr": "Dünya kısa, ahiret daha hayırlı.",
-     "soru": {
-      "ar": "أَيُّهُمَا خَيْرٌ؟",
-      "tr": "Hangisi daha hayırlı?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَتَكُونُ الْآخِرَةُ خَيْرًا.",
-     "tr": "Ahiret daha hayırlı olacak.",
-     "soru": {
-      "ar": "مَاذَا سَيَكُونُ خَيْرًا؟",
-      "tr": "Ne daha hayırlı olacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "مَا ضَرَّنَا شَيْءٌ.",
-     "tr": "Bize hiçbir şey zarar vermedi.",
-     "soru": {
-      "ar": "هَلْ ضَرَّكُمْ شَيْءٌ؟",
-      "tr": "Size bir şey zarar verdi mi?"
-     }
-    },
-    "simdi": {
-     "ar": "لَا يَضُرُّكَ إِلَّا مَا كَتَبَ اللّٰهُ.",
-     "tr": "Allah'ın yazdığından başkası sana zarar vermez.",
-     "soru": {
-      "ar": "مَاذَا يَضُرُّنِي؟",
-      "tr": "Bana ne zarar verir?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ يَضُرُّوا اللّٰهَ شَيْئًا.",
-     "tr": "Allah'a hiçbir zarar veremeyecekler.",
-     "soru": {
-      "ar": "هَلْ سَيَضُرُّونَهُ؟",
-      "tr": "O'na zarar verecekler mi?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَخَذَ الْمَلِكُ سَهْمًا.",
-     "tr": "Kral bir ok aldı.",
-     "soru": {
-      "ar": "مَاذَا أَخَذَ الْمَلِكُ؟",
-      "tr": "Kral ne aldı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَأْخُذُ الْمَلِكُ سَهْمًا.",
-     "tr": "Kral bir ok alıyor.",
-     "soru": {
-      "ar": "مَاذَا يَأْخُذُ؟",
-      "tr": "Ne alıyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَأْخُذُ الْمَلِكُ سَهْمًا.",
-     "tr": "Kral bir ok alacak.",
-     "soru": {
-      "ar": "مَاذَا سَيَأْخُذُ؟",
-      "tr": "Ne alacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَوْفَيْنَا بِالْعَهْدِ.",
-     "tr": "Sözümüzü yerine getirdik.",
-     "soru": {
-      "ar": "هَلْ أَوْفَيْتُمْ؟",
-      "tr": "Sözünüzü tuttunuz mu?"
-     }
-    },
-    "simdi": {
-     "ar": "نُوفِي بِالْعَهْدِ.",
-     "tr": "Sözümüzü tutuyoruz.",
-     "soru": {
-      "ar": "هَلْ تُوفُونَ؟",
-      "tr": "Sözünüzü tutuyor musunuz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُوفِي بِالْعَهْدِ.",
-     "tr": "Sözümüzü tutacağız.",
-     "soru": {
-      "ar": "هَلْ سَتُوفُونَ؟",
-      "tr": "Sözünüzü tutacak mısınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "اعْتَذَرُوا بِأَمْوَالِهِمْ.",
-     "tr": "Mallarını mazeret gösterdiler.",
-     "soru": {
-      "ar": "بِمَاذَا اعْتَذَرُوا؟",
-      "tr": "Neyi mazeret gösterdiler?"
-     }
-    },
-    "simdi": {
-     "ar": "يَعْتَذِرُونَ إِلَيْكُمْ.",
-     "tr": "Size mazeret bildiriyorlar.",
-     "soru": {
-      "ar": "إِلَى مَنْ يَعْتَذِرُونَ؟",
-      "tr": "Kime mazeret bildiriyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَا تَعْتَذِرُوا.",
-     "tr": "Mazeret bildirmeyin.",
-     "soru": {
-      "ar": "مَاذَا لَا نَفْعَلُ؟",
-      "tr": "Ne yapmayalım?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "خَلَتْ أُمَمٌ مِنْ قَبْلِنَا.",
-     "tr": "Bizden önce nice ümmetler gelip geçti.",
-     "soru": {
-      "ar": "مَاذَا خَلَا؟",
-      "tr": "Ne geçip gitti?"
-     }
-    },
-    "simdi": {
-     "ar": "لَا تَتَبَدَّلُ سُنَّةُ اللّٰهِ.",
-     "tr": "Allah'ın kanunu değişmez.",
-     "soru": {
-      "ar": "مَاذَا لَا يَتَبَدَّلُ؟",
-      "tr": "Ne değişmez?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ تَجِدَ لِسُنَّةِ اللّٰهِ تَبْدِيلًا.",
-     "tr": "Allah'ın kanununda bir değişiklik bulamayacaksın.",
-     "soru": {
-      "ar": "مَاذَا لَنْ أَجِدَ؟",
-      "tr": "Neyi bulamayacağım?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَرْسَلَ عُثْمَانَ سَفِيرًا.",
-     "tr": "Osman'ı elçi olarak gönderdi.",
-     "soru": {
-      "ar": "مَنْ أَرْسَلَ؟",
-      "tr": "Kimi gönderdi?"
-     }
-    },
-    "simdi": {
-     "ar": "يَحْبِسُونَهُ فِي مَكَّةَ.",
-     "tr": "Onu Mekke'de alıkoyuyorlar.",
-     "soru": {
-      "ar": "أَيْنَ يَحْبِسُونَهُ؟",
-      "tr": "Onu nerede alıkoyuyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَرْجِعُ عُثْمَانُ سَالِمًا.",
-     "tr": "Osman sağ salim dönecek.",
-     "soru": {
-      "ar": "كَيْفَ سَيَرْجِعُ؟",
-      "tr": "Nasıl dönecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "كَتَمَ إِيمَانَهُ.",
-     "tr": "İmanını gizledi.",
-     "soru": {
-      "ar": "مَاذَا كَتَمَ؟",
-      "tr": "Neyi gizledi?"
-     }
-    },
-    "simdi": {
-     "ar": "يَكْتُمُونَ إِسْلَامَهُمْ بِمَكَّةَ.",
-     "tr": "Mekke'de Müslümanlıklarını gizliyorlar.",
-     "soru": {
-      "ar": "أَيْنَ يَكْتُمُونَهُ؟",
-      "tr": "Onu nerede gizliyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ نَكْتُمَ الْحَقَّ.",
-     "tr": "Hakkı gizlemeyeceğiz.",
-     "soru": {
-      "ar": "هَلْ سَتَكْتُمُونَهُ؟",
-      "tr": "Onu gizleyecek misiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَنْزَلَ اللّٰهُ سَكِينَتَهُ.",
-     "tr": "Allah huzurunu indirdi.",
-     "soru": {
-      "ar": "مَاذَا أَنْزَلَ؟",
-      "tr": "Ne indirdi?"
-     }
-    },
-    "simdi": {
-     "ar": "تَنْزِلُ السَّكِينَةُ عَلَى الْقُلُوبِ.",
-     "tr": "Huzur kalplere iner.",
-     "soru": {
-      "ar": "عَلَى مَاذَا تَنْزِلُ؟",
-      "tr": "Neye iner?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَتَنْزِلُ عَلَيْكُمُ السَّكِينَةُ.",
-     "tr": "Size huzur inecek.",
-     "soru": {
-      "ar": "مَاذَا سَيَنْزِلُ؟",
-      "tr": "Ne inecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "ازْدَادُوا إِيمَانًا.",
-     "tr": "İmanları arttı.",
-     "soru": {
-      "ar": "مَاذَا ازْدَادُوا؟",
-      "tr": "Ne arttı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَزْدَادُ الْمُؤْمِنُ إِيمَانًا.",
-     "tr": "Müminin imanı artar.",
-     "soru": {
-      "ar": "مَاذَا يَزْدَادُ؟",
-      "tr": "Ne artar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَزْدَادُ عِلْمًا.",
-     "tr": "İlmimiz artacak.",
-     "soru": {
-      "ar": "مَاذَا سَتَزْدَادُونَ؟",
-      "tr": "Neyiniz artacak?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "يَوْمَ الدِّينِ.",
-    "tr": "Din günü, hesap günü."
-   },
-   {
-    "ar": "فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ.",
-    "tr": "Ecelleri gelince bir an ne geri kalırlar ne öne geçerler."
-   },
-   {
-    "ar": "الْعَزِيزِ الْحَمِيدِ.",
-    "tr": "Güçlü ve övülmeye layık olan."
-   },
-   {
-    "ar": "فَعَلِمَ مَا فِي قُلُوبِهِمْ.",
-    "tr": "Kalplerinde olanı bildi."
-   },
-   {
-    "ar": "قُلْ فَمَنْ يَمْلِكُ لَكُمْ مِنَ اللّٰهِ شَيْئًا؟",
-    "tr": "De ki: Allah'a karşı sizin için kim bir şey yapabilir?"
-   },
-   {
-    "ar": "وَلَنْ تَجِدَ لِسُنَّةِ اللّٰهِ تَبْدِيلًا.",
-    "tr": "Allah'ın kanununda bir değişiklik bulamazsın."
-   },
-   {
-    "ar": "وَمَنْ أَوْفَى بِمَا عَاهَدَ عَلَيْهُ اللّٰهَ فَسَيُؤْتِيهِ أَجْرًا عَظِيمًا.",
-    "tr": "Kim Allah'a verdiği sözü yerine getirirse, O ona büyük bir ecir verecek."
-   },
-   {
-    "ar": "لَمْ تَعْلَمُوهُمْ أَنْ تَطَئُوهُمْ.",
-    "tr": "onları bilmediğiniz için ezebilirdiniz."
-   },
-   {
-    "ar": "وَأَلْزَمَهُمْ كَلِمَةَ التَّقْوَى.",
-    "tr": "Ve onlara takva sözünü bağladı."
-   },
-   {
-    "ar": "لِيَزْدَادُوا إِيمَانًا مَعَ إِيمَانِهِمْ.",
-    "tr": "İmanlarına iman katsınlar diye."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Bir adam eşeğiyle yıkılmış, ıssız bir kasabanın yanından geçiyor. Yanında yiyeceği ve içeceği var. Durup harabelere bakıyor.",
-   "satirlar": [
-    {
-     "rol": "rajul",
-     "ar": "أَنَّى يُحْيِي هٰذِهِ اللّٰهُ بَعْدَ مَوْتِهَا؟",
-     "tr": "Allah burayı ölümünden sonra nasıl diriltecek?"
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Allah onu orada öldürüyor. Yüz yıl geçiyor. Sonra onu diriltiyor."
-    },
-    {
-     "rol": "ayet",
-     "ar": "كَمْ لَبِثْتَ؟",
-     "tr": "Ne kadar kaldın?"
-    },
-    {
-     "rol": "rajul",
-     "ar": "لَبِثْتُ يَوْمًا أَوْ بَعْضَ يَوْمٍ.",
-     "tr": "Bir gün ya da günün bir kısmı kaldım."
-    },
-    {
-     "rol": "ayet",
-     "ar": "بَلْ لَبِثْتَ مِائَةَ عَامٍ.",
-     "tr": "Hayır, yüz yıl kaldın."
-    },
-    {
-     "rol": "ayet",
-     "ar": "فَانْظُرْ إِلَى طَعَامِكَ وَشَرَابِكَ لَمْ يَتَسَنَّهْ.",
-     "tr": "Yiyeceğine ve içeceğine bak, bozulmamış."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Adam yiyeceğine bakıyor. Taze. Sonra eşeğine dönüyor. Eşek yok, sadece beyaz kemikler."
-    },
-    {
-     "rol": "ayet",
-     "ar": "وَانْظُرْ إِلَى حِمَارِكَ.",
-     "tr": "Eşeğine de bak."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Kemikler gözünün önünde birleşiyor, üstleri etle kaplanıyor. Eşek ayağa kalkıyor."
-    },
-    {
-     "rol": "rajul",
-     "ar": "أَعْلَمُ أَنَّ اللّٰهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
-     "tr": "Biliyorum ki Allah her şeye gücü yetendir."
-    }
-   ]
-  },
-  "ayetler": [],
-  "ornekler": []
- },
- {
-  "ders": 914,
+  "ders": 919,
   "baslik": "Bize ne var? Müminlere müjde",
   "aciklama": [
    {
@@ -487344,7 +489520,7 @@
   "ornekler": []
  },
  {
-  "ders": 915,
+  "ders": 920,
   "baslik": "Köre, topala, hastaya vebal yok",
   "aciklama": [
    {
@@ -487861,7 +490037,7 @@
   "ornekler": []
  },
  {
-  "ders": 916,
+  "ders": 921,
   "baslik": "Bırakın da size uyalım",
   "aciklama": [
    {
@@ -488357,7 +490533,7 @@
   "ornekler": []
  },
  {
-  "ders": 917,
+  "ders": 922,
   "baslik": "Hayber: sancak kime verilecek?",
   "aciklama": [
    {
@@ -488816,7 +490992,7 @@
   "ornekler": []
  },
  {
-  "ders": 918,
+  "ders": 923,
   "baslik": "Rüya gerçek oldu: Kâbe'ye güven içinde",
   "aciklama": [
    {
@@ -489281,7 +491457,427 @@
   "ornekler": []
  },
  {
-  "ders": 919,
+  "ders": 924,
+  "pekistirme": true,
+  "baslik": "Tekrar 84: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Mekke vadisinde elleri çekti. Allah'ın eli ellerinin üstündedir. Zincirleriyle gelen Ebû Cendel. Rahmân'ı tanımayız. Hudeybiye'den dönüş. Bize ne var? Müminlere müjde. Köre, topala, hastaya vebal yok. Bırakın da size uyalım. Hayber. Rüya gerçek oldu."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "وَلِيٌّ",
+    "tr": "dost, koruyucu"
+   },
+   {
+    "ar": "يَدٌ",
+    "tr": "el"
+   },
+   {
+    "ar": "نِسَاءٌ",
+    "tr": "kadınlar"
+   },
+   {
+    "ar": "كَتَبَ",
+    "tr": "yazdı"
+   },
+   {
+    "ar": "عَصَى",
+    "tr": "isyan etti, karşı geldi"
+   },
+   {
+    "ar": "خَالِدٌ",
+    "tr": "ebedî kalan"
+   },
+   {
+    "ar": "دُعِيَ",
+    "tr": "çağrıldı"
+   },
+   {
+    "ar": "قَلِيلٌ",
+    "tr": "az"
+   },
+   {
+    "ar": "قَدِيرٌ",
+    "tr": "her şeye gücü yeten"
+   },
+   {
+    "ar": "شَهِيدٌ",
+    "tr": "şahit"
+   },
+   {
+    "ar": "قُتِلَ",
+    "tr": "öldürüldü"
+   },
+   {
+    "ar": "أَلِيمٌ",
+    "tr": "acı veren"
+   },
+   {
+    "ar": "نَهْرٌ",
+    "tr": "ırmak"
+   },
+   {
+    "ar": "قَاتَلَ",
+    "tr": "savaştı"
+   },
+   {
+    "ar": "بَصِيرٌ",
+    "tr": "gören"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "نَزَلُوا مِنَ الْجَبَلِ.",
+     "tr": "Dağdan indiler.",
+     "soru": {
+      "ar": "مِنْ أَيْنَ نَزَلُوا؟",
+      "tr": "Nereden indiler?"
+     }
+    },
+    "simdi": {
+     "ar": "يُرِيدُونَ غِرَّةَ الْمُسْلِمِينَ.",
+     "tr": "Müslümanları gafil avlamak istiyorlar.",
+     "soru": {
+      "ar": "مَاذَا يُرِيدُونَ؟",
+      "tr": "Ne istiyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُصَلِّي وَهُمْ يَنْظُرُونَ.",
+     "tr": "Onlar bakarken namaz kılacağız.",
+     "soru": {
+      "ar": "مَتَى سَتُصَلُّونَ؟",
+      "tr": "Ne zaman kılacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "وَضَعَ يَدَهُ عَلَى يَدِهِ.",
+     "tr": "Elini elinin üstüne koydu.",
+     "soru": {
+      "ar": "أَيْنَ وَضَعَ يَدَهُ؟",
+      "tr": "Elini nereye koydu?"
+     }
+    },
+    "simdi": {
+     "ar": "يَدُ اللّٰهِ فَوْقَ أَيْدِيهِمْ.",
+     "tr": "Allah'ın eli ellerinin üstündedir.",
+     "soru": {
+      "ar": "مَاذَا فَوْقَ أَيْدِيهِمْ؟",
+      "tr": "Ellerinin üstünde ne var?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَضَعُ يَدَكَ فِي يَدِي.",
+     "tr": "Elini elime koyacaksın.",
+     "soru": {
+      "ar": "أَيْنَ سَأَضَعُ يَدِي؟",
+      "tr": "Elimi nereye koyacağım?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "بَلَغَ الْهَدْيُ مَحِلَّهُ.",
+     "tr": "Kurbanlık yerine ulaştı.",
+     "soru": {
+      "ar": "مَاذَا بَلَغَ؟",
+      "tr": "Ne ulaştı?"
+     }
+    },
+    "simdi": {
+     "ar": "يُحْبَسُ الْهَدْيُ.",
+     "tr": "Kurbanlık bekletiliyor.",
+     "soru": {
+      "ar": "مَاذَا يُحْبَسُ؟",
+      "tr": "Ne bekletiliyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَنْحَرُ الْهَدْيَ هُنَا.",
+     "tr": "Kurbanlığı burada keseceğiz.",
+     "soru": {
+      "ar": "أَيْنَ سَتَنْحَرُونَهُ؟",
+      "tr": "Onu nerede keseceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "غَضِبُوا حَمِيَّةً.",
+     "tr": "Gururdan öfkelendiler.",
+     "soru": {
+      "ar": "لِمَاذَا غَضِبُوا؟",
+      "tr": "Niçin öfkelendiler?"
+     }
+    },
+    "simdi": {
+     "ar": "يَعْرِفُونَ اللّٰهَ وَلَا يَعْرِفُونَ الرَّحْمٰنَ.",
+     "tr": "Allah'ı tanıyorlar ama Rahmân'ı tanımıyorlar.",
+     "soru": {
+      "ar": "مَاذَا لَا يَعْرِفُونَ؟",
+      "tr": "Neyi tanımıyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَعْرِفُونَ الْحَقَّ يَوْمًا.",
+     "tr": "Bir gün hakkı tanıyacaklar.",
+     "soru": {
+      "ar": "مَتَى سَيَعْرِفُونَهُ؟",
+      "tr": "Onu ne zaman tanıyacaklar?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "حَلَقَ رَأْسَهُ.",
+     "tr": "Başını tıraş etti.",
+     "soru": {
+      "ar": "مَاذَا حَلَقَ؟",
+      "tr": "Neyi tıraş etti?"
+     }
+    },
+    "simdi": {
+     "ar": "يَحْلِقُونَ رُؤُوسَهُمْ.",
+     "tr": "Başlarını tıraş ediyorlar.",
+     "soru": {
+      "ar": "مَاذَا يَحْلِقُونَ؟",
+      "tr": "Neyi tıraş ediyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَحْلِقُ فِي الْعَامِ الْقَادِمِ بِمَكَّةَ.",
+     "tr": "Gelecek yıl Mekke'de tıraş olacağız.",
+     "soru": {
+      "ar": "أَيْنَ سَتَحْلِقُونَ؟",
+      "tr": "Nerede tıraş olacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "كَفَّرَ اللّٰهُ عَنْهُ سَيِّئَاتِهِ.",
+     "tr": "Allah onun kötülüklerini örttü.",
+     "soru": {
+      "ar": "مَاذَا كَفَّرَ؟",
+      "tr": "Neyi örttü?"
+     }
+    },
+    "simdi": {
+     "ar": "يُكَفِّرُ عَنْكُمْ سَيِّئَاتِكُمْ.",
+     "tr": "Kötülüklerinizi örtüyor.",
+     "soru": {
+      "ar": "مَاذَا يُكَفِّرُ؟",
+      "tr": "Neyi örtüyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُكَفِّرُ عَنَّا ذُنُوبَنَا.",
+     "tr": "Günahlarımızı örtecek.",
+     "soru": {
+      "ar": "مَاذَا سَيُكَفِّرُ؟",
+      "tr": "Neyi örtecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "مَرِضَ فَلَمْ يَخْرُجْ.",
+     "tr": "Hastalandı ve çıkmadı.",
+     "soru": {
+      "ar": "لِمَاذَا لَمْ يَخْرُجْ؟",
+      "tr": "Niçin çıkmadı?"
+     }
+    },
+    "simdi": {
+     "ar": "لَيْسَ عَلَى الْمَرِيضِ حَرَجٌ.",
+     "tr": "Hastaya vebal yok.",
+     "soru": {
+      "ar": "عَلَى مَنْ لَيْسَ حَرَجٌ؟",
+      "tr": "Kime vebal yok?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُكْتَبُ لَهُ أَجْرُهُ.",
+     "tr": "Onun sevabı yazılacak.",
+     "soru": {
+      "ar": "مَاذَا سَيُكْتَبُ؟",
+      "tr": "Ne yazılacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "ذَرْهُمْ.",
+     "tr": "Onları bırak.",
+     "soru": {
+      "ar": "مَاذَا أَفْعَلُ بِهِمْ؟",
+      "tr": "Onlarla ne yapayım?"
+     }
+    },
+    "simdi": {
+     "ar": "ذَرُونَا نَتَّبِعْكُمْ.",
+     "tr": "Bırakın da size uyalım.",
+     "soru": {
+      "ar": "مَاذَا يَطْلُبُونَ؟",
+      "tr": "Ne istiyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "لَنْ تَتَّبِعُونَا.",
+     "tr": "Bize uymayacaksınız.",
+     "soru": {
+      "ar": "هَلْ سَنَتَّبِعُكُمْ؟",
+      "tr": "Size uyacak mıyız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَحَاطَ بِهِمُ الْجَيْشُ.",
+     "tr": "Ordu onları kuşattı.",
+     "soru": {
+      "ar": "مَنْ أَحَاطَ بِهِمْ؟",
+      "tr": "Onları kim kuşattı?"
+     }
+    },
+    "simdi": {
+     "ar": "اللّٰهُ يُحِيطُ بِكُلِّ شَيْءٍ.",
+     "tr": "Allah her şeyi kuşatır.",
+     "soru": {
+      "ar": "بِمَاذَا يُحِيطُ؟",
+      "tr": "Neyi kuşatır?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُحِيطُ بِالْحِصْنِ.",
+     "tr": "Kaleyi kuşatacağız.",
+     "soru": {
+      "ar": "بِمَاذَا سَتُحِيطُونَ؟",
+      "tr": "Neyi kuşatacaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "كَفَى بِاللّٰهِ شَهِيدًا.",
+     "tr": "Şahit olarak Allah yeter.",
+     "soru": {
+      "ar": "مَنْ يَكْفِي؟",
+      "tr": "Kim yeter?"
+     }
+    },
+    "simdi": {
+     "ar": "يَكْفِينَا اللّٰهُ.",
+     "tr": "Allah bize yeter.",
+     "soru": {
+      "ar": "مَنْ يَكْفِيكُمْ؟",
+      "tr": "Size kim yeter?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَكْفِيكَهُمُ اللّٰهُ.",
+     "tr": "Allah onlara karşı sana yetecek.",
+     "soru": {
+      "ar": "مَنْ سَيَكْفِينِي؟",
+      "tr": "Bana kim yetecek?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "وَهُوَ الَّذِي كَفَّ أَيْدِيَهُمْ عَنْكُمْ وَأَيْدِيَكُمْ عَنْهُمْ.",
+    "tr": "Onların ellerini sizden, sizin ellerinizi onlardan çeken O'dur."
+   },
+   {
+    "ar": "وَغَضِبَ اللّٰهُ عَلَيْهِمْ وَلَعَنَهُمْ.",
+    "tr": "Allah onlara gazap etti ve onları lanetledi."
+   },
+   {
+    "ar": "لِيُدْخِلَ اللّٰهُ فِي رَحْمَتِهِ مَنْ يَشَاءُ.",
+    "tr": "Allah dilediğini rahmetine koysun diye."
+   },
+   {
+    "ar": "وَكَانُوا أَحَقَّ بِهَا وَأَهْلَهَا.",
+    "tr": "Ona en layık ve onun ehli onlardı."
+   },
+   {
+    "ar": "وَلِلّٰهِ جُنُودُ السَّمَاوَاتِ وَالْأَرْضِ.",
+    "tr": "Göklerin ve yerin orduları Allah'ındır."
+   },
+   {
+    "ar": "الظَّانِّينَ بِاللّٰهِ ظَنَّ السَّوْءِ.",
+    "tr": "Allah hakkında kötü zanda bulunanlar."
+   },
+   {
+    "ar": "وَلَا عَلَى الْأَعْرَجِ حَرَجٌ وَلَا عَلَى الْمَرِيضِ حَرَجٌ.",
+    "tr": "Topala da vebal yok, hastaya da."
+   },
+   {
+    "ar": "يُرِيدُونَ أَنْ يُبَدِّلُوا كَلَامَ اللّٰهِ.",
+    "tr": "Allah'ın sözünü değiştirmek istiyorlar."
+   },
+   {
+    "ar": "وَأُخْرَى لَمْ تَقْدِرُوا عَلَيْهَا قَدْ أَحَاطَ اللّٰهُ بِهَا.",
+    "tr": "Güç yetiremediğiniz başkalarını da Allah kuşatmıştır."
+   },
+   {
+    "ar": "فَجَعَلَ مِنْ دُونِ ذٰلِكَ فَتْحًا قَرِيبًا.",
+    "tr": "Bundan önce de yakın bir fetih verdi."
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Hudeybiye, antlaşmadan önce. Bir gece Mekke'den seksen silahlı adam Ten'îm dağından iniyor. Amaçları, sabah namazında Müslümanları gafil avlamak.",
+   "satirlar": [
+    {
+     "rol": "anlatici",
+     "tr": "Müslüman nöbetçiler onları fark ediyor ve hiç kan dökmeden hepsini yakalıyor."
+    },
+    {
+     "rol": "sahabi",
+     "ar": "يَا رَسُولَ اللّٰهِ، هٰؤُلَاءِ نَزَلُوا يُرِيدُونَ غِرَّتَنَا.",
+     "tr": "Ey Allah'ın Resulü, bunlar bizi gafil avlamak için indiler."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Esirler korkuyla bekliyor. Öldürülmeyi hak ettiklerini biliyorlar."
+    },
+    {
+     "rol": "nebi",
+     "ar": "خَلُّوا سَبِيلَهُمْ.",
+     "tr": "Onları serbest bırakın."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "Peygamberimiz hepsini affediyor. Barış için gelmişti; kan dökülmesini istemiyordu."
+    },
+    {
+     "rol": "ayet",
+     "ar": "وَهُوَ الَّذِي كَفَّ أَيْدِيَهُمْ عَنْكُمْ وَأَيْدِيَكُمْ عَنْهُمْ بِبَطْنِ مَكَّةَ مِنْ بَعْدِ أَنْ أَظْفَرَكُمْ عَلَيْهِمْ.",
+     "tr": "Mekke'nin göbeğinde, sizi onlara üstün kıldıktan sonra onların ellerini sizden, sizin ellerinizi onlardan çeken O'dur."
+    },
+    {
+     "rol": "anlatici",
+     "tr": "O gece kan dökülseydi antlaşma olmayacaktı. Ve antlaşmadan iki yıl sonra Mekke kansız fethedilecekti."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": []
+ },
+ {
+  "ders": 925,
   "baslik": "Filizini çıkaran ekin gibi",
   "aciklama": [
    {
@@ -489806,7 +492402,7 @@
   ]
  },
  {
-  "ders": 920,
+  "ders": 926,
   "baslik": "Şahit, müjdeci ve uyarıcı",
   "aciklama": [
    {
@@ -490156,7 +492752,7 @@
   "ornekler": []
  },
  {
-  "ders": 921,
+  "ders": 927,
   "baslik": "Hak geldi, batıl yıkıldı",
   "aciklama": [
    {
@@ -490530,7 +493126,7 @@
   "ornekler": []
  },
  {
-  "ders": 922,
+  "ders": 928,
   "baslik": "Allah bize yeter: hasbunallah",
   "aciklama": [
    {
@@ -490909,7 +493505,7 @@
   "ornekler": []
  },
  {
-  "ders": 923,
+  "ders": 929,
   "baslik": "Düşündü, ölçtü, biçti: Velid ve Kur'an",
   "aciklama": [
    {
@@ -491270,441 +493866,7 @@
   "ornekler": []
  },
  {
-  "ders": 924,
-  "pekistirme": true,
-  "baslik": "Tekrar 84: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Bize ne var? Müminlere müjde. Köre, topala, hastaya vebal yok. Bırakın da size uyalım. Hayber. Rüya gerçek oldu. Filizini çıkaran ekin gibi. Şahit, müjdeci ve uyarıcı. Hak geldi, batıl yıkıldı. Allah bize yeter. Düşündü, ölçtü, biçti."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "خَالِدٌ",
-    "tr": "ebedî kalan"
-   },
-   {
-    "ar": "دُعِيَ",
-    "tr": "çağrıldı"
-   },
-   {
-    "ar": "قَلِيلٌ",
-    "tr": "az"
-   },
-   {
-    "ar": "قَدِيرٌ",
-    "tr": "her şeye gücü yeten"
-   },
-   {
-    "ar": "شَهِيدٌ",
-    "tr": "şahit"
-   },
-   {
-    "ar": "وَجْهٌ",
-    "tr": "yüz"
-   },
-   {
-    "ar": "نَذِيرٌ",
-    "tr": "uyarıcı"
-   },
-   {
-    "ar": "حَقٌّ",
-    "tr": "hak, gerçek"
-   },
-   {
-    "ar": "فَضْلٌ",
-    "tr": "lütuf, bol ihsan"
-   },
-   {
-    "ar": "كَذَّبَ",
-    "tr": "yalanladı"
-   },
-   {
-    "ar": "مُبِينٌ",
-    "tr": "apaçık"
-   },
-   {
-    "ar": "عَزِيزٌ",
-    "tr": "şanlı, güçlü"
-   },
-   {
-    "ar": "أَلِيمٌ",
-    "tr": "acı veren"
-   },
-   {
-    "ar": "نَهْرٌ",
-    "tr": "ırmak"
-   },
-   {
-    "ar": "قَاتَلَ",
-    "tr": "savaştı"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "كَفَّرَ اللّٰهُ عَنْهُ سَيِّئَاتِهِ.",
-     "tr": "Allah onun kötülüklerini örttü.",
-     "soru": {
-      "ar": "مَاذَا كَفَّرَ؟",
-      "tr": "Neyi örttü?"
-     }
-    },
-    "simdi": {
-     "ar": "يُكَفِّرُ عَنْكُمْ سَيِّئَاتِكُمْ.",
-     "tr": "Kötülüklerinizi örtüyor.",
-     "soru": {
-      "ar": "مَاذَا يُكَفِّرُ؟",
-      "tr": "Neyi örtüyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُكَفِّرُ عَنَّا ذُنُوبَنَا.",
-     "tr": "Günahlarımızı örtecek.",
-     "soru": {
-      "ar": "مَاذَا سَيُكَفِّرُ؟",
-      "tr": "Neyi örtecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "مَرِضَ فَلَمْ يَخْرُجْ.",
-     "tr": "Hastalandı ve çıkmadı.",
-     "soru": {
-      "ar": "لِمَاذَا لَمْ يَخْرُجْ؟",
-      "tr": "Niçin çıkmadı?"
-     }
-    },
-    "simdi": {
-     "ar": "لَيْسَ عَلَى الْمَرِيضِ حَرَجٌ.",
-     "tr": "Hastaya vebal yok.",
-     "soru": {
-      "ar": "عَلَى مَنْ لَيْسَ حَرَجٌ؟",
-      "tr": "Kime vebal yok?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُكْتَبُ لَهُ أَجْرُهُ.",
-     "tr": "Onun sevabı yazılacak.",
-     "soru": {
-      "ar": "مَاذَا سَيُكْتَبُ؟",
-      "tr": "Ne yazılacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "ذَرْهُمْ.",
-     "tr": "Onları bırak.",
-     "soru": {
-      "ar": "مَاذَا أَفْعَلُ بِهِمْ؟",
-      "tr": "Onlarla ne yapayım?"
-     }
-    },
-    "simdi": {
-     "ar": "ذَرُونَا نَتَّبِعْكُمْ.",
-     "tr": "Bırakın da size uyalım.",
-     "soru": {
-      "ar": "مَاذَا يَطْلُبُونَ؟",
-      "tr": "Ne istiyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ تَتَّبِعُونَا.",
-     "tr": "Bize uymayacaksınız.",
-     "soru": {
-      "ar": "هَلْ سَنَتَّبِعُكُمْ؟",
-      "tr": "Size uyacak mıyız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَحَاطَ بِهِمُ الْجَيْشُ.",
-     "tr": "Ordu onları kuşattı.",
-     "soru": {
-      "ar": "مَنْ أَحَاطَ بِهِمْ؟",
-      "tr": "Onları kim kuşattı?"
-     }
-    },
-    "simdi": {
-     "ar": "اللّٰهُ يُحِيطُ بِكُلِّ شَيْءٍ.",
-     "tr": "Allah her şeyi kuşatır.",
-     "soru": {
-      "ar": "بِمَاذَا يُحِيطُ؟",
-      "tr": "Neyi kuşatır?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُحِيطُ بِالْحِصْنِ.",
-     "tr": "Kaleyi kuşatacağız.",
-     "soru": {
-      "ar": "بِمَاذَا سَتُحِيطُونَ؟",
-      "tr": "Neyi kuşatacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "كَفَى بِاللّٰهِ شَهِيدًا.",
-     "tr": "Şahit olarak Allah yeter.",
-     "soru": {
-      "ar": "مَنْ يَكْفِي؟",
-      "tr": "Kim yeter?"
-     }
-    },
-    "simdi": {
-     "ar": "يَكْفِينَا اللّٰهُ.",
-     "tr": "Allah bize yeter.",
-     "soru": {
-      "ar": "مَنْ يَكْفِيكُمْ؟",
-      "tr": "Size kim yeter?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَكْفِيكَهُمُ اللّٰهُ.",
-     "tr": "Allah onlara karşı sana yetecek.",
-     "soru": {
-      "ar": "مَنْ سَيَكْفِينِي؟",
-      "tr": "Bana kim yetecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "آزَرَهُ أَصْحَابُهُ.",
-     "tr": "Arkadaşları onu destekledi.",
-     "soru": {
-      "ar": "مَنْ آزَرَهُ؟",
-      "tr": "Onu kim destekledi?"
-     }
-    },
-    "simdi": {
-     "ar": "يُؤَازِرُ الْمُؤْمِنُ أَخَاهُ.",
-     "tr": "Mümin kardeşini destekler.",
-     "soru": {
-      "ar": "مَنْ يُؤَازِرُ؟",
-      "tr": "Kimi destekler?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُؤَازِرُكَ.",
-     "tr": "Seni destekleyeceğiz.",
-     "soru": {
-      "ar": "هَلْ سَتُؤَازِرُونَنِي؟",
-      "tr": "Beni destekleyecek misiniz?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "عَفَا وَصَفَحَ.",
-     "tr": "Affetti ve hoş gördü.",
-     "soru": {
-      "ar": "مَاذَا فَعَلَ؟",
-      "tr": "Ne yaptı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَعْفُو وَيَصْفَحُ.",
-     "tr": "Affeder ve hoş görür.",
-     "soru": {
-      "ar": "مَاذَا يَفْعَلُ؟",
-      "tr": "Ne yapar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَعْفُو وَنَصْفَحُ.",
-     "tr": "Affedip hoş göreceğiz.",
-     "soru": {
-      "ar": "مَاذَا سَتَفْعَلُونَ؟",
-      "tr": "Ne yapacaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "عَفَا عَنْ أَهْلِ مَكَّةَ.",
-     "tr": "Mekke halkını affetti.",
-     "soru": {
-      "ar": "عَمَّنْ عَفَا؟",
-      "tr": "Kimi affetti?"
-     }
-    },
-    "simdi": {
-     "ar": "يَعْفُو عَنْ أَهْلِ مَكَّةَ.",
-     "tr": "Mekke halkını affediyor.",
-     "soru": {
-      "ar": "عَمَّنْ يَعْفُو؟",
-      "tr": "Kimi affediyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَعْفُو عَنْ أَهْلِ مَكَّةَ.",
-     "tr": "Mekke halkını affedecek.",
-     "soru": {
-      "ar": "عَمَّنْ سَيَعْفُو؟",
-      "tr": "Kimi affedecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "كَفَانَا اللّٰهُ.",
-     "tr": "Allah bize yetti.",
-     "soru": {
-      "ar": "مَنْ كَفَاكُمْ؟",
-      "tr": "Size kim yetti?"
-     }
-    },
-    "simdi": {
-     "ar": "يَكْفِينَا اللّٰهُ.",
-     "tr": "Allah bize yeter.",
-     "soru": {
-      "ar": "مَنْ يَكْفِيكُمْ؟",
-      "tr": "Size kim yeter?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَكْفِيكَهُمُ اللّٰهُ.",
-     "tr": "Allah onlara karşı sana yetecek.",
-     "soru": {
-      "ar": "مَنْ سَيَكْفِينِي؟",
-      "tr": "Bana kim yetecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "قَالُوا هٰذَا سِحْرٌ.",
-     "tr": "Bu sihirdir, dediler.",
-     "soru": {
-      "ar": "مَاذَا قَالُوا؟",
-      "tr": "Ne dediler?"
-     }
-    },
-    "simdi": {
-     "ar": "يَقُولُونَ إِنَّهُ سِحْرٌ يُؤْثَرُ.",
-     "tr": "Bunun aktarılan bir sihir olduğunu söylüyorlar.",
-     "soru": {
-      "ar": "مَاذَا يَقُولُونَ؟",
-      "tr": "Ne diyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَعْلَمُونَ أَنَّهُ الْحَقُّ.",
-     "tr": "Onun hak olduğunu bilecekler.",
-     "soru": {
-      "ar": "مَاذَا سَيَعْلَمُونَ؟",
-      "tr": "Ne bilecekler?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "الظَّانِّينَ بِاللّٰهِ ظَنَّ السَّوْءِ.",
-    "tr": "Allah hakkında kötü zanda bulunanlar."
-   },
-   {
-    "ar": "وَلَا عَلَى الْأَعْرَجِ حَرَجٌ وَلَا عَلَى الْمَرِيضِ حَرَجٌ.",
-    "tr": "Topala da vebal yok, hastaya da."
-   },
-   {
-    "ar": "يُرِيدُونَ أَنْ يُبَدِّلُوا كَلَامَ اللّٰهِ.",
-    "tr": "Allah'ın sözünü değiştirmek istiyorlar."
-   },
-   {
-    "ar": "وَأُخْرَى لَمْ تَقْدِرُوا عَلَيْهَا قَدْ أَحَاطَ اللّٰهُ بِهَا.",
-    "tr": "Güç yetiremediğiniz başkalarını da Allah kuşatmıştır."
-   },
-   {
-    "ar": "فَجَعَلَ مِنْ دُونِ ذٰلِكَ فَتْحًا قَرِيبًا.",
-    "tr": "Bundan önce de yakın bir fetih verdi."
-   },
-   {
-    "ar": "سِيمَاهُمْ فِي وُجُوهِهِمْ مِنْ أَثَرِ السُّجُودِ.",
-    "tr": "Nişanları yüzlerinde, secde izindendir."
-   },
-   {
-    "ar": "لَيْسَ بِفَظٍّ وَلَا غَلِيظٍ وَلَا سَخَّابٍ فِي الْأَسْوَاقِ.",
-    "tr": "Ne kabadır ne katı ne de çarşılarda bağırıp çağıran."
-   },
-   {
-    "ar": "إِنَّ الْبَاطِلَ كَانَ زَهُوقًا.",
-    "tr": "Batıl zaten yok olmaya mahkûmdur."
-   },
-   {
-    "ar": "وَمَكَرُوا وَمَكَرَ اللّٰهُ وَاللّٰهُ خَيْرُ الْمَاكِرِينَ.",
-    "tr": "Onlar plan kurdu, Allah da plan kurdu; Allah plan kuranların en hayırlısıdır."
-   },
-   {
-    "ar": "فَقَالَ إِنْ هٰذَا إِلَّا سِحْرٌ يُؤْثَرُ.",
-    "tr": "Ve: bu ancak aktarılan bir sihirdir, dedi."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Hudeybiye dönüşü, gece. Peygamberimiz bir süredir susuyor. Sonra sahabilere dönüyor: bu gece bana, üzerine güneşin doğduğu her şeyden daha sevimli bir sure indi, diyor.",
-   "satirlar": [
-    {
-     "rol": "nebi",
-     "ar": "إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا، لِيَغْفِرَ لَكَ اللّٰهُ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ.",
-     "tr": "Şüphesiz biz sana apaçık bir fetih verdik; Allah senin geçmiş ve gelecek günahını bağışlasın diye."
-    },
-    {
-     "rol": "sahabi",
-     "ar": "هَنِيئًا مَرِيئًا يَا رَسُولَ اللّٰهِ!",
-     "tr": "Afiyet olsun, gönlün hoş olsun, ey Allah'ın Resulü!"
-    },
-    {
-     "rol": "sahabi2",
-     "ar": "قَدْ بَيَّنَ اللّٰهُ لَكَ مَاذَا يَفْعَلُ بِكَ، فَمَاذَا يَفْعَلُ بِنَا؟",
-     "tr": "Allah sana ne yapacağını açıkladı; peki bize ne yapacak?"
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Ve arkasından cevap iniyor."
-    },
-    {
-     "rol": "ayet",
-     "ar": "لِيُدْخِلَ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ جَنَّاتٍ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا.",
-     "tr": "Mümin erkekleri ve kadınları altlarından ırmaklar akan cennetlere, orada ebedî kalmak üzere koymak için."
-    },
-    {
-     "rol": "ayet",
-     "ar": "وَكَانَ ذٰلِكَ عِنْدَ اللّٰهِ فَوْزًا عَظِيمًا.",
-     "tr": "Bu, Allah katında büyük bir kurtuluştur."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Sahabilerin yüzü aydınlanıyor. Yenilgi sandıkları yolun sonunda, hem Peygamberlerine hem kendilerine müjde vardı."
-    }
-   ]
-  },
-  "ayetler": [],
-  "ornekler": [
-   {
-    "s": 26,
-    "a": 219,
-    "k": 3,
-    "ezber": false,
-    "yasin": false,
-    "ar": "ٱلسَّٰجِدِينَ",
-    "tr": "secde eden",
-    "ayni": false,
-    "yazi": "وَتَقَلُّبَكَ فِى ٱلسَّٰجِدِينَ"
-   }
-  ]
- },
- {
-  "ders": 925,
+  "ders": 930,
   "baslik": "Sanat, el emeği: Davud ve demir",
   "aciklama": [
    {
@@ -492055,7 +494217,7 @@
   "ornekler": []
  },
  {
-  "ders": 926,
+  "ders": 931,
   "baslik": "Karınca konuştu",
   "aciklama": [
    {
@@ -492397,7 +494559,7 @@
   "ornekler": []
  },
  {
-  "ders": 927,
+  "ders": 932,
   "baslik": "Kardeş kardeşe: Âdem'in iki oğlu",
   "aciklama": [
    {
@@ -492741,7 +494903,7 @@
   "ornekler": []
  },
  {
-  "ders": 928,
+  "ders": 933,
   "baslik": "Yetim, yoksul ve paylaşmak",
   "aciklama": [
    {
@@ -493111,7 +495273,7 @@
   "ornekler": []
  },
  {
-  "ders": 929,
+  "ders": 934,
   "baslik": "Onlara öf bile deme: anne baba ve akraba",
   "aciklama": [
    {
@@ -493507,7 +495669,448 @@
   "ornekler": []
  },
  {
-  "ders": 930,
+  "ders": 935,
+  "pekistirme": true,
+  "baslik": "Tekrar 85: son on dersin özeti",
+  "aciklama": [
+   {
+    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
+   },
+   {
+    "tr": "Son on derste öğrendiklerin bir arada."
+   },
+   {
+    "tr": "Son on dersin konuları. Filizini çıkaran ekin gibi. Şahit, müjdeci ve uyarıcı. Hak geldi, batıl yıkıldı. Allah bize yeter. Düşündü, ölçtü, biçti. Sanat, el emeği. Karınca konuştu. Kardeş kardeşe. Yetim, yoksul ve paylaşmak. Onlara öf bile deme."
+   }
+  ],
+  "kelimeler": [
+   {
+    "ar": "وَجْهٌ",
+    "tr": "yüz"
+   },
+   {
+    "ar": "نَذِيرٌ",
+    "tr": "uyarıcı"
+   },
+   {
+    "ar": "حَقٌّ",
+    "tr": "hak, gerçek"
+   },
+   {
+    "ar": "فَضْلٌ",
+    "tr": "lütuf, bol ihsan"
+   },
+   {
+    "ar": "كَذَّبَ",
+    "tr": "yalanladı"
+   },
+   {
+    "ar": "حَكَمَ",
+    "tr": "hüküm verdi"
+   },
+   {
+    "ar": "نِعْمَةٌ",
+    "tr": "nimet"
+   },
+   {
+    "ar": "اتَّقَى",
+    "tr": "sakındı, takva sahibi oldu"
+   },
+   {
+    "ar": "أَنْفَقَ",
+    "tr": "harcadı, infak etti"
+   },
+   {
+    "ar": "يَدٌ",
+    "tr": "el"
+   },
+   {
+    "ar": "مُبِينٌ",
+    "tr": "apaçık"
+   },
+   {
+    "ar": "عَزِيزٌ",
+    "tr": "şanlı, güçlü"
+   },
+   {
+    "ar": "نَهَرَ",
+    "tr": "azarladı"
+   },
+   {
+    "ar": "سُوءٌ",
+    "tr": "kötülük"
+   },
+   {
+    "ar": "زَادَ",
+    "tr": "artırdı"
+   }
+  ],
+  "cumleler": [
+   {
+    "gecmis": {
+     "ar": "رَكَعُوا وَسَجَدُوا.",
+     "tr": "Rükû ve secde ettiler.",
+     "soru": {
+      "ar": "مَاذَا فَعَلُوا؟",
+      "tr": "Ne yaptılar?"
+     }
+    },
+    "simdi": {
+     "ar": "تَرَاهُمْ رُكَّعًا سُجَّدًا.",
+     "tr": "Onları rükû ve secde ederken görürsün.",
+     "soru": {
+      "ar": "كَيْفَ تَرَاهُمْ؟",
+      "tr": "Onları nasıl görürsün?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنَرْكَعُ مَعَ الرَّاكِعِينَ.",
+     "tr": "Rükû edenlerle birlikte rükû edeceğiz.",
+     "soru": {
+      "ar": "مَعَ مَنْ سَتَرْكَعُونَ؟",
+      "tr": "Kimlerle rükû edeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَرْسَلَهُ اللّٰهُ مُبَشِّرًا وَنَذِيرًا.",
+     "tr": "Allah onu müjdeci ve uyarıcı olarak gönderdi.",
+     "soru": {
+      "ar": "كَيْفَ أَرْسَلَهُ؟",
+      "tr": "Onu nasıl gönderdi?"
+     }
+    },
+    "simdi": {
+     "ar": "يُبَشِّرُ الْمُؤْمِنِينَ.",
+     "tr": "Müminleri müjdeliyor.",
+     "soru": {
+      "ar": "مَنْ يُبَشِّرُ؟",
+      "tr": "Kimi müjdeliyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُبَشِّرُ النَّاسَ بِالْخَيْرِ.",
+     "tr": "İnsanlara hayrı müjdeleyeceğiz.",
+     "soru": {
+      "ar": "بِمَاذَا سَتُبَشِّرُونَهُمْ؟",
+      "tr": "Onlara neyi müjdeleyeceksiniz?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "فَتَحَ اللّٰهُ مَكَّةَ لِلْمُسْلِمِينَ.",
+     "tr": "Allah Mekke'yi Müslümanlara açtı.",
+     "soru": {
+      "ar": "مَاذَا فَتَحَ؟",
+      "tr": "Neyi açtı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَفْتَحُ اللّٰهُ لِمَنْ يَشَاءُ.",
+     "tr": "Allah dilediğine açar.",
+     "soru": {
+      "ar": "لِمَنْ يَفْتَحُ؟",
+      "tr": "Kime açar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَفْتَحُ اللّٰهُ لَكُمْ.",
+     "tr": "Allah size açacak.",
+     "soru": {
+      "ar": "لِمَنْ سَيَفْتَحُ؟",
+      "tr": "Kime açacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "جَمَعُوا لَنَا جَيْشًا كَبِيرًا.",
+     "tr": "Bize karşı büyük bir ordu topladılar.",
+     "soru": {
+      "ar": "مَاذَا جَمَعُوا؟",
+      "tr": "Ne topladılar?"
+     }
+    },
+    "simdi": {
+     "ar": "يَجْمَعُونَ لَنَا جَيْشًا.",
+     "tr": "Bize karşı bir ordu topluyorlar.",
+     "soru": {
+      "ar": "مَاذَا يَجْمَعُونَ؟",
+      "tr": "Ne topluyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَجْمَعُ اللّٰهُ النَّاسَ يَوْمَ الْقِيَامَةِ.",
+     "tr": "Allah insanları kıyamet günü toplayacak.",
+     "soru": {
+      "ar": "مَتَى سَيَجْمَعُهُمْ؟",
+      "tr": "Onları ne zaman toplayacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "فَكَّرَ طَوِيلًا.",
+     "tr": "Uzun uzun düşündü.",
+     "soru": {
+      "ar": "كَيْفَ فَكَّرَ؟",
+      "tr": "Nasıl düşündü?"
+     }
+    },
+    "simdi": {
+     "ar": "يُفَكِّرُ فِي الْأَمْرِ.",
+     "tr": "İşi düşünüyor.",
+     "soru": {
+      "ar": "فِيمَ يُفَكِّرُ؟",
+      "tr": "Neyi düşünüyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَأُفَكِّرُ قَبْلَ أَنْ أَتَكَلَّمَ.",
+     "tr": "Konuşmadan önce düşüneceğim.",
+     "soru": {
+      "ar": "مَتَى سَتُفَكِّرُ؟",
+      "tr": "Ne zaman düşüneceksin?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "صَنَعَ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
+     "tr": "Davud demirden zırh yaptı.",
+     "soru": {
+      "ar": "مَاذَا صَنَعَ دَاوُدُ؟",
+      "tr": "Davud ne yaptı?"
+     }
+    },
+    "simdi": {
+     "ar": "يَصْنَعُ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
+     "tr": "Davud demirden zırh yapıyor.",
+     "soru": {
+      "ar": "مَاذَا يَصْنَعُ دَاوُدُ؟",
+      "tr": "Davud ne yapıyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيَصْنَعُ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
+     "tr": "Davud demirden zırh yapacak.",
+     "soru": {
+      "ar": "مَاذَا سَيَصْنَعُ دَاوُدُ؟",
+      "tr": "Davud ne yapacak?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "دَخَلَتِ النَّمْلَةُ مَسْكَنَهَا.",
+     "tr": "Karınca yuvasına girdi.",
+     "soru": {
+      "ar": "أَيْنَ دَخَلَتِ النَّمْلَةُ؟",
+      "tr": "Karınca nereye girdi?"
+     }
+    },
+    "simdi": {
+     "ar": "تَدْخُلُ النَّمْلَةُ مَسْكَنَهَا.",
+     "tr": "Karınca yuvasına giriyor.",
+     "soru": {
+      "ar": "أَيْنَ تَدْخُلُ؟",
+      "tr": "Nereye giriyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَتَدْخُلُ النَّمْلَةُ مَسْكَنَهَا.",
+     "tr": "Karınca yuvasına girecek.",
+     "soru": {
+      "ar": "أَيْنَ سَتَدْخُلُ؟",
+      "tr": "Nereye girecek?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "قَرَّبَا قُرْبَانًا.",
+     "tr": "İkisi de birer kurban sundu.",
+     "soru": {
+      "ar": "مَاذَا قَرَّبَا؟",
+      "tr": "Ne sundular?"
+     }
+    },
+    "simdi": {
+     "ar": "يُقَرِّبَانِ قُرْبَانًا.",
+     "tr": "İkisi kurban sunuyor.",
+     "soru": {
+      "ar": "مَاذَا يُقَرِّبَانِ؟",
+      "tr": "Ne sunuyorlar?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَيُقَرِّبَانِ قُرْبَانًا.",
+     "tr": "İkisi kurban sunacak.",
+     "soru": {
+      "ar": "مَاذَا سَيُقَرِّبَانِ؟",
+      "tr": "Ne sunacaklar?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَطْعَمْنَا الْمِسْكِينَ.",
+     "tr": "Yoksulu doyurduk.",
+     "soru": {
+      "ar": "مَنْ أَطْعَمْتُمْ؟",
+      "tr": "Kimi doyurdunuz?"
+     }
+    },
+    "simdi": {
+     "ar": "نُطْعِمُ الْمِسْكِينَ.",
+     "tr": "Yoksulu doyuruyoruz.",
+     "soru": {
+      "ar": "مَنْ تُطْعِمُونَ؟",
+      "tr": "Kimi doyuruyorsunuz?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَنُطْعِمُ الْمِسْكِينَ.",
+     "tr": "Yoksulu doyuracağız.",
+     "soru": {
+      "ar": "مَنْ سَتُطْعِمُونَ؟",
+      "tr": "Kimi doyuracaksınız?"
+     }
+    }
+   },
+   {
+    "gecmis": {
+     "ar": "أَحْسَنَ إِلَى وَالِدَيْهِ.",
+     "tr": "Anne babasına iyilik etti.",
+     "soru": {
+      "ar": "إِلَى مَنْ أَحْسَنَ؟",
+      "tr": "Kime iyilik etti?"
+     }
+    },
+    "simdi": {
+     "ar": "يُحْسِنُ إِلَى وَالِدَيْهِ.",
+     "tr": "Anne babasına iyilik ediyor.",
+     "soru": {
+      "ar": "إِلَى مَنْ يُحْسِنُ؟",
+      "tr": "Kime iyilik ediyor?"
+     }
+    },
+    "gelecek": {
+     "ar": "سَأُحْسِنُ إِلَى وَالِدَيَّ.",
+     "tr": "Anne babama iyilik edeceğim.",
+     "soru": {
+      "ar": "إِلَى مَنْ سَتُحْسِنُ؟",
+      "tr": "Kime iyilik edeceksin?"
+     }
+    }
+   }
+  ],
+  "kaliplar": [
+   {
+    "ar": "كَزَرْعٍ أَخْرَجَ شَطْأَهُ فَآزَرَهُ.",
+    "tr": "Filizini çıkarıp destekleyen bir ekin gibi."
+   },
+   {
+    "ar": "وَلَا يَدْفَعُ بِالسَّيِّئَةِ السَّيِّئَةَ وَلٰكِنْ يَعْفُو وَيَغْفِرُ.",
+    "tr": "Kötülüğe kötülükle karşılık vermez; affeder ve bağışlar."
+   },
+   {
+    "ar": "لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ.",
+    "tr": "Bugün size kınama yok."
+   },
+   {
+    "ar": "وَمَنْ يَتَوَكَّلْ عَلَى اللّٰهِ فَهُوَ حَسْبُهُ.",
+    "tr": "Kim Allah'a dayanırsa O ona yeter."
+   },
+   {
+    "ar": "إِنْ هٰذَا إِلَّا قَوْلُ الْبَشَرِ.",
+    "tr": "Bu ancak bir insan sözüdür."
+   },
+   {
+    "ar": "فَتَبَسَّمَ ضَاحِكًا.",
+    "tr": "Gülümseyerek tebessüm etti."
+   },
+   {
+    "ar": "هٰذَا مِنْ فَضْلِ رَبِّي.",
+    "tr": "Bu Rabbimin lütfundandır."
+   },
+   {
+    "ar": "مَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا.",
+    "tr": "Kim bir canı yaşatırsa bütün insanları yaşatmış gibidir."
+   },
+   {
+    "ar": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ.",
+    "tr": "Namazı kılın, zekâtı verin."
+   },
+   {
+    "ar": "وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا.",
+    "tr": "De ki: Rabbim, onlar beni küçükken nasıl yetiştirdilerse sen de onlara merhamet et."
+   }
+  ],
+  "sahne": {
+   "giris": "Hatırlıyor musun? Medine'nin dışında bir buğday tarlası. Yaşlı bir sahabi torunuyla tarlada yürüyor. Yeni çıkmış filizlerin arasında duruyor.",
+   "satirlar": [
+    {
+     "rol": "ibn",
+     "ar": "يَا جَدِّي، لِمَاذَا تَبْتَسِمُ لِلزَّرْعِ؟",
+     "tr": "Dedeciğim, ekine neden gülümsüyorsun?"
+    },
+    {
+     "rol": "sheikh",
+     "ar": "يُذَكِّرُنِي بِأَوَّلِ الْإِسْلَامِ.",
+     "tr": "Bana İslam'ın başlangıcını hatırlatıyor."
+    },
+    {
+     "rol": "sheikh",
+     "ar": "كَانَ رَسُولُ اللّٰهِ وَحْدَهُ، كَشَطْءٍ وَاحِدٍ. ثُمَّ آمَنَتْ خَدِيجَةُ، وَأَبُو بَكْرٍ، وَعَلِيٌّ، وَزَيْدٌ.",
+     "tr": "Resulullah tek başınaydı, tek bir filiz gibi. Sonra Hatice, Ebu Bekir, Ali ve Zeyd iman etti."
+    },
+    {
+     "rol": "sheikh",
+     "ar": "فَآزَرُوهُ، ثُمَّ كَثُرُوا وَقَوُوا، حَتَّى اسْتَوَى الْإِسْلَامُ عَلَى سُوقِهِ.",
+     "tr": "Onu desteklediler; sonra çoğalıp güçlendiler; sonunda İslam sapları üstünde doğruldu."
+    },
+    {
+     "rol": "ibn",
+     "ar": "وَأَيْنَ هٰذَا فِي الْقُرْآنِ؟",
+     "tr": "Bu Kur'an'da nerede?"
+    },
+    {
+     "rol": "sheikh",
+     "ar": "فِي آخِرِ سُورَةِ الْفَتْحِ، وَقَدْ ذَكَرَهُ اللّٰهُ فِي التَّوْرَاةِ وَالْإِنْجِيلِ قَبْلَ أَنْ يُولَدَ.",
+     "tr": "Fetih suresinin sonunda; Allah onu daha doğmadan Tevrat'ta ve İncil'de anmıştı."
+    },
+    {
+     "rol": "ayet",
+     "ar": "مُحَمَّدٌ رَسُولُ اللّٰهِ وَالَّذِينَ مَعَهُ أَشِدَّاءُ عَلَى الْكُفَّارِ رُحَمَاءُ بَيْنَهُمْ تَرَاهُمْ رُكَّعًا سُجَّدًا.",
+     "tr": "Muhammed Allah'ın elçisidir; beraberindekiler kâfirlere karşı çetin, kendi aralarında merhametlidir; onları rükû ve secde ederken görürsün."
+    },
+    {
+     "rol": "ayet",
+     "ar": "كَزَرْعٍ أَخْرَجَ شَطْأَهُ فَآزَرَهُ فَاسْتَغْلَظَ فَاسْتَوَى عَلَى سُوقِهِ يُعْجِبُ الزُّرَّاعَ.",
+     "tr": "Filizini çıkarıp destekleyen, kalınlaşıp sapları üstünde doğrulan ve çiftçilerin hoşuna giden bir ekin gibi."
+    }
+   ]
+  },
+  "ayetler": [],
+  "ornekler": [
+   {
+    "s": 26,
+    "a": 219,
+    "k": 3,
+    "ezber": false,
+    "yasin": false,
+    "ar": "ٱلسَّٰجِدِينَ",
+    "tr": "secde eden",
+    "ayni": false,
+    "yazi": "وَتَقَلُّبَكَ فِى ٱلسَّٰجِدِينَ"
+   }
+  ]
+ },
+ {
+  "ders": 936,
   "baslik": "Namazından gafil olanlar: Mâûn",
   "aciklama": [
    {
@@ -493870,7 +496473,7 @@
   "ornekler": []
  },
  {
-  "ders": 931,
+  "ders": 937,
   "baslik": "Fil yılı",
   "aciklama": [
    {
@@ -494225,7 +496828,7 @@
   "ornekler": []
  },
  {
-  "ders": 932,
+  "ders": 938,
   "baslik": "Bir gece yolculuğu: İsra",
   "aciklama": [
    {
@@ -494616,7 +497219,7 @@
   "ornekler": []
  },
  {
-  "ders": 933,
+  "ders": 939,
   "baslik": "Ayetel Kürsi",
   "aciklama": [
    {
@@ -495113,7 +497716,7 @@
   "ornekler": []
  },
  {
-  "ders": 934,
+  "ders": 940,
   "baslik": "Fatiha: her kelimesini anlamak",
   "aciklama": [
    {
@@ -495506,448 +498109,6 @@
     ]
    }
   ],
-  "ornekler": []
- },
- {
-  "ders": 935,
-  "pekistirme": true,
-  "baslik": "Tekrar 85: son on dersin özeti",
-  "aciklama": [
-   {
-    "tr": "Bu bir tekrar dersi. Yeni kelime yok; son on derste duyduklarını karışık olarak yeniden duyacaksın."
-   },
-   {
-    "tr": "Son on derste öğrendiklerin bir arada."
-   },
-   {
-    "tr": "Son on dersin konuları. Sanat, el emeği. Karınca konuştu. Kardeş kardeşe. Yetim, yoksul ve paylaşmak. Onlara öf bile deme. Namazından gafil olanlar. Fil yılı. Bir gece yolculuğu. Ayetel Kürsi. Fatiha."
-   }
-  ],
-  "kelimeler": [
-   {
-    "ar": "حَكَمَ",
-    "tr": "hüküm verdi"
-   },
-   {
-    "ar": "نِعْمَةٌ",
-    "tr": "nimet"
-   },
-   {
-    "ar": "اتَّقَى",
-    "tr": "sakındı, takva sahibi oldu"
-   },
-   {
-    "ar": "أَنْفَقَ",
-    "tr": "harcadı, infak etti"
-   },
-   {
-    "ar": "حَقٌّ",
-    "tr": "hak"
-   },
-   {
-    "ar": "دَعَّ",
-    "tr": "itip kaktı"
-   },
-   {
-    "ar": "رَبٌّ",
-    "tr": "sahip, Rab"
-   },
-   {
-    "ar": "سَمِيعٌ",
-    "tr": "işiten"
-   },
-   {
-    "ar": "عَظِيمٌ",
-    "tr": "büyük"
-   },
-   {
-    "ar": "نَعْبُدُ",
-    "tr": "kulluk ederiz"
-   },
-   {
-    "ar": "أَرْسَلَ",
-    "tr": "gönderdi"
-   },
-   {
-    "ar": "يَدٌ",
-    "tr": "el"
-   },
-   {
-    "ar": "عَالَمِينَ",
-    "tr": "âlemler"
-   },
-   {
-    "ar": "نَهَرَ",
-    "tr": "azarladı"
-   },
-   {
-    "ar": "شَكَرَ",
-    "tr": "şükretti"
-   }
-  ],
-  "cumleler": [
-   {
-    "gecmis": {
-     "ar": "صَنَعَ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
-     "tr": "Davud demirden zırh yaptı.",
-     "soru": {
-      "ar": "مَاذَا صَنَعَ دَاوُدُ؟",
-      "tr": "Davud ne yaptı?"
-     }
-    },
-    "simdi": {
-     "ar": "يَصْنَعُ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
-     "tr": "Davud demirden zırh yapıyor.",
-     "soru": {
-      "ar": "مَاذَا يَصْنَعُ دَاوُدُ؟",
-      "tr": "Davud ne yapıyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيَصْنَعُ دَاوُدُ لَبُوسًا مِنَ الْحَدِيدِ.",
-     "tr": "Davud demirden zırh yapacak.",
-     "soru": {
-      "ar": "مَاذَا سَيَصْنَعُ دَاوُدُ؟",
-      "tr": "Davud ne yapacak?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "دَخَلَتِ النَّمْلَةُ مَسْكَنَهَا.",
-     "tr": "Karınca yuvasına girdi.",
-     "soru": {
-      "ar": "أَيْنَ دَخَلَتِ النَّمْلَةُ؟",
-      "tr": "Karınca nereye girdi?"
-     }
-    },
-    "simdi": {
-     "ar": "تَدْخُلُ النَّمْلَةُ مَسْكَنَهَا.",
-     "tr": "Karınca yuvasına giriyor.",
-     "soru": {
-      "ar": "أَيْنَ تَدْخُلُ؟",
-      "tr": "Nereye giriyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَتَدْخُلُ النَّمْلَةُ مَسْكَنَهَا.",
-     "tr": "Karınca yuvasına girecek.",
-     "soru": {
-      "ar": "أَيْنَ سَتَدْخُلُ؟",
-      "tr": "Nereye girecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "قَرَّبَا قُرْبَانًا.",
-     "tr": "İkisi de birer kurban sundu.",
-     "soru": {
-      "ar": "مَاذَا قَرَّبَا؟",
-      "tr": "Ne sundular?"
-     }
-    },
-    "simdi": {
-     "ar": "يُقَرِّبَانِ قُرْبَانًا.",
-     "tr": "İkisi kurban sunuyor.",
-     "soru": {
-      "ar": "مَاذَا يُقَرِّبَانِ؟",
-      "tr": "Ne sunuyorlar?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُقَرِّبَانِ قُرْبَانًا.",
-     "tr": "İkisi kurban sunacak.",
-     "soru": {
-      "ar": "مَاذَا سَيُقَرِّبَانِ؟",
-      "tr": "Ne sunacaklar?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَطْعَمْنَا الْمِسْكِينَ.",
-     "tr": "Yoksulu doyurduk.",
-     "soru": {
-      "ar": "مَنْ أَطْعَمْتُمْ؟",
-      "tr": "Kimi doyurdunuz?"
-     }
-    },
-    "simdi": {
-     "ar": "نُطْعِمُ الْمِسْكِينَ.",
-     "tr": "Yoksulu doyuruyoruz.",
-     "soru": {
-      "ar": "مَنْ تُطْعِمُونَ؟",
-      "tr": "Kimi doyuruyorsunuz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنُطْعِمُ الْمِسْكِينَ.",
-     "tr": "Yoksulu doyuracağız.",
-     "soru": {
-      "ar": "مَنْ سَتُطْعِمُونَ؟",
-      "tr": "Kimi doyuracaksınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَحْسَنَ إِلَى وَالِدَيْهِ.",
-     "tr": "Anne babasına iyilik etti.",
-     "soru": {
-      "ar": "إِلَى مَنْ أَحْسَنَ؟",
-      "tr": "Kime iyilik etti?"
-     }
-    },
-    "simdi": {
-     "ar": "يُحْسِنُ إِلَى وَالِدَيْهِ.",
-     "tr": "Anne babasına iyilik ediyor.",
-     "soru": {
-      "ar": "إِلَى مَنْ يُحْسِنُ؟",
-      "tr": "Kime iyilik ediyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَأُحْسِنُ إِلَى وَالِدَيَّ.",
-     "tr": "Anne babama iyilik edeceğim.",
-     "soru": {
-      "ar": "إِلَى مَنْ سَتُحْسِنُ؟",
-      "tr": "Kime iyilik edeceksin?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "سَهَوْتُ فِي صَلَاتِي.",
-     "tr": "Namazımda yanıldım.",
-     "soru": {
-      "ar": "أَيْنَ سَهَوْتَ؟",
-      "tr": "Nerede yanıldın?"
-     }
-    },
-    "simdi": {
-     "ar": "يَسْهُو عَنْ صَلَاتِهِ.",
-     "tr": "Namazından gafil oluyor.",
-     "soru": {
-      "ar": "عَمَّ يَسْهُو؟",
-      "tr": "Neden gafil oluyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ نَسْهُوَ عَنْ صَلَاتِنَا.",
-     "tr": "Namazımızdan gafil olmayacağız.",
-     "soru": {
-      "ar": "هَلْ سَتَسْهُونَ؟",
-      "tr": "Gafil olacak mısınız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "أَرَادَ أَبْرَهَةُ أَنْ يَهْدِمَ الْكَعْبَةَ.",
-     "tr": "Ebrehe Kâbe'yi yıkmak istedi.",
-     "soru": {
-      "ar": "مَاذَا أَرَادَ أَبْرَهَةُ؟",
-      "tr": "Ebrehe ne istedi?"
-     }
-    },
-    "simdi": {
-     "ar": "يُرِيدُ أَنْ يَهْدِمَ الْكَعْبَةَ.",
-     "tr": "Kâbe'yi yıkmak istiyor.",
-     "soru": {
-      "ar": "مَاذَا يُرِيدُ؟",
-      "tr": "Ne istiyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "لَنْ يَهْدِمَ الْكَعْبَةَ.",
-     "tr": "Kâbe'yi yıkamayacak.",
-     "soru": {
-      "ar": "هَلْ سَيَهْدِمُهَا؟",
-      "tr": "Onu yıkacak mı?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "سَافَرَ لَيْلًا.",
-     "tr": "Geceleyin yolculuk etti.",
-     "soru": {
-      "ar": "مَتَى سَافَرَ؟",
-      "tr": "Ne zaman yolculuk etti?"
-     }
-    },
-    "simdi": {
-     "ar": "يُسَافِرُ لَيْلًا.",
-     "tr": "Geceleyin yolculuk ediyor.",
-     "soru": {
-      "ar": "مَتَى يُسَافِرُ؟",
-      "tr": "Ne zaman yolculuk ediyor?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَيُسَافِرُ لَيْلًا.",
-     "tr": "Geceleyin yolculuk edecek.",
-     "soru": {
-      "ar": "مَتَى سَيُسَافِرُ؟",
-      "tr": "Ne zaman yolculuk edecek?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "نَامَ الطِّفْلُ.",
-     "tr": "Çocuk uyudu.",
-     "soru": {
-      "ar": "مَنْ نَامَ؟",
-      "tr": "Kim uyudu?"
-     }
-    },
-    "simdi": {
-     "ar": "يَنَامُ النَّاسُ وَاللّٰهُ لَا يَنَامُ.",
-     "tr": "İnsanlar uyur, Allah uyumaz.",
-     "soru": {
-      "ar": "مَنْ لَا يَنَامُ؟",
-      "tr": "Kim uyumaz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَنَامُ وَنَسْتَيْقِظُ.",
-     "tr": "Uyuyup uyanacağız.",
-     "soru": {
-      "ar": "مَاذَا سَنَفْعَلُ؟",
-      "tr": "Ne yapacağız?"
-     }
-    }
-   },
-   {
-    "gecmis": {
-     "ar": "حَمِدْنَا اللّٰهَ.",
-     "tr": "Allah'a hamdettik.",
-     "soru": {
-      "ar": "مَنْ حَمِدْتُمْ؟",
-      "tr": "Kime hamdettiniz?"
-     }
-    },
-    "simdi": {
-     "ar": "نَحْمَدُ اللّٰهَ.",
-     "tr": "Allah'a hamdediyoruz.",
-     "soru": {
-      "ar": "مَنْ تَحْمَدُونَ؟",
-      "tr": "Kime hamdediyorsunuz?"
-     }
-    },
-    "gelecek": {
-     "ar": "سَنَحْمَدُ اللّٰهَ.",
-     "tr": "Allah'a hamdedeceğiz.",
-     "soru": {
-      "ar": "مَنْ سَتَحْمَدُونَ؟",
-      "tr": "Kime hamdedeceksiniz?"
-     }
-    }
-   }
-  ],
-  "kaliplar": [
-   {
-    "ar": "فَتَبَسَّمَ ضَاحِكًا.",
-    "tr": "Gülümseyerek tebessüm etti."
-   },
-   {
-    "ar": "هٰذَا مِنْ فَضْلِ رَبِّي.",
-    "tr": "Bu Rabbimin lütfundandır."
-   },
-   {
-    "ar": "مَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا.",
-    "tr": "Kim bir canı yaşatırsa bütün insanları yaşatmış gibidir."
-   },
-   {
-    "ar": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ.",
-    "tr": "Namazı kılın, zekâtı verin."
-   },
-   {
-    "ar": "وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا.",
-    "tr": "De ki: Rabbim, onlar beni küçükken nasıl yetiştirdilerse sen de onlara merhamet et."
-   },
-   {
-    "ar": "وَيَمْنَعُونَ الْمَاعُونَ.",
-    "tr": "Ve küçük yardımı esirgerler."
-   },
-   {
-    "ar": "إِنَّ اللّٰهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
-    "tr": "Allah her şeye gücü yetendir."
-   },
-   {
-    "ar": "إِنْ كَانَ قَالَهُ فَقَدْ صَدَقَ.",
-    "tr": "Eğer o söylediyse, doğru söylemiştir."
-   },
-   {
-    "ar": "وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ.",
-    "tr": "Kürsüsü gökleri ve yeri kuşatmıştır."
-   },
-   {
-    "ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ.",
-    "tr": "Bizi dosdoğru yola ilet."
-   }
-  ],
-  "sahne": {
-   "giris": "Hatırlıyor musun? Davud peygamber hem kral hem demirci. Sesi öyle güzel ki Zebur'u okuduğunda dağlar ve kuşlar onunla tesbih ediyor. Bir gün iki adam ona davayla geliyor; yanında oğlu Süleyman var.",
-   "satirlar": [
-    {
-     "rol": "anlatici",
-     "tr": "Örsün sesi. Davud kızgın demiri eliyle bükerek halka halka zırh örüyor."
-    },
-    {
-     "rol": "rajul",
-     "ar": "يَا دَاوُدُ، غَنَمُ هٰذَا الرَّجُلِ أَكَلَتْ حَرْثِي!",
-     "tr": "Ey Davud, bu adamın koyunları ekinimi yedi!"
-    },
-    {
-     "rol": "davud",
-     "ar": "مَتَى؟",
-     "tr": "Ne zaman?"
-    },
-    {
-     "rol": "rajul",
-     "ar": "فِي اللَّيْلِ.",
-     "tr": "Gece."
-    },
-    {
-     "rol": "davud",
-     "ar": "فَالْغَنَمُ لَكَ.",
-     "tr": "O halde koyunlar senin."
-    },
-    {
-     "rol": "anlatici",
-     "tr": "Genç Süleyman söz istiyor."
-    },
-    {
-     "rol": "suleyman",
-     "ar": "يَا أَبَتِ، عِنْدِي حُكْمٌ آخَرُ.",
-     "tr": "Babacığım, bende başka bir hüküm var."
-    },
-    {
-     "rol": "suleyman",
-     "ar": "يَأْخُذُ هٰذَا الْغَنَمَ، فَيَشْرَبُ لَبَنَهَا، وَيَعْمَلُ ذَاكَ فِي الْحَرْثِ حَتَّى يَعُودَ كَمَا كَانَ.",
-     "tr": "Bu koyunları alsın, sütünden içsin; öteki de tarlada çalışsın, ekin eskisi gibi olana kadar."
-    },
-    {
-     "rol": "suleyman",
-     "ar": "ثُمَّ يَرْجِعُ كُلُّ شَيْءٍ إِلَى أَهْلِهِ.",
-     "tr": "Sonra her şey sahibine döner."
-    },
-    {
-     "rol": "davud",
-     "ar": "أَحْسَنْتَ يَا بُنَيَّ.",
-     "tr": "Güzel yaptın oğulcuğum."
-    },
-    {
-     "rol": "ayet",
-     "ar": "فَفَهَّمْنَاهَا سُلَيْمَانَ، وَكُلًّا آتَيْنَا حُكْمًا وَعِلْمًا.",
-     "tr": "Biz onu Süleyman'a anlattık. Her birine hüküm ve ilim verdik."
-    }
-   ]
-  },
-  "ayetler": [],
   "ornekler": []
  }
 ]
