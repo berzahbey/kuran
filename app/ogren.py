@@ -436,6 +436,11 @@ TASIYICI = "قَالَ"          # kaf öncesinde ses tam kapanır, kesim temiz 
 TASIYICI_TENVIN = "أَنَا"   # tenvinden sonra kaf gelirse nun genizden okunur (ihfâ); hemzede açık kalır (izhâr)
 _TENVINLI_SON = re.compile("[\u064b-\u064d]\u0651?$|\u064b[\u0627\u0649]$")
 _HAREKELI_SON = re.compile("[\u064e-\u0650]\u0651?$|" + _TENVINLI_SON.pattern)   # son harf harekeli ya da tenvinli
+# Sondaki uzun ses de durakta yutulur: رَأَى "ra's", عِيسَى "îs", دَرَسُوا "deras" duyulur. (Tek harf örnekleri ـَا gibi dışarıda.)
+_UZUN_SON = re.compile("^[^\u0640]*(?:\u064e\u0651?[\u0627\u0649]\u0670?|\u0622|\u064f\u0651?\u0648\u0627?|\u0650\u0651?\u064a)$")
+_DURAK = "\u0670?(?=\\s*(?:$|[.،,؛:!?؟]))"
+_ELIF_SON = re.compile("(?<=[\u064e\u064b\u0651])\u0649" + _DURAK)
+_VAV_SON = re.compile("(?<=[\u064f\u0651])\u0648\u0627" + _DURAK)
 # Ölçümde olağan taşıyıcıyla son sesi yanlış çıkan kelimeler ve doğru okutan taşıyıcıları
 TASIYICI_OZEL = {
     "غَارٌ بِمِنًى": "قَالَ", "أَمَلٌ": "قَالَ", "تَحْوِيلٌ": "قَالَ", "حَوَارِيٌّ": "قَالَ", "فَاعِلٌ": "قَالَ", "مِسْكِينًا ذَا مَتْرَبَةٍ": "قَالَ",
@@ -448,7 +453,12 @@ TASIYICI_OZEL = {
 DURAKTA = {"غَيْرَ", "أُفٍّ", "مَرْجُوٌّ", "غُدُوٌّ", "مُسْتَقَرٌّ", "مُسْتَقِرٌّ", "مُصَلٍّ"}
 LISTE_ARA = 0.45            # listede kelimeler arası sessizlik (saniye)
 
-def _gecmeli(x): return x not in DURAKTA and _HAREKELI_SON.search(x) is not None
+def _gecmeli(x): return x not in DURAKTA and (_HAREKELI_SON.search(x) or _UZUN_SON.search(x)) is not None
+
+def _durak_yazimi(metin, ad):
+    """Cümlede durağa gelen uzun sesin yutulmadığı yazım (yalnız sese gider, ekrana değil)."""
+    metin = _ELIF_SON.sub("\u0627", metin)
+    return _VAV_SON.sub("\u0648", metin) if ad.startswith("ar-SA-HamedNeural") else metin   # öbür sesler وا'yı doğru okur
 
 def _gecisli(metin):
     """Kelime ya da kelime listesiyse parçaları, cümleyse None (cümle sonunda durmak zaten doğru okuyuştur)."""
@@ -529,7 +539,9 @@ def ses_dosyasi(p) -> str:
             p = ar(p["metin"], True)    # kelime sesi yoksa makine sesiyle
     ad = _ses_adi(p)
     gecisli = _gecisli(p["metin"]) if p.get("dil") == "ar" and not p.get("rol") else None
-    anahtar = hashlib.sha1(f"{'g3' if gecisli else 'o1'}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
+    surum = "o1" if not gecisli else "g4" if any(_UZUN_SON.search(x) for x in gecisli) else "g3"
+    if p.get("dil") == "ar" and not gecisli: p = {**p, "metin": _durak_yazimi(p["metin"], ad)}
+    anahtar = hashlib.sha1(f"{surum}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
     yol = os.path.join(TTS_DIR, anahtar[:2], anahtar + ".mp3")
     if os.path.exists(yol): return yol
     os.makedirs(os.path.dirname(yol), exist_ok=True)
@@ -547,7 +559,7 @@ class Iptal(Exception): pass
 
 def uret(ogeler, ad, aralik, is_=None):
     """Turu tek MP3 yap: konuşmalar paralel üretilir, sessizliklerle birleştirilir."""
-    anahtar = hashlib.sha1(json.dumps(["o4", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
+    anahtar = hashlib.sha1(json.dumps(["o5", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
     out = os.path.join(TUR_DIR, f"{ad}-{anahtar}.mp3"); meta = out[:-4] + ".json"
     if os.path.exists(out) and os.path.exists(meta): return out, json.load(open(meta))
     parcalar = {}
