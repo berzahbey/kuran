@@ -446,11 +446,13 @@ TASIYICI_OZEL = {
     "غَارٌ بِمِنًى": "قَالَ", "أَمَلٌ": "قَالَ", "تَحْوِيلٌ": "قَالَ", "حَوَارِيٌّ": "قَالَ", "فَاعِلٌ": "قَالَ", "مِسْكِينًا ذَا مَتْرَبَةٍ": "قَالَ",
     "أَغْمَضَ": "أَنَا", "اِصْطَادَ": "أَنَا", "فَضَّلَ": "أَنَا", "زَرَابِيُّ": "أَنَا", "أُتْرِفَ": "أَنَا", "لِيَمِيزَ": "أَنَا",
     "حَبْلُ الْوَرِيدِ": "بَعْدَ", "آتُونِي زُبَرَ الْحَدِيدِ": "بَعْدَ",
-    "غَيْرِ": "كَانَ", "مَوْجٌ كَالْجِبَالِ": "كَانَ", "مُسْتَمِرٌّ": "كَانَ", "نَصْرَانِيٌّ": "كَانَ", "أُتْرُجٌّ": "كَانَ",
-    "تَحَدٍّ": "كَانَ", "مُتَوَفٍّ": "كَانَ", "هَمَّازٍ مَشَّاءٍ بِنَمِيمٍ": "قَالَ",
+    "غَيْرِ": "كَانَ", "مَوْجٌ كَالْجِبَالِ": "كَانَ",
+    "هَمَّازٍ مَشَّاءٍ بِنَمِيمٍ": "قَالَ",
 }
 # Hiçbir taşıyıcıyla son sesi güvenilir çıkmayanlar: yanlış hareke duyulmasın diye durak hâlinde (harekesiz) okunur
-DURAKTA = {"غَيْرَ", "أُفٍّ", "مَرْجُوٌّ", "غُدُوٌّ", "مُسْتَقَرٌّ", "مُسْتَقِرٌّ", "مُصَلٍّ"}
+DURAKTA = {"غَيْرَ"}
+# Şeddeli tenvini "-in" gibi okunanlar (غُدُوٌّ -> "guduvvin"): sese nun açıkça yazılarak gider (غُدُوُّنْ), ekrandaki yazı değişmez
+NUNLU = {"مُسْتَقَرٌّ", "مُسْتَقِرٌّ", "مُسْتَمِرٌّ", "أُتْرُجٌّ", "نَصْرَانِيٌّ", "غُدُوٌّ", "عُتُوٌّ", "مَرْجُوٌّ", "مُصَلٍّ", "مُتَوَفٍّ", "تَحَدٍّ", "أُفٍّ"}
 LISTE_ARA = 0.45            # listede kelimeler arası sessizlik (saniye)
 
 def _gecmeli(x): return x not in DURAKTA and (_HAREKELI_SON.search(x) or _UZUN_SON.search(x)) is not None
@@ -485,6 +487,8 @@ def _edge_gecisli(metin, ad, yavas):
     ad, *ek = ad.split("|")
     hiz = (-30 if yavas else -12) + (int(ek[1].rstrip("%")) if len(ek) > 1 else 0)
     tasiyici = TASIYICI_OZEL.get(metin) or (TASIYICI_TENVIN if _TENVINLI_SON.search(metin) else TASIYICI)
+    if metin in NUNLU:
+        metin = re.sub("[\u064c\u064d]", lambda m: "\u064f" if m[0] == "\u064c" else "\u0650", metin) + "\u0646\u0652"
     son = None
     for deneme in range(3):
         try:
@@ -539,7 +543,7 @@ def ses_dosyasi(p) -> str:
             p = ar(p["metin"], True)    # kelime sesi yoksa makine sesiyle
     ad = _ses_adi(p)
     gecisli = _gecisli(p["metin"]) if p.get("dil") == "ar" and not p.get("rol") else None
-    surum = "o1" if not gecisli else "g4" if any(_UZUN_SON.search(x) for x in gecisli) else "g3"
+    surum = "o1" if not gecisli else "g5" if any(x in NUNLU for x in gecisli) else "g4" if any(_UZUN_SON.search(x) for x in gecisli) else "g3"
     if p.get("dil") == "ar" and not gecisli: p = {**p, "metin": _durak_yazimi(p["metin"], ad)}
     anahtar = hashlib.sha1(f"{surum}|{ad}|{int(p.get('yavas', False))}|{p['metin']}".encode()).hexdigest()
     yol = os.path.join(TTS_DIR, anahtar[:2], anahtar + ".mp3")
@@ -559,7 +563,7 @@ class Iptal(Exception): pass
 
 def uret(ogeler, ad, aralik, is_=None):
     """Turu tek MP3 yap: konuşmalar paralel üretilir, sessizliklerle birleştirilir."""
-    anahtar = hashlib.sha1(json.dumps(["o5", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
+    anahtar = hashlib.sha1(json.dumps(["o6", aralik, AR_SES, TR_SES, KARI, ogeler], ensure_ascii=False).encode()).hexdigest()[:16]
     out = os.path.join(TUR_DIR, f"{ad}-{anahtar}.mp3"); meta = out[:-4] + ".json"
     if os.path.exists(out) and os.path.exists(meta): return out, json.load(open(meta))
     parcalar = {}
